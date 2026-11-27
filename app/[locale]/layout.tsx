@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   const t = messages.metadata as any;
   const pageTitle = t?.title || "blablabuild | Talk less. Build more.";
   const socialTitle = "Talk less. Build more.";
-  const socialImagePath = "/img/Preview%20image%201.png";
+  const socialImagePath = "/img/preview-image-keys.png";
 
   return {
     metadataBase: new URL("https://blablabuild.com"),
@@ -41,8 +41,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
       images: [
         {
           url: socialImagePath,
-          width: 1024,
-          height: 537,
+          width: 1200,
+          height: 630,
           alt: "Talk Less, Build More",
         },
       ],
