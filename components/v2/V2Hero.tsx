@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import dynamic from 'next/dynamic';
 
-const HeroCanvasEffect = dynamic(() => import('./HeroCanvasEffect'), { ssr: false });
+const QuoteKeys = dynamic(() => import('./QuoteKeys'), { ssr: false });
 import { useLocale, useTranslations } from 'next-intl';
 import { NoiseLayer } from './V2Atoms';
 import { Caret, ColumnGuides, CornerMarks, Crosshair, Mono, VoltDot } from './Instrument';
@@ -311,7 +311,7 @@ export default function V2Hero({ variant = 'punchy' }: { variant?: V2HeroVariant
         style={parallax ? { y: yField } : undefined}
         className="pointer-events-none absolute inset-0"
       >
-        <HeroCanvasEffect />
+        <QuoteKeys avoidSelector="#hero h1" />
       </motion.div>
 
       <ColumnGuides />
