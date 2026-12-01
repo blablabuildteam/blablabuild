@@ -32,15 +32,15 @@ export default function V2VibeCheckTeaser({ href: path }: { href: string }) {
             </Mono>
           </span>
           <p className="mt-4 font-host text-2xl font-light leading-tight tracking-[-0.02em] md:text-[2rem]">
-            {lang === 'en' ? 'Built something yourself with AI? ' : 'Even zelf iets gebouwd met AI? '}
+            {lang === 'en' ? 'Built with AI? ' : 'Gebouwd met AI? '}
             <span className="font-medium text-bla-lime">
-              {lang === 'en' ? 'We check if it leaks.' : 'Wij checken of het lekt.'}
+              {lang === 'en' ? 'But is it safe?' : 'Maar is het ook veilig?'}
             </span>
           </p>
           <p className="mt-3 font-host text-[15px] leading-relaxed text-[#f1ede4]/55">
             {lang === 'en'
-              ? 'We build with AI every day, so we know where it breaks. Security check for apps made with Lovable, Bolt, Replit or Cursor: report, fix plan and honest advice.'
-              : 'We bouwen zelf dagelijks met AI, dus we weten waar het misgaat. Security-check voor apps uit Lovable, Bolt, Replit of Cursor: rapport, herstelplan en eerlijk advies.'}
+              ? 'We build with AI every day, so we know where it breaks. Security check for apps made with Lovable, Cursor, Claude Code or Codex: report, fix plan and honest advice.'
+              : 'We bouwen zelf dagelijks met AI, dus we weten waar het misgaat. Security-check voor apps uit Lovable, Cursor, Claude Code of Codex: rapport, herstelplan en eerlijk advies.'}
           </p>
         </div>
         <span className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-[3px] bg-bla-lime px-5 font-host text-sm font-medium text-[#14181d] md:self-auto">
