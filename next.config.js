@@ -30,6 +30,13 @@ const nextConfig = {
         source: '/api/team-display',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }],
       },
+      {
+        source: '/:locale(en)?/preview-b91611e468/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+        ],
+      },
     ];
   },
   async redirects() {

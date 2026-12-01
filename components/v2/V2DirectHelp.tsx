@@ -2,8 +2,8 @@
 
 /**
  * The one contact CTA. Every call to action on the site renders this, so the
- * same three routes are offered everywhere, in the same order:
- *   01 plan a call (Calendly) · 02 chat with the AI · 03 email.
+ * same routes are offered everywhere, in the same order:
+ *   01 plan a call (Calendly) · 02 email.
  * The trigger is a single button; the routes live in a small instrument panel.
  */
 

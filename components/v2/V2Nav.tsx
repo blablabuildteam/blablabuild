@@ -64,7 +64,7 @@ export default function V2Nav({ activeSection = '' }: V2NavProps) {
   }, [isMobile]);
 
   const homeBase = locale === 'en' ? '/en' : '/';
-  const onSubpage = pathname.includes('/cases');
+  const onSubpage = pathname.includes('/cases') || pathname.includes('/vibe-check');
 
   const scrollToSection = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
