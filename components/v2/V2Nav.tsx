@@ -111,9 +111,10 @@ export default function V2Nav({ activeSection = '' }: V2NavProps) {
           className="relative border-b border-white/10"
         >
           <div className="mx-auto flex h-14 w-full max-w-[1400px] items-center justify-between gap-4 px-4 md:h-16 md:px-8">
-            <a href={`/${locale}`} className="group flex items-center gap-2.5">
-              <BlablaLogo className="h-7 w-7 md:h-8 md:w-8" />
-              <span className="font-sans text-sm tracking-tight text-white md:text-base">
+            <a href={`/${locale}`} className="group flex items-center gap-2 md:gap-2.5">
+              {/* Wordmark is 30/32 of the icon height; keep the pair in that ratio when resizing. */}
+              <BlablaLogo className="h-[22px] w-[22px] md:h-[26px] md:w-[26px]" />
+              <span className="font-sans text-[20.5px] leading-none tracking-[-0.03em] text-white md:text-[24.5px]">
                 <span className="font-light text-white/70">blabla</span>
                 <span className="font-bold">build</span>
               </span>

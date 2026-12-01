@@ -59,6 +59,11 @@
         "question": "Already see an opportunity?",
         "title": "AI software",
         "description": "Agents, orchestration, bespoke systems and integrations. You can start here directly."
+      },
+      "c": {
+        "question": "Already built with AI?",
+        "title": "AI security",
+        "description": "A Vibe Check of your app or organisation: where the leaks are, and how to fix them."
       }
     },
     "yourChance": "Your opportunity",

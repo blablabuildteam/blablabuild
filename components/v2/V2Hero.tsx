@@ -76,10 +76,12 @@ function HeroTicker({ words }: { words: string[] }) {
   );
 }
 
-const ROUTES = [
+type HeroRoute = { key: 'a' | 'b' | 'c'; target?: string; href?: string };
+
+const ROUTES: HeroRoute[] = [
   { key: 'a', target: 'ai-strategie' },
   { key: 'b', target: 'ai-maatwerk' },
-] as const;
+];
 
 const TICKER_NL = [
   'AI-agents',
@@ -271,8 +273,28 @@ function CursorReadout({ targetRef }: { targetRef: React.RefObject<HTMLElement |
   );
 }
 
-export default function V2Hero({ variant = 'punchy' }: { variant?: V2HeroVariant }) {
+/** `vibeCheckHref` is locale-less (e.g. `/vibe-check`); route C only renders when it is set. */
+export default function V2Hero({
+  variant = 'punchy',
+  vibeCheckHref,
+}: {
+  variant?: V2HeroVariant;
+  vibeCheckHref?: string;
+}) {
   const locale = useLocale();
+  const routes: HeroRoute[] = vibeCheckHref
+    ? [...ROUTES, { key: 'c', href: locale === 'en' ? `/en${vibeCheckHref}` : vibeCheckHref }]
+    : ROUTES;
+  const routeProps = (r: HeroRoute) =>
+    r.href
+      ? { href: r.href }
+      : {
+          href: `#${r.target}`,
+          onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+            e.preventDefault();
+            smoothScrollToId(r.target!);
+          },
+        };
   const t = useTranslations('intro');
   const tHero = useTranslations('hero');
   const containerRef = useRef<HTMLElement>(null);
@@ -381,19 +403,17 @@ export default function V2Hero({ variant = 'punchy' }: { variant?: V2HeroVariant
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-10 grid grid-cols-1 border-t border-white/10 sm:grid-cols-2 lg:hidden"
+              className={`mt-10 grid grid-cols-1 border-t border-white/10 lg:hidden ${
+                routes.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+              }`}
             >
-              {ROUTES.map((r, i) => (
+              {routes.map((r, i) => (
                 <a
                   key={r.key}
-                  href={`#${r.target}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    smoothScrollToId(r.target);
-                  }}
+                  {...routeProps(r)}
                   className={`flex items-start gap-4 border-b border-white/10 bg-[#0a0b0e]/60 py-4 backdrop-blur-sm sm:px-4 ${
-                    i === 0 ? 'sm:border-r sm:pl-0' : ''
-                  }`}
+                    i === 0 ? 'sm:pl-0' : ''
+                  } ${i < routes.length - 1 ? 'sm:border-r' : ''}`}
                 >
                   <Mono className="mt-1 text-bla-lime">{r.key.toUpperCase()}</Mono>
                   <span className="flex flex-col">
@@ -419,17 +439,13 @@ export default function V2Hero({ variant = 'punchy' }: { variant?: V2HeroVariant
               <CornerMarks />
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
                 <Mono className="text-white/45">{isEn ? 'Where are you?' : 'Waar sta je?'}</Mono>
-                <Mono className="text-white/30">02</Mono>
+                <Mono className="text-white/30">{String(routes.length).padStart(2, '0')}</Mono>
               </div>
 
-              {ROUTES.map((r) => (
+              {routes.map((r) => (
                 <a
                   key={r.key}
-                  href={`#${r.target}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    smoothScrollToId(r.target);
-                  }}
+                  {...routeProps(r)}
                   className="group/route relative block border-b border-white/10 px-5 py-5 transition-colors hover:bg-white/[0.03]"
                 >
                   <span
@@ -448,9 +464,11 @@ export default function V2Hero({ variant = 'punchy' }: { variant?: V2HeroVariant
                     </span>
                     <span
                       aria-hidden
-                      className="font-mono text-sm text-white/35 transition-all group-hover/route:translate-y-0.5 group-hover/route:text-bla-lime"
+                      className={`font-mono text-sm text-white/35 transition-all group-hover/route:text-bla-lime ${
+                        r.href ? 'group-hover/route:translate-x-0.5' : 'group-hover/route:translate-y-0.5'
+                      }`}
                     >
-                      ↓
+                      {r.href ? '→' : '↓'}
                     </span>
                   </div>
                   <p className="mt-2 max-w-[34ch] font-host text-[14px] leading-[1.55] text-white/60 text-pretty">

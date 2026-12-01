@@ -61,7 +61,7 @@ export default function V2Home({ vibeCheckHref }: { vibeCheckHref?: string }) {
   return (
     <div className="min-h-screen w-full bg-[#0a0b0e] text-white">
       <V2Nav activeSection={activeSection} />
-      <V2Hero variant="punchy" />
+      <V2Hero variant="punchy" vibeCheckHref={vibeCheckHref} />
       <V2Pillars vibeCheckHref={vibeCheckHref} />
       <V2Approach />
       <V2Team />

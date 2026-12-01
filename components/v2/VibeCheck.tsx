@@ -576,16 +576,16 @@ function WhyNow({ lang }: { lang: Lang }) {
                 <p className="font-host text-3xl font-light tracking-[-0.03em]">{lang === 'en' ? '1 in 5' : '1 op 5'}</p>
                 <p className="mt-1.5 font-host text-[13px] leading-snug text-white/55">
                   {lang === 'en'
-                    ? 'organisations studied had a breach via shadow AI'
-                    : 'onderzochte organisaties had een datalek door shadow AI'}
+                    ? 'organisations studied had a breach via AI tools used outside IT'
+                    : 'onderzochte organisaties had een datalek door AI-tools buiten IT om'}
                 </p>
               </div>
               <div className="bg-[#14181d] p-4">
                 <p className="font-host text-3xl font-light tracking-[-0.03em]">+$670K</p>
                 <p className="mt-1.5 font-host text-[13px] leading-snug text-white/55">
                   {lang === 'en'
-                    ? 'higher breach cost with lots of shadow AI'
-                    : 'hogere schade bij veel shadow AI'}
+                    ? 'higher breach cost when AI is used without oversight'
+                    : 'hogere schade als AI ongecontroleerd wordt gebruikt'}
                 </p>
               </div>
             </div>

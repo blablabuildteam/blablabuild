@@ -59,6 +59,11 @@
         "question": "Zie je al een kans?",
         "title": "AI Software",
         "description": "Agents, orchestratie, maatwerk en integraties. Je kunt hier ook direct starten."
+      },
+      "c": {
+        "question": "Al gebouwd met AI?",
+        "title": "AI security",
+        "description": "Een Vibe Check van je app of organisatie: waar zitten de lekken, en hoe los je ze op."
       }
     },
     "yourChance": "Jouw kans",
