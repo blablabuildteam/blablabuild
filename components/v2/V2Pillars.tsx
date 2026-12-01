@@ -246,41 +246,66 @@ export default function V2Pillars({ vibeCheckHref }: { vibeCheckHref?: string })
         </div>
 
         {/* Still the work every digital agency does */}
-        <div className="relative mt-20 border border-[#14181d]/12 bg-[#f8f6f0] p-6 md:mt-28 md:p-8">
-          <CornerMarks tone="light" />
-          <motion.h3
-            {...revealProps(0)}
-            className="max-w-3xl font-host text-lg font-semibold leading-snug text-[#14181d] md:text-xl"
-          >
-            {t('pillarsSection.secondary.title')}
-          </motion.h3>
-          <motion.p
-            {...revealProps(0.06)}
-            className="mt-2 max-w-2xl font-host text-sm leading-relaxed text-[#14181d]/55 md:text-[15px]"
-          >
-            {t('pillarsSection.secondary.description')}
-          </motion.p>
-          <ul className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-20 grid grid-cols-12 gap-x-6 gap-y-8 border-t border-[#14181d]/12 pt-10 md:mt-28 md:gap-x-10 md:pt-14">
+          <div className="col-span-12 lg:col-span-4">
+            <motion.div {...revealProps(0)} className="flex items-center gap-2.5">
+              <span aria-hidden className="h-[7px] w-[7px] bg-bla-lime" />
+              <Mono className="text-[#14181d]/50">{t('pillars.marketing.title')}</Mono>
+            </motion.div>
+            <motion.h3
+              {...revealProps(0.04)}
+              className="mt-5 font-host text-[2rem] font-light leading-[1.02] tracking-[-0.03em] text-[#14181d] md:text-[2.75rem]"
+            >
+              {t('pillarsSection.secondary.title')}
+            </motion.h3>
+            <motion.p
+              {...revealProps(0.08)}
+              className="mt-4 max-w-sm font-host text-base leading-relaxed text-[#14181d]/65"
+            >
+              {t('pillarsSection.secondary.description')}
+            </motion.p>
+          </div>
+
+          <ul className="col-span-12 grid grid-cols-2 gap-px overflow-hidden border border-[#14181d]/12 bg-[#14181d]/12 lg:col-span-8 xl:grid-cols-4">
             {AGENCY_ITEMS.map((itemKey, index) => {
               const previewId = PILLAR_ITEM_PREVIEW_MAP[itemKey] as
                 | CapabilityPreviewId
                 | undefined;
               const isHovered = !!previewId && preview.hoverId === previewId;
               return (
-                <motion.li key={itemKey} {...revealProps(0.1 + index * 0.04, 10)}>
+                <motion.li key={itemKey} {...revealProps(0.06 + (index % 4) * 0.05, 10)} className="flex">
                   <button
                     type="button"
                     {...(previewId ? bindPreview(previewId) : {})}
-                    className={`inline-flex items-center gap-2 rounded-[2px] border px-3.5 py-2 font-host text-sm transition-colors ${
-                      isHovered
-                        ? 'border-[#14181d]/30 bg-white text-[#14181d]'
-                        : 'border-[#14181d]/12 text-[#14181d]/70 hover:border-[#14181d]/30 hover:text-[#14181d]'
+                    className={`group/agency flex w-full flex-col p-4 text-left transition-colors focus-visible:outline-none sm:p-5 md:p-6 ${
+                      isHovered ? 'bg-white' : 'bg-[#f8f6f0] hover:bg-white focus-visible:bg-white'
                     }`}
                   >
-                    <span
-                      className={`h-1.5 w-1.5 ${isHovered ? 'bg-bla-lime' : 'bg-[#14181d]/25'}`}
-                    />
-                    {t(`pillars.marketing.items.${itemKey}.title`)}
+                    <span className="flex items-center justify-between">
+                      <Mono className="text-[#14181d]/35">{String(index + 1).padStart(2, '0')}</Mono>
+                      {previewId && (
+                        <ArrowUpRight
+                          aria-hidden
+                          className={`h-3.5 w-3.5 transition-colors ${
+                            isHovered ? 'text-[#14181d]' : 'text-[#14181d]/30 group-hover/agency:text-[#14181d]'
+                          }`}
+                        />
+                      )}
+                    </span>
+                    <span className="mt-4 flex items-center gap-2 sm:mt-6">
+                      <span
+                        aria-hidden
+                        className={`h-1.5 w-1.5 shrink-0 transition-colors ${
+                          isHovered ? 'bg-bla-lime' : 'bg-[#14181d]/20 group-hover/agency:bg-bla-lime'
+                        }`}
+                      />
+                      <span className="font-host text-base font-medium leading-tight tracking-[-0.01em] text-[#14181d] sm:text-[1.1rem]">
+                        {t(`pillars.marketing.items.${itemKey}.title`)}
+                      </span>
+                    </span>
+                    <span className="mt-2 hidden font-host text-[14px] leading-relaxed text-[#14181d]/60 sm:block">
+                      {t(`pillars.marketing.items.${itemKey}.description`)}
+                    </span>
                   </button>
                 </motion.li>
               );
