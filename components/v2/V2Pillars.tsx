@@ -7,6 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 import V2AIHorizons from './V2AIHorizons';
 import { Aperture, ColumnGuides, CornerMarks, Mono, SectionHead } from './Instrument';
 import StrategyScope from './StrategyScope';
+import V2VibeCheckTeaser from './V2VibeCheckTeaser';
 import {
   CapabilityPreviewModal,
   CapabilityPreviewPopover,
@@ -51,7 +52,7 @@ type ItemHandlers = Pick<
   'onClick' | 'onMouseEnter' | 'onMouseLeave' | 'onFocus' | 'onBlur'
 >;
 
-export default function V2Pillars() {
+export default function V2Pillars({ vibeCheckHref }: { vibeCheckHref?: string }) {
   const t = useTranslations('intro');
   const tNav = useTranslations('nav');
   const locale = useLocale();
@@ -241,6 +242,7 @@ export default function V2Pillars() {
             </div>
           </div>
           </Aperture>
+          {vibeCheckHref && <V2VibeCheckTeaser href={vibeCheckHref} />}
         </div>
 
         {/* Still the work every digital agency does */}

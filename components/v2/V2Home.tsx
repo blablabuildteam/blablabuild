@@ -9,8 +9,6 @@ import V2Approach from '@/components/v2/V2Approach';
 import V2Team from '@/components/v2/V2Team';
 import V2Value from '@/components/v2/V2Value';
 import V2Footer from '@/components/v2/V2Footer';
-import V2VibeCheckTeaser from '@/components/v2/V2VibeCheckTeaser';
-
 const SECTION_IDS = ['oplossingen', 'aanpak', 'over-ons', 'cases', 'waarde'] as const;
 
 export default function V2Home({ vibeCheckHref }: { vibeCheckHref?: string }) {
@@ -64,9 +62,8 @@ export default function V2Home({ vibeCheckHref }: { vibeCheckHref?: string }) {
     <div className="min-h-screen w-full bg-[#0a0b0e] text-white">
       <V2Nav activeSection={activeSection} />
       <V2Hero variant="punchy" />
-      <V2Pillars />
+      <V2Pillars vibeCheckHref={vibeCheckHref} />
       <V2Approach />
-      {vibeCheckHref && <V2VibeCheckTeaser href={vibeCheckHref} />}
       <V2Team />
       <V2Cases />
       <V2Value />
