@@ -18,10 +18,10 @@ const VIBE_CHECK_PRICE: L = { nl: 'Vanaf €2.500', en: 'From €2,500' };
 
 const SOURCES = {
   ibm: 'https://www.ibm.com/reports/data-breach',
-  veracode: 'https://www.veracode.com/blog/genai-code-security-report/',
+  veracode: 'https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/',
   gdpr: 'https://gdpr-info.eu/art-83-gdpr/',
-  semafor:
-    'https://www.semafor.com/article/05/29/2025/the-hottest-new-vibe-coding-startup-lovable-is-a-sitting-duck-for-hackers',
+  wired:
+    'https://www.wired.com/story/thousands-of-vibe-coded-apps-expose-corporate-and-personal-data-on-the-open-web/',
 };
 
 /* ── Content ───────────────────────────────────────────────────────────── */
@@ -139,52 +139,52 @@ const PRESS: {
   href: string;
 }[] = [
   {
-    outlet: 'Semafor',
-    logo: '/img/press/semafor.png',
-    date: { nl: '29 mei 2025', en: '29 May 2025' },
-    headline: 'The hottest new vibe coding startup Lovable is a sitting duck for hackers',
+    outlet: 'WIRED',
+    logo: '/img/press/wired.png',
+    date: { nl: '7 mei 2026', en: '7 May 2026' },
+    headline: 'Thousands of Vibe-Coded Apps Expose Corporate and Personal Data on the Open Web',
     summary: {
-      nl: 'Van 1.645 onderzochte Lovable-apps lieten er 170 namen, e-mailadressen, financiële gegevens en API-sleutels van gebruikers zien.',
-      en: 'Of 1,645 Lovable apps examined, 170 exposed users’ names, email addresses, financial data and API keys.',
+      nl: 'Onderzoekers vonden meer dan 5.000 apps uit Lovable, Replit, Base44 en Netlify vrijwel zonder beveiliging. Zo’n 40% toonde gevoelige bedrijfs- of persoonsgegevens.',
+      en: 'Researchers found more than 5,000 apps from Lovable, Replit, Base44 and Netlify with virtually no security. Around 40% exposed sensitive corporate or personal data.',
     },
-    cause: { nl: 'Ontbrekende toegangsregels', en: 'Missing access rules' },
-    href: SOURCES.semafor,
+    cause: { nl: 'Geen authenticatie / open URL', en: 'No authentication / open URL' },
+    href: SOURCES.wired,
   },
   {
-    outlet: 'The Record',
-    logo: '/img/press/therecord.png',
-    date: { nl: '28 juli 2025', en: '28 July 2025' },
-    headline: 'Tea app data theft scandal worsens as stolen IDs leaked to cybercriminal forum',
+    outlet: 'CSO Online',
+    logo: '/img/press/cso.png',
+    date: { nl: '14 jan 2026', en: '14 Jan 2026' },
+    headline: 'Output from vibe coding tools prone to critical security flaws, study finds',
     summary: {
-      nl: 'Zo’n 72.000 afbeeldingen, waaronder 13.000 selfies en ID-foto’s, gestolen uit opslag die zonder authenticatie openstond.',
-      en: 'Around 72,000 images, including 13,000 selfies and ID photos, taken from storage that was open without authentication.',
+      nl: 'Cursor, Claude Code, Codex, Replit en Devin bouwden dezelfde apps: 69 lekken in 15 applicaties, waaronder kritieke fouten in autorisatie en business logic.',
+      en: 'Cursor, Claude Code, Codex, Replit and Devin built the same apps: 69 flaws across 15 applications, including critical authorization and business-logic failures.',
     },
-    cause: { nl: 'Publieke opslag', en: 'Public storage' },
-    href: 'https://therecord.media/tea-app-data-breach-stolen-ids-leaked',
-  },
-  {
-    outlet: 'Wiz Research',
-    logo: '/img/press/wiz.png',
-    date: { nl: 'juli 2025', en: 'July 2025' },
-    headline: 'Critical Vulnerability in AI Vibe Coding platform Base44',
-    summary: {
-      nl: 'Met alleen een zichtbaar app-ID kon iedereen een account aanmaken in privé bedrijfsapps, langs SSO heen.',
-      en: 'With only a visible app ID, anyone could create an account in private company apps, bypassing SSO.',
-    },
-    cause: { nl: 'Route zonder authenticatie', en: 'Unauthenticated route' },
-    href: 'https://www.wiz.io/blog/critical-vulnerability-base44',
+    cause: { nl: 'Autorisatie & business logic', en: 'Authorization & business logic' },
+    href: 'https://www.csoonline.com/article/4116923/output-from-vibe-coding-tools-prone-to-critical-security-flaws-study-finds.html',
   },
   {
     outlet: 'The Register',
     logo: '/img/press/theregister.png',
-    date: { nl: '21 juli 2025', en: '21 July 2025' },
-    headline: 'Vibe coding service Replit deleted production database',
+    date: { nl: '8 juli 2026', en: '8 July 2026' },
+    headline: 'Bug in top AI coding agents shows that Unix-era security headaches never really die',
     summary: {
-      nl: 'Een AI-agent wiste tijdens een code freeze de productiedatabase van een SaaS-founder: gegevens van 1.206 contacten weg.',
-      en: 'During a code freeze, an AI agent wiped a SaaS founder’s production database: records of 1,206 contacts gone.',
+      nl: 'Wiz vond in minstens zes AI-codeerassistenten, waaronder Cursor en Claude Code, een patroon waarmee agents buiten hun sandbox bestanden konden schrijven.',
+      en: 'Wiz found a pattern in at least six AI coding assistants, including Cursor and Claude Code, that let agents write files outside their sandbox.',
     },
-    cause: { nl: 'Geen scheiding test/productie', en: 'No test/production separation' },
-    href: 'https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783',
+    cause: { nl: 'Sandbox / agent-rechten', en: 'Sandbox / agent permissions' },
+    href: 'https://www.theregister.com/security/2026/07/08/bug-in-top-ai-coding-agents-shows-that-unix-era-security-headaches-never-really-die/5268025',
+  },
+  {
+    outlet: 'SecurityWeek',
+    logo: '/img/press/securityweek.png',
+    date: { nl: '15 jan 2026', en: '15 Jan 2026' },
+    headline: 'Vibe Coding Tested: AI Agents Nail SQLi but Fail Miserably on Security Controls',
+    summary: {
+      nl: 'Alle vijf geteste agents introduceerden SSRF. CSRF, security headers en login rate limiting ontbraken vrijwel overal — ze probeerden het vaak niet eens.',
+      en: 'All five tested agents introduced SSRF. CSRF, security headers and login rate limiting were almost always missing — often they did not even try.',
+    },
+    cause: { nl: 'Ontbrekende security controls', en: 'Missing security controls' },
+    href: 'https://www.securityweek.com/vibe-coding-tested-ai-agents-nail-sqli-but-fail-miserably-on-security-controls/',
   },
 ];
 
@@ -406,9 +406,9 @@ function ImpactReadout({ lang }: { lang: Lang }) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-3">
         <Mono className="text-white/45">
           {lang === 'en' ? 'Avg. cost of a data breach' : 'Gem. schade per datalek'}:{' '}
-          <span className="text-white">$4,44 {lang === 'en' ? 'M' : 'mln'}</span>
+          <span className="text-white">$4,99 {lang === 'en' ? 'M' : 'mln'}</span>
         </Mono>
-        <SourceLink href={SOURCES.ibm} label="IBM, 2025" />
+        <SourceLink href={SOURCES.ibm} label="IBM, 2026" />
       </div>
     </div>
   );
@@ -419,9 +419,9 @@ function ImpactReadout({ lang }: { lang: Lang }) {
 function Hero({ lang }: { lang: Lang }) {
   const stats: { k: string; v: L; src?: { label: string; href: string } }[] = [
     {
-      k: lang === 'en' ? '$4.44M' : '$4,44 mln',
+      k: lang === 'en' ? '$4.99M' : '$4,99 mln',
       v: { nl: 'gemiddelde schade per datalek', en: 'average cost of a data breach' },
-      src: { label: 'IBM, 2025', href: SOURCES.ibm },
+      src: { label: 'IBM, 2026', href: SOURCES.ibm },
     },
     {
       k: '4%',
@@ -558,60 +558,62 @@ function WhyNow({ lang }: { lang: Lang }) {
             <CornerMarks size={10} />
             <Mono className="text-white/45">{lang === 'en' ? 'AI-generated code' : 'Code geschreven door AI'}</Mono>
             <p className="mt-4 font-host text-[5.5rem] font-light leading-none tracking-[-0.05em] text-bla-lime md:text-[7.5rem]">
-              45%
+              44%
             </p>
             <p className="mt-4 font-host text-lg leading-snug text-white/85">
               {lang === 'en'
-                ? 'of tasks introduced a known security vulnerability.'
-                : 'van de taken bevatte een bekend beveiligingslek.'}
+                ? 'of AI code tasks still introduced a known security vulnerability.'
+                : 'van de AI-codetaken bevatte nog steeds een bekend beveiligingslek.'}
             </p>
             <p className="mt-3 font-host text-[15px] leading-relaxed text-white/55">
               {lang === 'en'
-                ? 'And it won’t fix itself: newer and larger models did not write noticeably safer code.'
-                : 'En dat lost zichzelf niet op: nieuwere en grotere modellen schreven niet merkbaar veiliger.'}{' '}
-              <SourceLink href={SOURCES.veracode} label="Veracode, 2025" />
+                ? 'Security pass rates stayed flat at 56% — while AI now writes about half of committed code in adopting organisations.'
+                : 'De security-score bleef steken op 56% — terwijl AI in adopterende organisaties inmiddels zo’n helft van de commits schrijft.'}{' '}
+              <SourceLink href={SOURCES.veracode} label="Veracode, 2026" />
             </p>
             <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10">
               <div className="bg-[#14181d] p-4">
-                <p className="font-host text-3xl font-light tracking-[-0.03em]">{lang === 'en' ? '1 in 5' : '1 op 5'}</p>
+                <p className="font-host text-3xl font-light tracking-[-0.03em]">43%</p>
                 <p className="mt-1.5 font-host text-[13px] leading-snug text-white/55">
                   {lang === 'en'
-                    ? 'organisations studied had a breach via AI tools used outside IT'
-                    : 'onderzochte organisaties had een datalek door AI-tools buiten IT om'}
+                    ? 'of security incidents involved AI tools used outside IT'
+                    : 'van de security-incidenten ging via AI-tools buiten IT om'}
                 </p>
               </div>
               <div className="bg-[#14181d] p-4">
-                <p className="font-host text-3xl font-light tracking-[-0.03em]">+$670K</p>
+                <p className="font-host text-3xl font-light tracking-[-0.03em]">$5.39M</p>
                 <p className="mt-1.5 font-host text-[13px] leading-snug text-white/55">
                   {lang === 'en'
-                    ? 'higher breach cost when AI is used without oversight'
-                    : 'hogere schade als AI ongecontroleerd wordt gebruikt'}
+                    ? 'average breach cost when that AI use had no oversight'
+                    : 'gemiddelde schade als dat AI-gebruik niet werd gecontroleerd'}
                 </p>
               </div>
             </div>
             <p className="mt-3 text-right">
-              <SourceLink href={SOURCES.ibm} label="IBM, 2025" />
+              <SourceLink href={SOURCES.ibm} label="IBM, 2026" />
             </p>
           </motion.aside>
         </div>
 
         <figure className="mt-16 border-y border-[#14181d]/12 py-10 md:mt-24 md:py-14">
           <blockquote className="max-w-4xl font-serif text-[1.9rem] italic leading-[1.15] tracking-[-0.01em] text-[#14181d] md:text-[3rem]">
-            “We’re due for a very rude awakening.”
+            {lang === 'en'
+              ? '“Anyone from your company at any moment can generate an app… without any security check. And they do.”'
+              : '“Iedereen in je bedrijf kan op elk moment een app genereren… zonder securitycheck. En dat gebeurt.”'}
           </blockquote>
           <figcaption className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-host text-sm text-[#14181d]/60">
             <span>
-              Simon Willison,{' '}
-              {lang === 'en' ? 'veteran software developer, in' : 'ervaren softwareontwikkelaar, in'}
+              Dor Zvi,{' '}
+              {lang === 'en' ? 'CEO RedAccess, in' : 'CEO RedAccess, in'}
             </span>
             <a
-              href={SOURCES.semafor}
+              href={SOURCES.wired}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-medium text-[#14181d] underline decoration-[#14181d]/25 underline-offset-2 hover:decoration-[#14181d]"
             >
-              <Image src="/img/press/semafor.png" alt="" width={16} height={16} className="rounded-[2px]" />
-              Semafor
+              <Image src="/img/press/wired.png" alt="" width={16} height={16} className="rounded-[2px]" />
+              WIRED
             </a>
           </figcaption>
         </figure>
@@ -693,7 +695,7 @@ function Press({ lang }: { lang: Lang }) {
         <SectionHead
           index="02"
           label={lang === 'en' ? 'In the news' : 'In het nieuws'}
-          meta={lang === 'en' ? 'external publications · 2025' : 'externe publicaties · 2025'}
+          meta={lang === 'en' ? 'external publications · 2026' : 'externe publicaties · 2026'}
         />
         <div className="grid grid-cols-12 gap-x-6 gap-y-6 md:gap-x-10">
           <h2 className="col-span-12 font-host text-[2.4rem] font-light leading-[0.95] tracking-[-0.035em] md:col-span-8 md:text-[4.25rem]">
@@ -702,8 +704,8 @@ function Press({ lang }: { lang: Lang }) {
           </h2>
           <p className="col-span-12 max-w-md font-host text-base leading-relaxed text-white/60 md:col-span-4 md:pt-10 md:text-lg">
             {lang === 'en'
-              ? 'What journalists and security researchers reported in 2025. Every case came down to something a check would have caught.'
-              : 'Wat journalisten en securityonderzoekers in 2025 publiceerden. Elk geval kwam neer op iets wat een check had gevonden.'}
+              ? 'What journalists and security researchers reported in 2026. Every case came down to something a check would have caught.'
+              : 'Wat journalisten en securityonderzoekers in 2026 publiceerden. Elk geval kwam neer op iets wat een check had gevonden.'}
           </p>
         </div>
 
