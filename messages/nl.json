@@ -53,17 +53,17 @@
       "a": {
         "question": "Weet je niet waar te beginnen?",
         "title": "AI strategie",
-        "description": "Een stappenplan tot een roadmap. Vanuit daar volgt vaak maatwerk software."
+        "description": "Van stappenplan tot roadmap."
       },
       "b": {
         "question": "Zie je al een kans?",
         "title": "AI Software",
-        "description": "Agents, orchestratie, maatwerk en integraties. Je kunt hier ook direct starten."
+        "description": "Agents, orchestratie, maatwerk."
       },
       "c": {
         "question": "Al gebouwd met AI?",
         "title": "AI security",
-        "description": "Een Vibe Check van je app of organisatie: waar zitten de lekken, en hoe los je ze op."
+        "description": "Vibe Check: waar zitten de lekken."
       }
     },
     "yourChance": "Jouw kans",
