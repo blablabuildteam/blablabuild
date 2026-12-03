@@ -40,11 +40,16 @@ const nextConfig = {
     ];
   },
   async redirects() {
+    const vibeCheck = [
+      { source: '/preview-b91611e468/vibe-check', destination: '/vibe-check', permanent: true },
+      { source: '/en/preview-b91611e468/vibe-check', destination: '/en/vibe-check', permanent: true },
+    ];
     // Live site sends the matrix to the tools host. Keep it on localhost in `next dev`.
     if (process.env.NODE_ENV !== 'production') {
-      return [];
+      return vibeCheck;
     }
     return [
+      ...vibeCheck,
       {
         source: '/tools/ai-matrix',
         destination: 'https://tools.blablabuild.com/tools/ai-matrix',
