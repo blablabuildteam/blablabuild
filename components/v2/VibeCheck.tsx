@@ -202,8 +202,8 @@ const PHASES: {
     title: { nl: 'Vibe Check', en: 'Vibe Check' },
     price: VIBE_CHECK_PRICE,
     body: {
-      nl: 'Een ervaren software architect leest je code en test je app. Gevonden lekken proberen we ook echt te misbruiken, binnen afspraken die je vooraf tekent. Scans gebruiken we als hulpmiddel.',
-      en: 'An experienced software architect reads your code and tests your app. We also try to actually exploit what we find, within limits you sign off up front. Scans are just a tool.',
+      nl: 'Een ervaren security lead leest je code en test je app. Gevonden lekken proberen we ook echt te misbruiken, binnen afspraken die je vooraf tekent. Scans gebruiken we als hulpmiddel.',
+      en: 'An experienced security lead reads your code and tests your app. We also try to actually exploit what we find, within limits you sign off up front. Scans are just a tool.',
     },
     items: [
       { nl: 'Rapport per risico, in gewone taal', en: 'Report per risk, in plain language' },
@@ -467,8 +467,8 @@ function Hero({ lang }: { lang: Lang }) {
             </p>
             <p className="mt-4 max-w-xl font-host text-base leading-relaxed text-white/60 md:text-lg">
               {lang === 'en'
-                ? 'With Lovable, Cursor, Claude Code or Codex your team has a working app in an afternoon. What you don’t see: open databases, keys in the browser and doors without locks. An experienced software architect goes looking for them and explains what each one means for your business.'
-                : 'Met Lovable, Cursor, Claude Code of Codex heeft je team in een middag een werkende app. Wat je niet ziet: open databases, sleutels in de browser en deuren zonder slot. Een ervaren software architect gaat ernaar op zoek en legt uit wat het voor je bedrijf betekent.'}
+                ? 'With Lovable, Cursor, Claude Code or Codex your team has a working app in an afternoon. What you don’t see: open databases, keys in the browser and doors without locks. An experienced security lead goes looking for them and explains what each one means for your business.'
+                : 'Met Lovable, Cursor, Claude Code of Codex heeft je team in een middag een werkende app. Wat je niet ziet: open databases, sleutels in de browser en deuren zonder slot. Een ervaren security lead gaat ernaar op zoek en legt uit wat het voor je bedrijf betekent.'}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <VibeCheckRequest lang={lang} source="vibe-check-hero" />
@@ -952,7 +952,7 @@ function Who({ lang }: { lang: Lang }) {
                 />
               </div>
               <div className="p-6">
-                <Mono className="text-[#14181d]/45">Software architect</Mono>
+                <Mono className="text-[#14181d]/45">Security lead</Mono>
                 <h3 className="mt-2 font-host text-xl font-medium">Jesse Sander</h3>
                 <p className="mt-1 font-host text-[13px] text-[#14181d]/50">Software architect · cloud & security</p>
                 <p className="mt-4 font-host text-[15px] leading-relaxed text-[#14181d]/70">
