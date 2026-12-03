@@ -217,7 +217,7 @@ const PHASES: {
     index: '02',
     when: { nl: 'Week 2+', en: 'Week 2+' },
     title: { nl: 'Repareren of herbouwen', en: 'Fix or rebuild' },
-    price: { nl: 'Prijs volgt uit de check · check verrekend', en: 'Priced after the check · check credited' },
+    price: { nl: 'Prijs volgt uit de check', en: 'Priced after the check' },
     body: {
       nl: 'Soms is dichten genoeg, soms is herbouwen goedkoper. Dat zeggen we eerlijk.',
       en: 'Sometimes patching is enough, sometimes rebuilding is cheaper. We say so honestly.',
@@ -285,8 +285,8 @@ const FAQ: { q: L; a: L }[] = [
   {
     q: { nl: 'Wat kost een Vibe Check?', en: 'What does a Vibe Check cost?' },
     a: {
-      nl: 'Vanaf €4.000 excl. btw, inclusief één hertest binnen 3 maanden. Na een korte intake weet je de vaste prijs; die hangt af van de omvang van je app. Ga je daarna met ons door met repareren of herbouwen, dan verrekenen we de check volledig.',
-      en: 'From €4,000 excl. VAT, including one retest within 3 months. After a short intake you get a fixed price, depending on the size of your app. If you continue with us to fix or rebuild, we credit the full check.',
+      nl: 'Vanaf €4.000 excl. btw, inclusief één hertest binnen 3 maanden. Na een korte intake weet je de vaste prijs; die hangt af van de omvang van je app. Repareren of herbouwen is een aparte opdracht, met een eigen vaste prijs op basis van de bevindingen.',
+      en: 'From €4,000 excl. VAT, including one retest within 3 months. After a short intake you get a fixed price, depending on the size of your app. Fixing or rebuilding is a separate job, with its own fixed price based on the findings.',
     },
   },
   {
@@ -828,8 +828,8 @@ function Process({ lang }: { lang: Lang }) {
                   {first && (
                     <p className="mt-4 border-l-2 border-bla-lime pl-3 font-host text-[13px] leading-snug text-white/80">
                       {lang === 'en'
-                        ? 'Continue with a fix or rebuild? We credit the full check.'
-                        : 'Ga je door met repareren of herbouwen? Dan verrekenen we de check volledig.'}
+                        ? 'Including one retest within 3 months, so you know the fixes hold.'
+                        : 'Inclusief één hertest binnen 3 maanden, zodat je weet dat de fixes werken.'}
                     </p>
                   )}
                   <p className={`mt-4 font-host text-[15px] leading-relaxed ${first ? 'text-white/65' : 'text-[#14181d]/65'}`}>
