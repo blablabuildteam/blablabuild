@@ -234,8 +234,8 @@ const PHASES: {
     title: { nl: 'Beschermlaag', en: 'Protection layer' },
     price: { nl: 'Op maat', en: 'Tailored' },
     body: {
-      nl: 'Met AI worden lekken sneller gevonden. Een eenmalige check veroudert, dus blijft er een laag opletten.',
-      en: 'AI makes holes faster to find. A one-off check goes stale, so a layer keeps watching.',
+      nl: 'Er worden elke dag nieuwe lekken ontdekt, door AI nog sneller. Daarom houden we je app daarna in de gaten.',
+      en: 'New vulnerabilities are found every day, and AI makes that even faster. So we keep watching your app afterwards.',
     },
     items: [
       { nl: 'Application firewall, waar je hosting dat toelaat', en: 'Application firewall, where your hosting allows it' },
@@ -770,8 +770,8 @@ function Process({ lang }: { lang: Lang }) {
           </h2>
           <p className="col-span-12 max-w-md font-host text-base leading-relaxed text-[#14181d]/70 md:col-span-5 md:pt-10 md:text-lg">
             {lang === 'en'
-              ? 'One week and a fixed price to know where you stand. Only then do you decide what comes next.'
-              : 'Eén week en een vaste prijs om te weten waar je staat. Pas daarna beslis je wat er volgt.'}
+              ? 'Within a week you know where you stand, for a fixed price. Then you choose: fix it yourself, have us do it, or leave it.'
+              : 'Binnen een week weet je waar je staat, voor een vaste prijs. Daarna kies je zelf: zelf repareren, door ons laten doen, of laten zo.'}
           </p>
         </div>
 
@@ -954,11 +954,11 @@ function Who({ lang }: { lang: Lang }) {
               <div className="p-6">
                 <Mono className="text-[#14181d]/45">Security lead</Mono>
                 <h3 className="mt-2 font-host text-xl font-medium">Jesse Sander</h3>
-                <p className="mt-1 font-host text-[13px] text-[#14181d]/50">Software architect · cloud & security</p>
+                <p className="mt-1 font-host text-[13px] text-[#14181d]/50">Security expert · cloud & AI</p>
                 <p className="mt-4 font-host text-[15px] leading-relaxed text-[#14181d]/70">
                   {lang === 'en'
-                    ? 'Experienced architect with deep knowledge of cloud, security and AI. Leads every Vibe Check personally.'
-                    : 'Ervaren architect met brede kennis van cloud, security en AI. Doet elke Vibe Check persoonlijk.'}
+                    ? 'Experienced security expert with deep knowledge of cloud, software and AI. Leads every Vibe Check personally.'
+                    : 'Ervaren security expert met brede kennis van cloud, software en AI. Doet elke Vibe Check persoonlijk.'}
                 </p>
               </div>
             </article>
