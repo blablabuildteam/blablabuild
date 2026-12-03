@@ -14,7 +14,7 @@ type L = { nl: string; en: string };
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const VIBE_CHECK_PRICE: L = { nl: 'Vanaf €2.500', en: 'From €2,500' };
+const VIBE_CHECK_PRICE: L = { nl: 'Vanaf €4.000', en: 'From €4,000' };
 
 const SOURCES = {
   ibm: 'https://www.ibm.com/reports/data-breach',
@@ -90,8 +90,8 @@ const CHECKS: { title: L; body: L; risk: L }[] = [
   {
     title: { nl: 'Deuren zonder slot', en: 'Doors without locks' },
     body: {
-      nl: 'Een login-scherm voorin zegt niets over de routes erachter. We testen elke route alsof we geen account hebben.',
-      en: 'A login screen up front says nothing about the routes behind it. We test every route as if we had no account.',
+      nl: 'Een login-scherm voorin zegt niets over de routes erachter. We testen wat je kunt zonder account, en wat je met een gewoon account van een ander kunt zien of wijzigen.',
+      en: 'A login screen up front says nothing about the routes behind it. We test what you can do without an account, and what a regular account can see or change of someone else’s.',
     },
     risk: { nl: 'Ongeautoriseerde toegang', en: 'Unauthorised access' },
   },
@@ -202,14 +202,15 @@ const PHASES: {
     title: { nl: 'Vibe Check', en: 'Vibe Check' },
     price: VIBE_CHECK_PRICE,
     body: {
-      nl: 'Geautomatiseerde scan plus handmatige review door een security-architect.',
-      en: 'Automated scan plus manual review by a security architect.',
+      nl: 'Een ervaren software architect leest je code en test je app. Gevonden lekken proberen we ook echt te misbruiken, binnen afspraken die je vooraf tekent. Scans gebruiken we als hulpmiddel.',
+      en: 'An experienced software architect reads your code and tests your app. We also try to actually exploit what we find, within limits you sign off up front. Scans are just a tool.',
     },
     items: [
       { nl: 'Rapport per risico, in gewone taal', en: 'Report per risk, in plain language' },
       { nl: 'Elk risico vertaald naar zakelijke impact', en: 'Each risk translated to business impact' },
       { nl: 'Herstelplan met prioriteit', en: 'Prioritised fix plan' },
       { nl: 'Bespreking met directie en IT', en: 'Walkthrough with leadership and IT' },
+      { nl: 'Eén hertest van de bevindingen, binnen 3 maanden', en: 'One retest of the findings, within 3 months' },
     ],
   },
   {
@@ -237,9 +238,9 @@ const PHASES: {
       en: 'AI makes holes faster to find. A one-off check goes stale, so a layer keeps watching.',
     },
     items: [
-      { nl: 'Application firewall', en: 'Application firewall' },
-      { nl: 'Monitoring en alerts', en: 'Monitoring and alerts' },
-      { nl: 'Periodieke herscan en pentest', en: 'Periodic rescan and pentest' },
+      { nl: 'Application firewall, waar je hosting dat toelaat', en: 'Application firewall, where your hosting allows it' },
+      { nl: 'Meldingen ingericht, naar jullie IT', en: 'Alerts set up, routed to your IT' },
+      { nl: 'Periodieke herscan, pentest op afspraak', en: 'Periodic rescan, pentest by arrangement' },
     ],
   },
   {
@@ -261,9 +262,9 @@ const PHASES: {
 
 const NEEDS: L[] = [
   { nl: 'Een link naar de app', en: 'A link to the app' },
-  { nl: 'Een testaccount', en: 'A test account' },
-  { nl: 'Schriftelijke toestemming om te testen', en: 'Written permission to test' },
-  { nl: 'Optioneel: toegang tot de code', en: 'Optional: access to the code' },
+  { nl: 'Een testaccount, liefst twee', en: 'A test account, ideally two' },
+  { nl: 'Getekende toestemming om te testen', en: 'Signed permission to test' },
+  { nl: 'Liefst ook toegang tot de code', en: 'Ideally, access to the code too' },
 ];
 
 const FAQ: { q: L; a: L }[] = [
@@ -284,8 +285,8 @@ const FAQ: { q: L; a: L }[] = [
   {
     q: { nl: 'Wat kost een Vibe Check?', en: 'What does a Vibe Check cost?' },
     a: {
-      nl: 'Vanaf €2.500 excl. btw. Na een korte intake weet je de vaste prijs; die hangt af van de omvang van je app. Ga je daarna met ons door met repareren of herbouwen, dan verrekenen we de check volledig.',
-      en: 'From €2,500 excl. VAT. After a short intake you get a fixed price, depending on the size of your app. If you continue with us to fix or rebuild, we credit the full check.',
+      nl: 'Vanaf €4.000 excl. btw, inclusief één hertest binnen 3 maanden. Na een korte intake weet je de vaste prijs; die hangt af van de omvang van je app. Ga je daarna met ons door met repareren of herbouwen, dan verrekenen we de check volledig.',
+      en: 'From €4,000 excl. VAT, including one retest within 3 months. After a short intake you get a fixed price, depending on the size of your app. If you continue with us to fix or rebuild, we credit the full check.',
     },
   },
   {
@@ -305,8 +306,8 @@ const FAQ: { q: L; a: L }[] = [
   {
     q: { nl: 'En als jullie niks vinden?', en: 'And if you find nothing?' },
     a: {
-      nl: 'Dan heb je dat zwart op wit. Handig richting klanten, investeerders of je IT-afdeling.',
-      en: 'Then you have it in writing. Useful for customers, investors or your IT department.',
+      nl: 'Dan krijg je een rapport met wat we hebben getest, wanneer en wat buiten de check viel. Een garantie dat er niets in zit kan niemand geven.',
+      en: 'Then you get a report of what we tested, when, and what was out of scope. Nobody can guarantee there is nothing there.',
     },
   },
 ];
@@ -466,8 +467,8 @@ function Hero({ lang }: { lang: Lang }) {
             </p>
             <p className="mt-4 max-w-xl font-host text-base leading-relaxed text-white/60 md:text-lg">
               {lang === 'en'
-                ? 'With Lovable, Cursor, Claude Code or Codex your team has a working app in an afternoon. What you don’t see: open databases, keys in the browser and doors without locks. We find them and translate every risk into what it could cost your business.'
-                : 'Met Lovable, Cursor, Claude Code of Codex heeft je team in een middag een werkende app. Wat je niet ziet: open databases, sleutels in de browser en deuren zonder slot. Wij vinden ze en vertalen elk risico naar wat het je bedrijf kan kosten.'}
+                ? 'With Lovable, Cursor, Claude Code or Codex your team has a working app in an afternoon. What you don’t see: open databases, keys in the browser and doors without locks. An experienced software architect goes looking for them and explains what each one means for your business.'
+                : 'Met Lovable, Cursor, Claude Code of Codex heeft je team in een middag een werkende app. Wat je niet ziet: open databases, sleutels in de browser en deuren zonder slot. Een ervaren software architect gaat ernaar op zoek en legt uit wat het voor je bedrijf betekent.'}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <VibeCheckRequest lang={lang} source="vibe-check-hero" />
@@ -869,8 +870,8 @@ function Process({ lang }: { lang: Lang }) {
             </ul>
             <p className="mt-5 font-host text-sm text-[#14181d]/55">
               {lang === 'en'
-                ? 'That’s it. A short intake call and we start the same week.'
-                : 'Meer niet. Een kort intakegesprek en we starten dezelfde week.'}
+                ? 'We start as soon as permission is signed and the accounts work. Usually within a week.'
+                : 'We starten zodra de toestemming is getekend en de accounts werken. Meestal binnen een week.'}
             </p>
           </div>
           <div className="bg-[#f1ede4] p-6 md:p-8">
@@ -882,8 +883,8 @@ function Process({ lang }: { lang: Lang }) {
             </p>
             <p className="mt-3 font-host text-[15px] leading-relaxed text-[#14181d]/65">
               {lang === 'en'
-                ? 'Findings go only to the people you choose. No blame, just a plan everyone can work with. On request, we sign an NDA up front.'
-                : 'Bevindingen gaan alleen naar wie jij aanwijst. Geen schuldvraag, wel een plan waar iedereen mee verder kan. Op verzoek tekenen we vooraf een NDA.'}
+                ? 'Findings go only to the people you choose. No blame, just a plan everyone can work with. Confidentiality is standard in every engagement.'
+                : 'Bevindingen gaan alleen naar wie jij aanwijst. Geen schuldvraag, wel een plan waar iedereen mee verder kan. Geheimhouding zit standaard in de opdracht.'}
             </p>
           </div>
         </div>
@@ -922,8 +923,8 @@ function Who({ lang }: { lang: Lang }) {
                 {
                   who: { nl: 'blablabuild', en: 'blablabuild' },
                   does: {
-                    nl: 'Vindt het lek, zegt eerlijk wat slim is, en lost het op.',
-                    en: 'Finds the leak, says honestly what’s smart, and fixes it.',
+                    nl: 'Zoekt het lek, zegt eerlijk wat slim is, en lost het op.',
+                    en: 'Hunts for the leak, says honestly what’s smart, and fixes it.',
                   },
                   accent: true,
                 },
@@ -951,7 +952,7 @@ function Who({ lang }: { lang: Lang }) {
                 />
               </div>
               <div className="p-6">
-                <Mono className="text-[#14181d]/45">Security lead</Mono>
+                <Mono className="text-[#14181d]/45">Software architect</Mono>
                 <h3 className="mt-2 font-host text-xl font-medium">Jesse Sander</h3>
                 <p className="mt-1 font-host text-[13px] text-[#14181d]/50">Software architect · cloud & security</p>
                 <p className="mt-4 font-host text-[15px] leading-relaxed text-[#14181d]/70">
