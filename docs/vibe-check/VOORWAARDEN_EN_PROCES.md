@@ -36,7 +36,7 @@ Intern document. Nog niet juridisch gecheckt en niet publiceren. Punten met **[O
 
 Tip: neem de **NLdigital Voorwaarden** als algemene basis (standaard in de Nederlandse IT) en zet hieronder alleen wat specifiek is voor de Vibe Check.
 
-- **Partijen.** blablabuild **[OPEN: rechtsvorm, vof of Code Monkeys BV]** en de klant.
+- **Partijen.** blablabuild **[OPEN: rechtsvorm en KvK zoals blablabuild bij de KvK staat]** en de klant.
 - **Scope.**
   - We testen alleen wat in de opdrachtbevestiging staat, binnen de afgesproken periode.
   - Diensten van derden (Supabase, Vercel, Stripe en dergelijke) testen we alleen binnen hun regels.
