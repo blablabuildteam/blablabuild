@@ -26,6 +26,128 @@ const SOURCES = {
 
 /* ── Content ───────────────────────────────────────────────────────────── */
 
+type Verdict = 'yes' | 'partly' | 'no';
+
+const VERDICT: Record<Verdict, { label: L; cls: string }> = {
+  yes: { label: { nl: 'Vibe Check vindt dit', en: 'A Vibe Check finds this' }, cls: 'bg-bla-lime text-bla-dark' },
+  partly: { label: { nl: 'Deels', en: 'Partly' }, cls: 'bg-[#14181d]/10 text-[#14181d]' },
+  no: { label: { nl: 'Buiten een Vibe Check', en: 'Outside a Vibe Check' }, cls: 'border border-[#14181d]/20 text-[#14181d]/60' },
+};
+
+/**
+ * Publicly reported incidents. Only facts the company, authorities or major
+ * outlets reported; damage figures only when officially stated. Add a logo by
+ * placing a file in /public/img/incidents and setting `logo`.
+ */
+const INCIDENTS: {
+  company: string;
+  monogram: string;
+  logo?: string;
+  date: L;
+  what: L;
+  impact: L;
+  causes: L[];
+  verdict: Verdict;
+  verdictNote: L;
+  source: { label: string; href: string };
+}[] = [
+  {
+    company: 'Zenchef',
+    monogram: 'Z',
+    date: { nl: 'dec 2026', en: 'Dec 2026' },
+    what: {
+      nl: 'Reserveringsgegevens van restaurantgasten uit een oud reserveringsplatform kwamen bij criminelen terecht. Gasten kregen via WhatsApp een verzoek om €200 aanbetaling, mét hun echte reservering erin.',
+      en: 'Reservation data of restaurant guests from a legacy booking platform ended up with criminals. Guests got a WhatsApp request for a €200 deposit, including their real booking details.',
+    },
+    impact: {
+      nl: 'Gasten betaalden aan oplichters · omvang nog in onderzoek',
+      en: 'Guests paid scammers · scope still under investigation',
+    },
+    causes: [
+      { nl: 'Oud systeem', en: 'Legacy system' },
+      { nl: 'Leverancier', en: 'Supplier' },
+    ],
+    verdict: 'yes',
+    verdictNote: {
+      nl: 'Vergeten systemen en testomgevingen met echte klantdata.',
+      en: 'Forgotten systems and test environments holding real customer data.',
+    },
+    source: {
+      label: 'DutchNews',
+      href: 'https://www.dutchnews.nl/2026/12/hackers-breach-reservations-system-used-by-top-dutch-restaurants/',
+    },
+  },
+  {
+    company: 'Odido',
+    monogram: 'O',
+    date: { nl: 'feb 2026', en: 'Feb 2026' },
+    what: {
+      nl: 'Hackers haalden gegevens van zo’n 6,2 miljoen klantaccounts uit een klantcontactsysteem. Odido betaalde het geëiste losgeld niet; daarna werd de data online gezet.',
+      en: 'Hackers took data on some 6.2 million customer accounts from a customer contact system. Odido refused to pay the ransom; the data was then published.',
+    },
+    impact: {
+      nl: '±6,2 mln klantaccounts · een van de grootste datalekken in Nederland',
+      en: '±6.2M customer accounts · one of the largest breaches in the Netherlands',
+    },
+    causes: [
+      { nl: 'Mensen', en: 'People' },
+      { nl: 'Te lang bewaard', en: 'Kept too long' },
+    ],
+    verdict: 'partly',
+    verdictNote: {
+      nl: 'Wie bij welke data kan en hoe lang je die bewaart: ja. Een aanvaller die zich voordoet als collega: nee.',
+      en: 'Who can reach which data and how long you keep it: yes. An attacker posing as a colleague: no.',
+    },
+    source: {
+      label: 'Computable',
+      href: 'https://www.computable.nl/2026/02/12/datalek-treft-62-miljoen-odido-klantenaccounts/',
+    },
+  },
+  {
+    company: 'PHP',
+    monogram: 'php',
+    date: { nl: 'okt 2026', en: 'Oct 2026' },
+    what: {
+      nl: 'Kritieke lekken in PHP, de programmeertaal onder miljoenen websites. DigiD, MijnOverheid en de site van de Tweede Kamer gingen uit voorzorg offline tot er updates waren.',
+      en: 'Critical flaws in PHP, the language behind millions of websites. DigiD, MijnOverheid and the Dutch parliament’s site went offline as a precaution until patches landed.',
+    },
+    impact: {
+      nl: 'Landelijke diensten tijdelijk offline · geen misbruik bevestigd in NL',
+      en: 'National services briefly offline · no confirmed abuse in NL',
+    },
+    causes: [{ nl: 'Verouderde software', en: 'Outdated software' }],
+    verdict: 'yes',
+    verdictNote: {
+      nl: 'Welke softwareversies je app gebruikt en of daar bekende lekken in zitten.',
+      en: 'Which software versions your app runs and whether they have known flaws.',
+    },
+    source: {
+      label: 'NOS',
+      href: 'https://nos.nl/artikel/2636055-veel-websites-kwetsbaar-voor-lekken-in-populaire-programmeertaal',
+    },
+  },
+  {
+    company: 'Albert Heijn',
+    monogram: 'AH',
+    date: { nl: 'okt 2026', en: 'Oct 2026' },
+    what: {
+      nl: 'Moederbedrijf Ahold Delhaize zette na verdachte activiteit een groot deel van de systemen uit. Webshop en bezorging van Albert Heijn lagen ruim een week stil; ook Etos en Gall & Gall werden geraakt.',
+      en: 'Parent company Ahold Delhaize shut down much of its systems after suspicious activity. Albert Heijn’s web shop and deliveries were down for over a week; Etos and Gall & Gall were hit too.',
+    },
+    impact: {
+      nl: 'Ruim een week geen online bestellingen · geen bewijs van datadiefstal',
+      en: 'Over a week without online orders · no evidence of data theft',
+    },
+    causes: [{ nl: 'Oorzaak niet openbaar', en: 'Cause not disclosed' }],
+    verdict: 'no',
+    verdictNote: {
+      nl: 'Een aanval op de interne IT van een concern valt buiten een check van je app.',
+      en: 'An attack on a group’s internal IT is outside a check of your app.',
+    },
+    source: { label: 'Cybernews', href: 'https://cybernews.com/news/ahold-delhaize-cyberattack/' },
+  },
+];
+
 type Severity = 'critical' | 'high' | 'medium';
 
 const SEVERITY: Record<Severity, { label: L; cls: string }> = {
@@ -752,13 +874,120 @@ function Press({ lang }: { lang: Lang }) {
   );
 }
 
+function Incidents({ lang }: { lang: Lang }) {
+  const reduce = useReducedMotion();
+  return (
+    <section className="relative w-full bg-[#f1ede4] text-[#14181d]">
+      <ColumnGuides tone="light" />
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
+        <SectionHead
+          index="03"
+          label={lang === 'en' ? 'Recent in the Netherlands' : 'Recent in Nederland'}
+          meta={lang === 'en' ? 'publicly reported · 2026' : 'openbaar gemeld · 2026'}
+          tone="light"
+        />
+        <div className="grid grid-cols-12 gap-x-6 gap-y-6 md:gap-x-10">
+          <h2 className="col-span-12 font-host text-[2.4rem] font-light leading-[0.95] tracking-[-0.035em] md:col-span-8 md:text-[4.25rem]">
+            {lang === 'en' ? 'Every leak ' : 'Elk lek '}
+            <span className="font-medium">{lang === 'en' ? 'turns into fraud.' : 'wordt fraude.'}</span>
+          </h2>
+          <p className="col-span-12 max-w-md font-host text-base leading-relaxed text-[#14181d]/65 md:col-span-4 md:pt-10 md:text-lg">
+            {lang === 'en'
+              ? 'Cybercrime is an economy with its own suppliers and ready-made kits. Stolen data is put to work within days. Four incidents from this year, each with a different cause. Not all of them a check would have caught, and we say so.'
+              : 'Cybercrime is een economie met eigen leveranciers en kant-en-klare pakketten. Gestolen data wordt binnen dagen ingezet. Vier incidenten van dit jaar, elk met een andere oorzaak. Niet alles had een check gevonden, en dat zeggen we erbij.'}
+          </p>
+        </div>
+
+        <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-[#14181d]/12 bg-[#14181d]/12 md:mt-16 md:grid-cols-2">
+          {INCIDENTS.map((it, i) => {
+            const v = VERDICT[it.verdict];
+            return (
+              <motion.li
+                key={it.company}
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.55, delay: (i % 2) * 0.08, ease }}
+                className="flex flex-col bg-[#fbfaf6] p-6 md:p-8"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <span className="flex items-center gap-3">
+                    {it.logo ? (
+                      <Image src={it.logo} alt="" width={36} height={36} className="h-9 w-9 rounded-[3px] object-contain grayscale" />
+                    ) : (
+                      <span
+                        aria-hidden
+                        className="flex h-9 w-9 items-center justify-center rounded-[3px] bg-[#14181d] font-host text-[13px] font-semibold tracking-[-0.02em] text-white"
+                      >
+                        {it.monogram}
+                      </span>
+                    )}
+                    <span className="font-host text-[17px] font-semibold tracking-[-0.01em]">{it.company}</span>
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#14181d]/45">{it.date[lang]}</span>
+                </div>
+
+                <p className="mt-5 flex-1 font-host text-[15px] leading-relaxed text-[#14181d]/75">{it.what[lang]}</p>
+
+                <div className="mt-5 border-l-2 border-[#ff4d3d] pl-3">
+                  <Mono className="text-[#14181d]/40">{lang === 'en' ? 'Impact' : 'Impact'}</Mono>
+                  <p className="mt-1 font-host text-[14px] font-medium leading-snug">{it.impact[lang]}</p>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {it.causes.map((c) => (
+                    <span
+                      key={c.nl}
+                      className="rounded-[2px] border border-[#14181d]/15 px-2 py-[3px] font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#14181d]/60"
+                    >
+                      {c[lang]}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-6 flex flex-col gap-3 border-t border-[#14181d]/10 pt-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="min-w-0">
+                    <span className={`inline-block rounded-[2px] px-2 py-[3px] font-mono text-[10.5px] uppercase tracking-[0.08em] ${v.cls}`}>
+                      {v.label[lang]}
+                    </span>
+                    <p className="mt-2 font-host text-[13.5px] leading-snug text-[#14181d]/65">{it.verdictNote[lang]}</p>
+                  </div>
+                  <span className="shrink-0">
+                    <SourceLink href={it.source.href} label={it.source.label} tone="light" />
+                  </span>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-6 flex flex-col gap-4 border border-[#14181d]/12 bg-[#14181d] p-5 text-white md:mt-8 md:flex-row md:items-center md:justify-between md:p-6">
+          <p className="font-host text-[15px] leading-snug">
+            <span className="font-medium text-bla-lime">{lang === 'en' ? 'Heads-up: ' : 'Let op: '}</span>
+            {lang === 'en'
+              ? 'PHP 8.2 stops receiving security updates after 31 December 2026. Older versions already get none.'
+              : 'PHP 8.2 krijgt na 31 december 2026 geen beveiligingsupdates meer. Oudere versies krijgen die al niet meer.'}
+          </p>
+          <SourceLink href="https://www.php.net/supported-versions.php" label="php.net" />
+        </div>
+
+        <p className="mt-4 font-host text-xs leading-relaxed text-[#14181d]/45">
+          {lang === 'en'
+            ? 'Based on public reporting at the time of writing. Some investigations are ongoing; see the sources for the latest status.'
+            : 'Gebaseerd op openbare berichtgeving op het moment van schrijven. Sommige onderzoeken lopen nog; zie de bronnen voor de actuele stand.'}
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function Process({ lang }: { lang: Lang }) {
   return (
     <section className="relative w-full bg-[#f8f6f0] text-[#14181d]">
       <ColumnGuides tone="light" />
       <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
         <SectionHead
-          index="03"
+          index="04"
           label={lang === 'en' ? 'How it works' : 'Zo werkt het'}
           meta={lang === 'en' ? 'check · fix · protect · build' : 'checken · fixen · beschermen · bouwen'}
           tone="light"
@@ -899,7 +1128,7 @@ function Who({ lang }: { lang: Lang }) {
       <ColumnGuides tone="light" />
       <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
         <SectionHead
-          index="04"
+          index="05"
           label={lang === 'en' ? 'Who checks' : 'Wie checkt'}
           meta={lang === 'en' ? 'building × security' : 'bouwen × security'}
           tone="light"
@@ -981,7 +1210,7 @@ function Faq({ lang }: { lang: Lang }) {
       <ColumnGuides tone="light" />
       <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
         <SectionHead
-          index="05"
+          index="06"
           label={lang === 'en' ? 'Questions' : 'Vragen'}
           meta={`${String(FAQ.length).padStart(2, '0')} ${lang === 'en' ? 'answers' : 'antwoorden'}`}
           tone="light"
@@ -1056,6 +1285,7 @@ export default function VibeCheck({ lang }: { lang: Lang }) {
       <Hero lang={lang} />
       <WhyNow lang={lang} />
       <Press lang={lang} />
+      <Incidents lang={lang} />
       <Process lang={lang} />
       <Who lang={lang} />
       <Faq lang={lang} />
