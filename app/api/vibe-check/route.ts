@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { nanoid } from 'nanoid';
 import { linkVisitorIdentity, recordSiteEvents } from '@/lib/site-insights';
+import { PRESCAN_CONSENT_VERSION, emailMatchesDomain, normalizeDomain } from '@/lib/vibe-check';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -70,6 +71,11 @@ export async function POST(req: NextRequest) {
   const data = cleanList(body.data, 8);
   const stage = clean(body.stage, 40);
   const risk = ['high', 'mid', 'low'].includes(body.risk as string) ? (body.risk as string) : '';
+  const role = clean(body.role, 120);
+  const kind = body.kind === 'prescan' ? 'prescan' : 'call';
+  const domain = kind === 'prescan' ? normalizeDomain(clean(body.domain, 300)) : '';
+  const consent = kind === 'prescan' && body.consent === true;
+  const consentVersion = clean(body.consentVersion, 20) || PRESCAN_CONSENT_VERSION;
   const lang = body.lang === 'en' ? 'en' : 'nl';
   const visitorId =
     typeof body.visitorId === 'string' && body.visitorId ? body.visitorId.slice(0, 64) : `vc_${nanoid(10)}`;
@@ -77,9 +83,16 @@ export async function POST(req: NextRequest) {
   if (!name || !EMAIL_RE.test(email)) {
     return NextResponse.json({ error: 'missing_fields' }, { status: 400 });
   }
+  // A scan without a valid target and explicit consent is never accepted.
+  if (kind === 'prescan' && (!domain || !consent)) {
+    return NextResponse.json({ error: 'missing_consent' }, { status: 400 });
+  }
+  const domainMatch = kind === 'prescan' ? emailMatchesDomain(email, domain) : null;
+  // Proof of consent: when, from where, and which wording.
+  const consentIp = consent ? (req.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 64) : '';
 
-  const domain = email.split('@')[1] || '';
-  const company = domain && !FREE_MAIL.has(domain) ? domain : '';
+  const emailDomain = email.split('@')[1] || '';
+  const company = emailDomain && !FREE_MAIL.has(emailDomain) ? emailDomain : '';
 
   const leadId = `vc_${nanoid(12)}`;
   const now = new Date().toISOString();
@@ -92,7 +105,7 @@ export async function POST(req: NextRequest) {
         id: leadId,
         ts: now,
         type: 'lead',
-        name: 'vibe_check_request',
+        name: kind === 'prescan' ? 'vibe_check_prescan' : 'vibe_check_request',
         path: '/vibe-check',
         visitorId,
         sessionId: leadId,
@@ -101,6 +114,13 @@ export async function POST(req: NextRequest) {
           name,
           company: company || null,
           message: message || null,
+          role: role || null,
+          kind,
+          domain: domain || null,
+          domainMatch,
+          consentAt: consent ? now : null,
+          consentIp: consentIp || null,
+          consentVersion: consent ? consentVersion : null,
           built: built.join(',') || null,
           stage: stage || null,
           data: data.join(',') || null,
@@ -126,8 +146,30 @@ export async function POST(req: NextRequest) {
         from: `blablabuild <${fromEmail}>`,
         to: internalEmail,
         reply_to: email,
-        subject: `Vibe Check aanvraag${risk === 'high' ? ' [hoog risico]' : ''}: ${name}${company ? ` (${company})` : ''}`,
-        html: internalHtml({ name, email, company, message, source, lang, leadId, built, stage, data, risk }),
+        subject:
+          kind === 'prescan'
+            ? `Pre-scan aanvraag: ${domain} (${name})${domainMatch ? '' : ' [eigenaarschap verifiëren]'}`
+            : `Verkenningsgesprek${risk === 'high' ? ' [hoog risico]' : ''}: ${name}${company ? ` (${company})` : ''}`,
+        html: internalHtml({
+          name,
+          email,
+          company,
+          message,
+          source,
+          lang,
+          leadId,
+          built,
+          stage,
+          data,
+          risk,
+          role,
+          kind,
+          domain,
+          domainMatch,
+          consentAt: consent ? now : '',
+          consentIp,
+          consentVersion: consent ? consentVersion : '',
+        }),
       });
       if (error) throw error;
       mailed = true;
@@ -157,6 +199,13 @@ function internalHtml(lead: {
   stage: string;
   data: string[];
   risk: string;
+  role: string;
+  kind: 'prescan' | 'call';
+  domain: string;
+  domainMatch: boolean | null;
+  consentAt: string;
+  consentIp: string;
+  consentVersion: string;
 }): string {
   const row = (label: string, value: string, href?: string) =>
     value
@@ -170,13 +219,27 @@ function internalHtml(lead: {
   <body style="margin:0;padding:0;background:#f1ede4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#14181d;">
     <div style="max-width:620px;margin:0 auto;padding:24px;">
       <div style="background:#0a0b0e;color:#ffffff;padding:22px 24px;border-radius:4px 4px 0 0;">
-        <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#CEFF00;">Nieuwe lead · Vibe Check</div>
+        <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#CEFF00;">Nieuwe lead · ${lead.kind === 'prescan' ? 'Pre-scan' : 'Vibe Check'}</div>
         <div style="margin-top:8px;font-size:22px;font-weight:600;">${escapeHtml(lead.name)}</div>
       </div>
       <div style="background:#ffffff;padding:20px 24px;border-radius:0 0 4px 4px;">
         <table style="border-collapse:collapse;width:100%;">
           ${row('E-mail', lead.email, `mailto:${lead.email}`)}
+          ${row('Route', lead.kind === 'prescan' ? 'Gratis pre-scan' : 'Verkenningsgesprek')}
+          ${row('Functie', lead.role)}
           ${row('Bedrijf', lead.company, lead.company ? `https://${lead.company}` : undefined)}
+          ${row('Domein', lead.domain, lead.domain ? `https://${lead.domain}` : undefined)}
+          ${
+            lead.kind === 'prescan'
+              ? row(
+                  'Eigenaarschap',
+                  lead.domainMatch
+                    ? 'E-maildomein hoort bij het domein'
+                    : 'E-maildomein hoort NIET bij het domein: eerst eigenaarschap verifiëren'
+                )
+              : ''
+          }
+          ${row('Toestemming', lead.consentAt ? `${lead.consentAt} · IP ${lead.consentIp || 'onbekend'} · tekst ${lead.consentVersion}` : '')}
           ${row('Gebouwd met', lead.built.join(', '))}
           ${row('Status', lead.stage)}
           ${row('Gegevens', lead.data.join(', '))}

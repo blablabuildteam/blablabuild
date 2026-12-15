@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import VibeCheckRequest from './VibeCheckRequest';
 import { NoiseLayer } from './V2Atoms';
 import { ColumnGuides, CornerMarks, Mono, SectionHead, VoltDot } from './Instrument';
@@ -400,6 +400,13 @@ const NEEDS: L[] = [
 
 const FAQ: { q: L; a: L }[] = [
   {
+    q: { nl: 'Wat doet de gratis pre-scan precies?', en: 'What exactly does the free pre-scan do?' },
+    a: {
+      nl: 'We kijken van buitenaf naar je app, zoals iedere bezoeker dat kan: open databases, sleutels in de browsercode, verouderde software en beveiligingsinstellingen. We loggen niet in, wijzigen niets en belasten je app niet. We scannen alleen met jouw toestemming en nadat we hebben gecheckt dat het domein bij jullie hoort. De resultaten bespreken we samen in een gesprek van 30 minuten. Een pre-scan vervangt geen volledige Vibe Check: die kijkt ook achter de inlog en in de code.',
+      en: 'We look at your app from the outside, the way any visitor could: open databases, keys in the browser code, outdated software and security settings. We don’t log in, change anything or put load on your app. We only scan with your permission and after checking the domain is yours. We go through the results together in a 30-minute call. A pre-scan doesn’t replace a full Vibe Check, which also looks behind the login and into the code.',
+    },
+  },
+  {
     q: { nl: 'Zijn jullie tegen vibe coding?', en: 'Are you against vibe coding?' },
     a: {
       nl: 'Nee. We bouwen zelf dagelijks met AI. Juist daarom weten we waar het risico zit. Experimenteren is goed; ongecontroleerd live zetten met klantdata niet.',
@@ -602,15 +609,20 @@ function Hero({ lang }: { lang: Lang }) {
                 : 'Met Lovable, Cursor, Claude Code of Codex heeft je team in een middag een werkende app. Wat je niet ziet: open databases, sleutels in de browser en deuren zonder slot. Een ervaren security lead gaat ernaar op zoek en legt uit wat het voor je bedrijf betekent.'}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <VibeCheckRequest lang={lang} source="vibe-check-hero" />
-              <a
-                href="#waarom-nu"
-                className="inline-flex h-12 items-center gap-2 rounded-[3px] border border-white/15 px-5 font-host text-sm text-white transition-colors hover:border-white/40 hover:bg-white/5 md:h-[52px]"
-              >
-                {lang === 'en' ? 'Why now' : 'Waarom nu'}
-                <ArrowDown aria-hidden className="h-4 w-4" />
-              </a>
+              <VibeCheckRequest lang={lang} source="vibe-check-hero" path="prescan" />
+              <VibeCheckRequest
+                lang={lang}
+                source="vibe-check-hero"
+                path="call"
+                variant="secondary"
+                label={lang === 'en' ? 'Exploratory call' : 'Verkenningsgesprek'}
+              />
             </div>
+            <p className="mt-4 font-host text-[13px] text-white/45">
+              {lang === 'en'
+                ? 'Free and without obligation. We scan from the outside only, with your permission, and go through the results together.'
+                : 'Gratis en vrijblijvend. We scannen alleen van buitenaf, met jouw toestemming, en bespreken de resultaten samen.'}
+            </p>
           </motion.div>
 
           <motion.div
@@ -999,6 +1011,62 @@ function Incidents({ lang }: { lang: Lang }) {
   );
 }
 
+const PRESCAN_STEPS: { t: L; d: L }[] = [
+  {
+    t: { nl: 'Jij geeft toestemming', en: 'You give permission' },
+    d: {
+      nl: 'Domein invullen, aanvinken wat we wel en niet mogen. Twee minuten.',
+      en: 'Enter your domain, tick what we may and may not do. Two minutes.',
+    },
+  },
+  {
+    t: { nl: 'Wij scannen van buitenaf', en: 'We scan from the outside' },
+    d: {
+      nl: 'Open databases, sleutels in de browser, verouderde software. Zonder in te loggen of iets te veranderen.',
+      en: 'Open databases, keys in the browser, outdated software. Without logging in or changing anything.',
+    },
+  },
+  {
+    t: { nl: 'We bespreken het samen', en: 'We go through it together' },
+    d: {
+      nl: '30 minuten: wat we zagen, wat het betekent en of een volledige Vibe Check nodig is.',
+      en: '30 minutes: what we saw, what it means and whether a full Vibe Check is needed.',
+    },
+  },
+];
+
+function PrescanBand({ lang }: { lang: Lang }) {
+  return (
+    <div className="relative mt-14 overflow-hidden bg-[#14181d] text-white md:mt-20">
+      <CornerMarks size={10} />
+      <div className="grid grid-cols-1 gap-8 p-6 md:p-8 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-4">
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden className="h-[6px] w-[6px] bg-bla-lime" />
+            <Mono className="text-bla-lime">{lang === 'en' ? 'Step 00 · free' : 'Stap 00 · gratis'}</Mono>
+          </span>
+          <h3 className="mt-4 font-host text-[1.9rem] font-light leading-[1.05] tracking-[-0.02em] md:text-[2.25rem]">
+            {lang === 'en' ? 'Not sure yet? ' : 'Nog niet zeker? '}
+            <span className="font-medium text-bla-lime">{lang === 'en' ? 'Start with a pre-scan.' : 'Begin met een pre-scan.'}</span>
+          </h3>
+          <div className="mt-6">
+            <VibeCheckRequest lang={lang} source="vibe-check-prescan-band" path="prescan" size="sm" />
+          </div>
+        </div>
+        <ol className="grid grid-cols-1 gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-3 lg:col-span-8">
+          {PRESCAN_STEPS.map((s, i) => (
+            <li key={s.t.nl} className="bg-[#14181d] p-5">
+              <Mono className="text-white/35">0{i + 1}</Mono>
+              <p className="mt-3 font-host text-[16px] font-medium leading-snug">{s.t[lang]}</p>
+              <p className="mt-2 font-host text-[14px] leading-relaxed text-white/60">{s.d[lang]}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
 function Process({ lang }: { lang: Lang }) {
   return (
     <section className="relative w-full bg-[#f8f6f0] text-[#14181d]">
@@ -1022,7 +1090,9 @@ function Process({ lang }: { lang: Lang }) {
           </p>
         </div>
 
-        <ol className="relative mt-14 grid grid-cols-1 gap-8 md:mt-20 lg:grid-cols-4 lg:gap-5">
+        <PrescanBand lang={lang} />
+
+        <ol className="relative mt-14 grid grid-cols-1 gap-8 md:mt-16 lg:grid-cols-4 lg:gap-5">
           <span
             aria-hidden
             className="absolute bottom-0 left-[7px] top-2 w-px bg-[#14181d]/15 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[7px] lg:h-px lg:w-auto"
