@@ -407,7 +407,7 @@ function ImpactReadout({ lang }: { lang: Lang }) {
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-4 py-3">
         <Mono className="text-white/45">
           {lang === 'en' ? 'Avg. cost of a data breach' : 'Gem. schade per datalek'}:{' '}
-          <span className="text-white">$4,99 {lang === 'en' ? 'M' : 'mln'}</span>
+          <span className="text-white">{lang === 'en' ? '≈ €4.3M' : '≈ €4,3 mln'}</span>
         </Mono>
         <SourceLink href={SOURCES.ibm} label="IBM, 2026" />
       </div>
@@ -420,7 +420,7 @@ function ImpactReadout({ lang }: { lang: Lang }) {
 function Hero({ lang }: { lang: Lang }) {
   const stats: { k: string; v: L; src?: { label: string; href: string } }[] = [
     {
-      k: lang === 'en' ? '$4.99M' : '$4,99 mln',
+      k: lang === 'en' ? '≈ €4.3M' : '≈ €4,3 mln',
       v: { nl: 'gemiddelde schade per datalek', en: 'average cost of a data breach' },
       src: { label: 'IBM, 2026', href: SOURCES.ibm },
     },
@@ -582,7 +582,7 @@ function WhyNow({ lang }: { lang: Lang }) {
                 </p>
               </div>
               <div className="bg-[#14181d] p-4">
-                <p className="font-host text-3xl font-light tracking-[-0.03em]">$5.39M</p>
+                <p className="font-host text-3xl font-light tracking-[-0.03em]">{lang === 'en' ? '≈ €4.6M' : '≈ €4,6 mln'}</p>
                 <p className="mt-1.5 font-host text-[13px] leading-snug text-white/55">
                   {lang === 'en'
                     ? 'average breach cost when that AI use had no oversight'

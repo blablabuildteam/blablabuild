@@ -31,6 +31,15 @@ function clean(value: unknown, max: number): string {
   return value.trim().slice(0, max);
 }
 
+function cleanList(value: unknown, maxItems: number): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((v): v is string => typeof v === 'string')
+    .map((v) => v.trim().slice(0, 40))
+    .filter(Boolean)
+    .slice(0, maxItems);
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -57,6 +66,10 @@ export async function POST(req: NextRequest) {
   const email = clean(body.email, 200).toLowerCase();
   const message = clean(body.message, 2000);
   const source = clean(body.source, 60) || 'vibe-check';
+  const built = cleanList(body.built, 12);
+  const data = cleanList(body.data, 8);
+  const stage = clean(body.stage, 40);
+  const risk = ['high', 'mid', 'low'].includes(body.risk as string) ? (body.risk as string) : '';
   const lang = body.lang === 'en' ? 'en' : 'nl';
   const visitorId =
     typeof body.visitorId === 'string' && body.visitorId ? body.visitorId.slice(0, 64) : `vc_${nanoid(10)}`;
@@ -88,6 +101,10 @@ export async function POST(req: NextRequest) {
           name,
           company: company || null,
           message: message || null,
+          built: built.join(',') || null,
+          stage: stage || null,
+          data: data.join(',') || null,
+          risk: risk || null,
           source,
           lang,
         },
@@ -109,8 +126,8 @@ export async function POST(req: NextRequest) {
         from: `blablabuild <${fromEmail}>`,
         to: internalEmail,
         reply_to: email,
-        subject: `Vibe Check aanvraag: ${name}${company ? ` (${company})` : ''}`,
-        html: internalHtml({ name, email, company, message, source, lang, leadId }),
+        subject: `Vibe Check aanvraag${risk === 'high' ? ' [hoog risico]' : ''}: ${name}${company ? ` (${company})` : ''}`,
+        html: internalHtml({ name, email, company, message, source, lang, leadId, built, stage, data, risk }),
       });
       if (error) throw error;
       mailed = true;
@@ -136,6 +153,10 @@ function internalHtml(lead: {
   source: string;
   lang: string;
   leadId: string;
+  built: string[];
+  stage: string;
+  data: string[];
+  risk: string;
 }): string {
   const row = (label: string, value: string, href?: string) =>
     value
@@ -156,6 +177,10 @@ function internalHtml(lead: {
         <table style="border-collapse:collapse;width:100%;">
           ${row('E-mail', lead.email, `mailto:${lead.email}`)}
           ${row('Bedrijf', lead.company, lead.company ? `https://${lead.company}` : undefined)}
+          ${row('Gebouwd met', lead.built.join(', '))}
+          ${row('Status', lead.stage)}
+          ${row('Gegevens', lead.data.join(', '))}
+          ${row('Inschatting', lead.risk)}
         </table>
         <div style="margin-top:16px;padding:14px 16px;background:#f8f6f0;border-left:3px solid #CEFF00;font-size:15px;line-height:1.5;white-space:pre-wrap;">${
           lead.message ? escapeHtml(lead.message) : '<span style="color:#6b7280;">Geen opmerkingen.</span>'
