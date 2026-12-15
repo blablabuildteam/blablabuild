@@ -36,13 +36,17 @@ const VERDICT: Record<Verdict, { label: L; cls: string }> = {
 
 /**
  * Publicly reported incidents. Only facts the company, authorities or major
- * outlets reported; damage figures only when officially stated. Add a logo by
- * placing a file in /public/img/incidents and setting `logo`.
+ * outlets reported; damage figures only when officially stated. Logos live in
+ * /public/img/incidents, shown in one neutral colour so they never read as
+ * client logos. Albert Heijn, Odido and PHP come from Simple Icons
+ * (simpleicons.org); Zenchef's from zenchef.com.
  */
 const INCIDENTS: {
   company: string;
   monogram: string;
   logo?: string;
+  /** Logo already spells the name, so the name text is only for screen readers. */
+  wordmark?: boolean;
   date: L;
   what: L;
   impact: L;
@@ -54,6 +58,8 @@ const INCIDENTS: {
   {
     company: 'Zenchef',
     monogram: 'Z',
+    logo: '/img/incidents/zenchef.svg',
+    wordmark: true,
     date: { nl: 'dec 2026', en: 'Dec 2026' },
     what: {
       nl: 'Reserveringsgegevens van restaurantgasten uit een oud reserveringsplatform kwamen bij criminelen terecht. Gasten kregen via WhatsApp een verzoek om €200 aanbetaling, mét hun echte reservering erin.',
@@ -80,6 +86,7 @@ const INCIDENTS: {
   {
     company: 'Odido',
     monogram: 'O',
+    logo: '/img/incidents/odido.svg',
     date: { nl: 'feb 2026', en: 'Feb 2026' },
     what: {
       nl: 'Hackers haalden gegevens van zo’n 6,2 miljoen klantaccounts uit een klantcontactsysteem. Odido betaalde het geëiste losgeld niet; daarna werd de data online gezet.',
@@ -106,6 +113,7 @@ const INCIDENTS: {
   {
     company: 'PHP',
     monogram: 'php',
+    logo: '/img/incidents/php.svg',
     date: { nl: 'okt 2026', en: 'Oct 2026' },
     what: {
       nl: 'Kritieke lekken in PHP, de programmeertaal onder miljoenen websites. DigiD, MijnOverheid en de site van de Tweede Kamer gingen uit voorzorg offline tot er updates waren.',
@@ -129,6 +137,7 @@ const INCIDENTS: {
   {
     company: 'Albert Heijn',
     monogram: 'AH',
+    logo: '/img/incidents/albert-heijn.svg',
     date: { nl: 'okt 2026', en: 'Oct 2026' },
     what: {
       nl: 'Moederbedrijf Ahold Delhaize zette na verdachte activiteit een groot deel van de systemen uit. Webshop en bezorging van Albert Heijn lagen ruim een week stil; ook Etos en Gall & Gall werden geraakt.',
@@ -913,7 +922,14 @@ function Incidents({ lang }: { lang: Lang }) {
                 <div className="flex items-center justify-between gap-4">
                   <span className="flex items-center gap-3">
                     {it.logo ? (
-                      <Image src={it.logo} alt="" width={36} height={36} className="h-9 w-9 rounded-[3px] object-contain grayscale" />
+                      <Image
+                        src={it.logo}
+                        alt=""
+                        width={it.wordmark ? 96 : 32}
+                        height={it.wordmark ? 28 : 32}
+                        unoptimized
+                        className={`${it.wordmark ? 'h-7 w-auto' : 'h-8 w-8'} object-contain opacity-80`}
+                      />
                     ) : (
                       <span
                         aria-hidden
@@ -922,7 +938,9 @@ function Incidents({ lang }: { lang: Lang }) {
                         {it.monogram}
                       </span>
                     )}
-                    <span className="font-host text-[17px] font-semibold tracking-[-0.01em]">{it.company}</span>
+                    <span className={it.wordmark ? 'sr-only' : 'font-host text-[17px] font-semibold tracking-[-0.01em]'}>
+                      {it.company}
+                    </span>
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#14181d]/45">{it.date[lang]}</span>
                 </div>
