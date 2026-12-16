@@ -19,8 +19,8 @@ interface V2NavProps {
 
 const NAV_SECTIONS = [
   { id: 'oplossingen', key: 'solutions' },
-  { id: 'aanpak', key: 'approach' },
   { id: 'ai-transformatie', key: 'aiTransformation' },
+  { id: 'aanpak', key: 'approach' },
   { id: 'over-ons', key: 'team' },
   { id: 'cases', key: 'cases' },
   { id: 'waarde', key: 'value' },
