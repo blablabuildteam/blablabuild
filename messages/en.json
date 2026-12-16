@@ -18,7 +18,7 @@
   "nav": {
     "solutions": "Solutions",
     "cases": "Cases",
-    "approach": "Approach",
+    "approach": "Methodology",
     "skills": "Skills",
     "team": "Team",
     "value": "Value",
@@ -90,7 +90,7 @@
     "pillarsSection": {
       "headline": "AI transformation",
       "headlineAccent": "",
-      "intro": "Not sure where to start? We begin with strategy. Already see an opportunity? We build custom software straight away. You can start on either side.",
+      "intro": "Our methodology was shaped in practice, by seeing time and again what actually works. Not sure where to start? We begin with strategy. Already see an opportunity? We build custom software straight away. Two entry points, one method.",
       "scope": "Don't see your question here? Everything's on the table.",
       "hint": "Hover for a quick preview — click for details.",
       "hintMobile": "Tap a topic for more detail.",
