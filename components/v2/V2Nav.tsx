@@ -19,8 +19,8 @@ interface V2NavProps {
 
 const NAV_SECTIONS = [
   { id: 'oplossingen', key: 'solutions' },
-  { id: 'aanpak', key: 'approach' },
   { id: 'ai-transformatie', key: 'aiTransformation' },
+  { id: 'aanpak', key: 'approach' },
   { id: 'over-ons', key: 'team' },
   { id: 'cases', key: 'cases' },
   { id: 'waarde', key: 'value' },
@@ -129,7 +129,7 @@ export default function V2Nav({ activeSection = '' }: V2NavProps) {
                     href={sectionHref(s.id)}
                     onClick={scrollToSection(s.id)}
                     aria-current={active ? 'true' : undefined}
-                    className={`group relative flex items-center gap-2 px-3.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors xl:px-4 ${
+                    className={`group relative flex items-center gap-2 whitespace-nowrap px-2.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors xl:px-4 ${
                       active ? 'text-white' : 'text-white/55 hover:text-white'
                     }`}
                   >

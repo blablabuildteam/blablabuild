@@ -31,17 +31,20 @@ import styles from './strategy-scope.module.css';
 
 type LensKey = 'culture' | 'process' | 'data' | 'training' | 'tech' | 'security';
 
-const LENSES: { key: LensKey; Icon: LucideIcon }[] = [
-  { key: 'culture', Icon: Users },
-  { key: 'process', Icon: Workflow },
-  { key: 'data', Icon: Database },
-  { key: 'training', Icon: GraduationCap },
-  { key: 'tech', Icon: Cpu },
-  { key: 'security', Icon: Shield },
+type Side = 'top' | 'right' | 'bottom' | 'left';
+
+const LENSES: { key: LensKey; Icon: LucideIcon; side: Side }[] = [
+  { key: 'culture', Icon: Users, side: 'top' },
+  { key: 'process', Icon: Workflow, side: 'right' },
+  { key: 'data', Icon: Database, side: 'right' },
+  { key: 'training', Icon: GraduationCap, side: 'bottom' },
+  { key: 'tech', Icon: Cpu, side: 'left' },
+  { key: 'security', Icon: Shield, side: 'left' },
 ];
 
-const OPEN_RADIUS = 80;
-const CLOSED_RADIUS = 34;
+// Must match the orbit size in strategy-scope.module.css (--orbit / 2).
+const RADIUS = 88;
+const angleOf = (index: number) => ((index * 60 - 90) * Math.PI) / 180;
 
 export default function StrategyScope({ className = '' }: { className?: string }) {
   const t = useTranslations('intro.pillarsSection.offer.strategy.scope');
@@ -97,10 +100,7 @@ export default function StrategyScope({ className = '' }: { className?: string }
     };
   }, [reduce]);
 
-  const note =
-    selected === null
-      ? ''
-      : `${t(`items.${LENSES[selected].key}.label`)}. ${t(`items.${LENSES[selected].key}.detail`)}`;
+  const active = open && selected !== null ? LENSES[selected] : null;
 
   return (
     <div ref={slotRef} className={`${styles.slot} ${className}`}>
@@ -120,6 +120,22 @@ export default function StrategyScope({ className = '' }: { className?: string }
         >
           <div className={styles.dial}>
             <div className={styles.ring} aria-hidden="true" />
+            <div
+              className={styles.spoke}
+              aria-hidden="true"
+              data-visible={active ? 'true' : 'false'}
+              style={{ transform: `rotate(${selected === null ? -90 : selected * 60 - 90}deg)` }}
+            />
+            {LENSES.map((lens, index) => (
+              <span
+                key={lens.key}
+                aria-hidden="true"
+                className={styles.pip}
+                style={{
+                  transform: `translate(${Math.cos(angleOf(index)) * RADIUS}px, ${Math.sin(angleOf(index)) * RADIUS}px)`,
+                }}
+              />
+            ))}
             <div
               id={menuId}
               role="menu"
@@ -143,8 +159,7 @@ export default function StrategyScope({ className = '' }: { className?: string }
               }}
             >
               {LENSES.map((lens, index) => {
-                const angle = ((index * 60 - 90) * Math.PI) / 180;
-                const radius = open ? OPEN_RADIUS : CLOSED_RADIUS;
+                const angle = angleOf(index);
                 const Icon = lens.Icon;
                 return (
                   <button
@@ -159,18 +174,22 @@ export default function StrategyScope({ className = '' }: { className?: string }
                     tabIndex={open && focused === index ? 0 : -1}
                     onFocus={() => setFocused(index)}
                     className={styles.tool}
+                    data-side={lens.side}
                     style={{
-                      transform: `translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`,
+                      transform: `translate(${Math.cos(angle) * RADIUS}px, ${Math.sin(angle) * RADIUS}px) scale(${open ? 1 : 0.4})`,
                       opacity: open ? 1 : 0,
                       visibility: open ? 'visible' : 'hidden',
+                      transitionDelay: open ? `${index * 25}ms` : '0ms',
                     }}
                     onClick={(event) => {
                       setInstant(event.detail === 0);
                       setSelected(index);
                     }}
                   >
-                    <Icon strokeWidth={1.5} aria-hidden="true" />
-                    <span>{t(`items.${lens.key}.label`)}</span>
+                    <span className={styles.chip}>
+                      <Icon strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    <span className={styles.label}>{t(`items.${lens.key}.label`)}</span>
                   </button>
                 );
               })}
@@ -193,12 +212,19 @@ export default function StrategyScope({ className = '' }: { className?: string }
                 }
               }}
             >
-              {open ? <X strokeWidth={1.75} aria-hidden="true" /> : t('center')}
+              {open ? <X strokeWidth={1.5} aria-hidden="true" /> : <span className={styles.center}>{t('center')}</span>}
             </button>
           </div>
         </div>
         <p id={noteId} className={styles.note} aria-live="polite">
-          {note}
+          {active ? (
+            <>
+              <span className={styles.noteLabel}>{t(`items.${active.key}.label`)}</span>{' '}
+              {t(`items.${active.key}.detail`)}
+            </>
+          ) : (
+            <span className={styles.noteHint}>{t('menu')}</span>
+          )}
         </p>
       </div>
     </div>
