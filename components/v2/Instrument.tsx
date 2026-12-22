@@ -308,6 +308,16 @@ export function Aperture({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  // Only on wide screens with a mouse. On phones the block is many screens tall and a fast
+  // swipe outruns the spring, leaving it clipped mid-read with the text cut off at the sides.
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+    const update = () => setEnabled(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 100%', 'start 18%'] });
   // A damped spring on top of scroll gives the reveal weight: it trails the wheel and settles.
   const progress = useSpring(scrollYProgress, { stiffness: 55, damping: 20, mass: 1.6, restDelta: 0.0005 });
@@ -325,7 +335,7 @@ export function Aperture({
   return (
     <motion.div
       ref={ref}
-      style={reduce ? undefined : { clipPath, scale, y, transformOrigin: '50% 0%' }}
+      style={reduce || !enabled ? undefined : { clipPath, scale, y, transformOrigin: '50% 0%' }}
       className={className}
     >
       {children}
