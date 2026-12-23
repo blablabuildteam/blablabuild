@@ -1,49 +1,101 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
-import { Check, Plus, X } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { BlablaLogo } from '@/components/ui/BlablaLogo';
+import TwoSides, { type BackSide } from '@/components/v2/TwoSides';
 import VibeCheckRequest from '@/components/v2/VibeCheckRequest';
 
 /**
- * One page, one question: which domain may we look at?
- * Deliberately without navigation, sources or animation. Everything here is about the free
- * pre-scan; the full story lives on /vibe-check.
+ * Google Ads lander. One question: which domain may we look at?
+ * Lime opens and closes the page; in between, evidence instead of claims.
+ * No navigation on purpose. The full story lives on /vibe-check.
  */
 
-export const HEADLINES = {
+export const HEADLINES: Record<'algemeen' | 'ai' | 'pentest', { title: string; sub: string; back: BackSide }> = {
   algemeen: {
-    title: 'Lekt jouw app data?',
-    sub: 'Vul je domein in. Wij kijken van buitenaf mee en bespreken de uitkomst met je.',
+    title: 'Lekt jouw app of website data?',
+    sub: 'Aan de voorkant zie je het niet. Vul je domein in, dan kijken wij gratis van buitenaf en bespreken we de uitkomst met je.',
+    back: 'tabel',
   },
   ai: {
     title: 'Gebouwd met AI. Ook veilig?',
-    sub: 'Lovable, Bolt, Cursor of Claude Code: vul je domein in. Wij kijken van buitenaf of er iets openstaat.',
+    sub: 'Lovable, Bolt, Cursor of Claude Code: het werkt snel, maar er blijft ook snel iets openstaan. Wij kijken er gratis naar.',
+    back: 'sleutel',
   },
   pentest: {
     title: 'Weten of je een pentest nodig hebt?',
-    sub: 'Begin met een gratis pre-scan. Wij kijken van buitenaf naar je app en zeggen eerlijk of verder testen zin heeft.',
+    sub: 'Begin met een gratis pre-scan. Wij kijken van buitenaf naar je app of website en zeggen eerlijk of verder testen zin heeft.',
+    back: 'rapport',
   },
-} as const;
+};
 
 export type AdVariant = keyof typeof HEADLINES;
 
+const CLIENTS = [
+  ['heineken', 'Heineken', 76],
+  ['adidas', 'Adidas', 52],
+  ['eneco', 'Eneco', 70],
+  ['bitvavo', 'Bitvavo', 80],
+  ['rabobank', 'Rabobank', 84],
+] as const;
+
+const code = 'font-mono text-[14px] leading-[1.9] sm:text-[15px]';
+
+const FINDINGS: { title: string; body: string; proof: ReactNode }[] = [
+  {
+    title: 'Een database die voor iedereen openstaat',
+    body: 'Je site vraagt om een login. De database erachter soms niet.',
+    proof: (
+      <div className={code}>
+        <p className="text-white/65">Vraag alle klanten op, zonder in te loggen</p>
+        <p className="mt-1 text-white">
+          Antwoord: <span className="bg-[#ff4d3d] px-1.5 py-0.5 text-bla-dark">1.284 klanten</span>
+        </p>
+      </div>
+    ),
+  },
+  {
+    title: 'Sleutels die in de browser staan',
+    body: 'Wie de code van je pagina opent, leest mee. En kan op jouw kosten verder.',
+    proof: (
+      <div className={code}>
+        <p className="text-white/65">app.js, regel 212</p>
+        <p className="mt-1 break-all text-white">
+          apiKey: <span className="bg-[#ff4d3d] px-1.5 py-0.5 text-bla-dark">&quot;sk_live_VOORBEELD&quot;</span>
+        </p>
+      </div>
+    ),
+  },
+  {
+    title: 'Software met een bekend lek',
+    body: 'Lekken in oude versies zijn openbaar. Aanvallers zoeken er automatisch op.',
+    proof: (
+      <div className={code}>
+        <p className="text-white/65">Webserver</p>
+        <p className="mt-1 text-white">
+          Drie jaar oud, <span className="bg-[#ffc46b] px-1.5 py-0.5 text-bla-dark">update beschikbaar</span>
+        </p>
+      </div>
+    ),
+  },
+  {
+    title: 'Instellingen die niemand heeft aangezet',
+    body: 'Kleine dingen, zoals een verlopen certificaat of een ontbrekende beveiligingsregel.',
+    proof: (
+      <div className={code}>
+        <p className="text-white/65">Certificaat in orde</p>
+        <p className="mt-1 text-white">
+          Bescherming tegen vreemde scripts: <span className="bg-[#ffc46b] px-1.5 py-0.5 text-bla-dark">uit</span>
+        </p>
+      </div>
+    ),
+  },
+];
+
 const STEPS = [
-  { t: 'Jij geeft toestemming', d: 'Domein invullen en aanvinken wat we mogen. Zonder jouw akkoord scannen we niets.' },
-  { t: 'Wij kijken van buitenaf', d: 'Binnen ongeveer twee werkdagen, zonder in te loggen of iets te veranderen.' },
-  { t: 'We bespreken het samen', d: '30 minuten online: wat we zagen, wat het betekent en wat eerst moet.' },
-];
-
-const WE_CHECK = [
-  'Databases die voor iedereen openstaan',
-  'Sleutels en wachtwoorden in je browsercode',
-  'Verouderde software met bekende lekken',
-  'Certificaat en beveiligingsinstellingen',
-];
-
-const WE_DONT = [
-  'Inloggen of wachtwoorden proberen',
-  'Gegevens wijzigen, bewaren of delen',
-  'Je app belasten of platleggen',
+  { n: '2 minuten', t: 'Jij geeft akkoord', d: 'Domein invullen en aanvinken wat we mogen. Zonder jouw akkoord scannen we niets.' },
+  { n: '± 2 werkdagen', t: 'Wij kijken van buitenaf', d: 'We loggen niet in, veranderen niets en belasten je site niet. Gegevens bewaren we niet.' },
+  { n: '30 minuten', t: 'We bespreken het samen', d: 'Wat we zagen, wat het betekent en wat eerst moet. In gewone taal.' },
 ];
 
 const FAQ = [
@@ -51,141 +103,134 @@ const FAQ = [
     q: 'Is het echt gratis?',
     a: 'Ja, de scan en het gesprek van 30 minuten. Wil je daarna een volledige Vibe Check, waarbij we ook achter de inlog en in de code kijken, dan kost die vanaf €4.000 excl. btw. Je zit nergens aan vast.',
   },
-  {
-    q: 'Merken onze gebruikers er iets van?',
-    a: 'Nee. We bekijken alleen wat iedere bezoeker kan zien en belasten je app niet.',
-  },
+  { q: 'Merken onze gebruikers er iets van?', a: 'Nee. We bekijken alleen wat iedere bezoeker kan zien.' },
   {
     q: 'Is een pre-scan hetzelfde als een pentest?',
-    a: 'Nee. Een pre-scan laat zien of er van buitenaf iets openstaat. Vinden we niets, dan is dat een goed teken, maar geen garantie dat je app veilig is.',
+    a: 'Nee. Een pre-scan laat zien of er van buitenaf iets openstaat. Vinden we niets, dan is dat een goed teken, maar geen garantie dat alles veilig is.',
   },
-  {
-    q: 'Kan het ook als onze app niet met AI is gebouwd?',
-    a: 'Ja. Het gaat om wat er live staat, niet om hoe het is gemaakt.',
-  },
+  { q: 'Kan het ook voor een gewone website, zonder AI?', a: 'Ja. Het gaat om wat er live staat, niet om hoe het is gemaakt.' },
 ];
 
-const wrap = 'mx-auto w-full max-w-[1080px] px-5 sm:px-8';
-const h2 = 'font-host text-[1.9rem] font-medium leading-[1.08] tracking-[-0.025em] md:text-[2.6rem]';
-
-function List({ title, items, icon }: { title: string; items: string[]; icon: ReactNode }) {
-  return (
-    <div>
-      <h3 className="font-host text-lg font-medium">{title}</h3>
-      <ul className="mt-4 space-y-3">
-        {items.map((item) => (
-          <li key={item} className="flex gap-3 font-host text-base leading-snug text-[#14181d]/75">
-            <span className="mt-[3px] shrink-0">{icon}</span>
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+const wrap = 'mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-12';
+const h2 = 'text-balance font-host text-[2.1rem] font-semibold leading-[1.05] tracking-[-0.03em] sm:text-[2.75rem] lg:text-[3.25rem]';
 
 export default function PrescanLander({ variant }: { variant: AdVariant }) {
   const copy = HEADLINES[variant];
   const source = `ads-prescan-${variant}`;
 
   return (
-    <div className="min-h-screen w-full bg-[#0a0b0e] text-white">
-      <header className={`${wrap} flex h-16 items-center justify-between md:h-20`}>
-        <span className="flex items-center gap-2">
-          <BlablaLogo className="h-[22px] w-[22px]" />
-          <span className="font-sans text-[20.5px] leading-none tracking-[-0.03em]">
-            <span className="font-light text-white/70">blabla</span>
-            <span className="font-bold">build</span>
+    <div className="min-h-screen w-full bg-bla-lime text-bla-dark">
+      <header className={`${wrap} flex h-16 items-center lg:h-20`}>
+        <span className="flex items-center gap-2 font-sans text-[22px] leading-none tracking-[-0.03em]">
+          <BlablaLogo className="h-[24px] w-[24px] rounded-[5px] ring-1 ring-bla-dark" />
+          <span>
+            blabla<span className="font-bold">build</span>
           </span>
         </span>
       </header>
 
       <main>
-        <section className={`${wrap} grid items-center gap-12 pb-16 pt-8 md:pb-24 md:pt-14 lg:grid-cols-[1fr_320px] lg:gap-16`}>
-          <div>
-            <h1 className="max-w-[14ch] text-balance font-host text-[2.6rem] font-medium leading-[1] tracking-[-0.035em] md:text-[4.25rem]">
-              {copy.title}
-            </h1>
-            <p className="mt-5 max-w-lg font-host text-lg leading-relaxed text-white/75">{copy.sub}</p>
+        <section className={`${wrap} grid items-center gap-x-14 gap-y-12 pb-14 pt-6 lg:min-h-[calc(min(100svh,860px)-176px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:pb-20 lg:pt-4`}>
+          <div className="min-w-0">
+            <h1 className="text-balance font-host text-[clamp(2.75rem,4.9vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">{copy.title}</h1>
+            <p className="mt-5 max-w-[34rem] font-host text-[18px] [text-wrap:pretty] leading-relaxed text-bla-dark/85 lg:text-[19px]">{copy.sub}</p>
             <div className="mt-8">
-              <VibeCheckRequest lang="nl" source={`${source}-hero`} path="prescan" trigger="domain" label="Vraag pre-scan aan" compact />
+              <VibeCheckRequest lang="nl" source={`${source}-hero`} path="prescan" trigger="domain" label="Vraag pre-scan aan" compact onLime />
             </div>
-            <p className="font-host text-[15px] text-white/60">Gratis, zonder verplichtingen. We scannen pas na jouw akkoord.</p>
+            <p className="font-host text-[15px] text-bla-dark/80">Je zit nergens aan vast. We scannen pas na jouw akkoord.</p>
           </div>
-
-          <figure className="flex items-center gap-4 lg:block">
-            <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[3px] bg-[#14181d] lg:h-auto lg:w-full lg:aspect-[4/5]">
-              <Image
-                src="/img/jesse-profile.png"
-                alt="Jesse Sander"
-                fill
-                priority
-                className="object-cover object-[50%_30%]"
-                sizes="(min-width: 1024px) 320px, 80px"
-              />
-            </div>
-            <figcaption className="font-host lg:mt-4">
-              <span className="block text-base font-medium">Jesse Sander</span>
-              <span className="block text-[15px] leading-snug text-white/60">Security lead, gespecialiseerd in cloud en AI</span>
-            </figcaption>
-          </figure>
+          <TwoSides back={copy.back} />
         </section>
 
-        <section className="bg-[#f8f6f0] text-[#14181d]">
-          <div className={`${wrap} py-16 md:py-24`}>
-            <h2 className={h2}>Zo werkt het</h2>
-            <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
-              {STEPS.map((s, i) => (
-                <li key={s.t} className="border-t border-[#14181d]/20 pt-5">
-                  <h3 className="font-host text-lg font-medium">
-                    {i + 1}. {s.t}
-                  </h3>
-                  <p className="mt-2 font-host text-base leading-relaxed text-[#14181d]/70">{s.d}</p>
+        <section className="bg-bla-dark text-white">
+          <div className={`${wrap} flex flex-wrap items-center gap-x-10 gap-y-5 pt-9`}>
+            <p className="w-full font-host text-[15px] text-white/70 sm:w-auto">Onze founders werkten voor</p>
+            {CLIENTS.map(([file, name, w]) => (
+              <Image key={file} src={`/profile-brand-logos/${file}.png`} alt={name} width={w} height={26} className="h-6 w-auto object-contain brightness-0 invert" />
+            ))}
+          </div>
+
+          <div className={`${wrap} py-16 lg:py-28`}>
+            <h2 className={`${h2} max-w-[17ch]`}>Een lek is vaak gewoon een deur die openstaat</h2>
+            <p className="mt-5 max-w-[36rem] font-host text-[17px] leading-relaxed text-white/75">Dit is waar we in een pre-scan naar kijken. De voorbeelden zijn verzonnen, de fouten niet.</p>
+            <ul className="mt-12 lg:mt-16">
+              {FINDINGS.map((f) => (
+                <li key={f.title} className="grid gap-x-14 gap-y-6 border-t border-white/15 py-8 lg:grid-cols-2 lg:py-10">
+                  <div className="min-w-0">
+                    <h3 className="text-balance font-host text-[1.5rem] font-medium leading-[1.15] tracking-[-0.02em] lg:text-[1.9rem]">{f.title}</h3>
+                    <p className="mt-3 max-w-[30rem] font-host text-[17px] leading-relaxed text-white/70">{f.body}</p>
+                  </div>
+                  <div className="min-w-0 self-center rounded-[6px] bg-black/35 px-5 py-4 lg:px-7 lg:py-6">{f.proof}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="bg-white">
+          <div className={`${wrap} py-16 lg:py-28`}>
+            <h2 className={h2}>Van domein naar duidelijkheid</h2>
+            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-16">
+              {STEPS.map((s) => (
+                <li key={s.t} className="min-w-0">
+                  <p className="font-host text-[2.1rem] font-semibold leading-none tracking-[-0.035em] md:text-[1.75rem] lg:text-[2.6rem]">{s.n}</p>
+                  <h3 className="mt-5 border-t-2 border-bla-dark pt-4 font-host text-[19px] font-medium">{s.t}</h3>
+                  <p className="mt-2 max-w-[24rem] font-host text-[17px] leading-relaxed text-bla-dark/75">{s.d}</p>
                 </li>
               ))}
             </ol>
-
-            <div className="mt-16 grid gap-10 bg-white p-6 md:mt-20 md:grid-cols-2 md:p-10">
-              <List title="Hier kijken we naar" items={WE_CHECK} icon={<Check aria-hidden className="h-[18px] w-[18px] text-[#14181d]" />} />
-              <List title="Dit doen we niet" items={WE_DONT} icon={<X aria-hidden className="h-[18px] w-[18px] text-[#14181d]/45" />} />
-            </div>
           </div>
         </section>
 
-        <section className="bg-white text-[#14181d]">
-          <div className={`${wrap} grid gap-8 py-16 md:py-24 lg:grid-cols-[1fr_2fr]`}>
+        <section className="grid bg-[#11151a] text-white lg:grid-cols-2">
+          <div className="relative aspect-[5/4] w-full lg:aspect-auto lg:min-h-[620px]">
+            <Image src="/img/jesse-profile.png" alt="Jesse Sander" fill className="object-cover object-[50%_25%]" sizes="(min-width: 1024px) 50vw, 100vw" />
+          </div>
+          <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:px-16 lg:py-20">
+            <h2 className={`${h2} max-w-[13ch]`}>Je praat met iemand die het zelf doet</h2>
+            <p className="mt-6 max-w-[32rem] font-host text-[18px] leading-relaxed text-white/80">
+              Jesse Sander is onze security lead, met brede kennis van cloud, software en AI. Hij doet elke Vibe Check persoonlijk.
+            </p>
+            <p className="mt-4 max-w-[32rem] font-host text-[18px] leading-relaxed text-white/80">
+              Is er iets gevonden, dan hoor je wat het betekent voor je bedrijf. Je kunt het zelf oplossen, of door ons laten doen.
+            </p>
+          </div>
+        </section>
+
+        <section className="bg-white">
+          <div className={`${wrap} grid gap-10 py-16 lg:grid-cols-[1fr_1.6fr] lg:py-28`}>
             <h2 className={h2}>Goed om te weten</h2>
-            <div className="border-t border-[#14181d]/15">
-              {FAQ.map((f) => (
-                <details key={f.q} className="group border-b border-[#14181d]/15">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-host text-lg leading-snug [&::-webkit-details-marker]:hidden">
+            <div>
+              {FAQ.map((f, i) => (
+                <details key={f.q} open={i === 0} className="group border-t border-bla-dark/20 last:border-b">
+                  <summary className="flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-4 py-4 font-host text-[19px] font-medium leading-snug focus-visible:outline focus-visible:outline-2 focus-visible:outline-bla-dark [&::-webkit-details-marker]:hidden">
                     {f.q}
-                    <Plus aria-hidden className="h-5 w-5 shrink-0 text-[#14181d]/50 transition-transform group-open:rotate-45" />
+                    <Plus aria-hidden className="h-6 w-6 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none" />
                   </summary>
-                  <p className="max-w-xl pb-6 font-host text-base leading-relaxed text-[#14181d]/70">{f.a}</p>
+                  <p className="max-w-[38rem] pb-7 font-host text-[17px] leading-relaxed text-bla-dark/80">{f.a}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        <section className={`${wrap} py-16 md:py-24`}>
-          <h2 className={h2}>Welk domein mogen we bekijken?</h2>
-          <div className="mt-7">
-            <VibeCheckRequest lang="nl" source={`${source}-slot`} path="prescan" trigger="domain" label="Vraag pre-scan aan" compact />
-          </div>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3 font-host text-[15px] text-white/60">
-            Liever eerst even overleggen?
-            <VibeCheckRequest lang="nl" source={`${source}-call`} path="call" size="sm" variant="secondary" />
+        <section className={`${wrap} grid gap-x-14 gap-y-8 py-16 lg:grid-cols-2 lg:items-end lg:py-28`}>
+          <h2 className="max-w-[12ch] text-balance font-host text-[2.6rem] font-semibold leading-[1] tracking-[-0.04em] sm:text-[3.5rem] lg:text-[4.5rem]">Kijk of er iets openstaat</h2>
+          <div className="min-w-0">
+            <VibeCheckRequest lang="nl" source={`${source}-slot`} path="prescan" trigger="domain" label="Vraag pre-scan aan" compact onLime />
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3 font-host text-[16px]">
+              Liever eerst overleggen?
+              <VibeCheckRequest lang="nl" source={`${source}-call`} path="call" size="sm" variant="secondary" onLime />
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/10">
-        <div className={`${wrap} flex flex-wrap gap-x-6 gap-y-2 py-6 font-host text-[14px] text-white/55`}>
+      <footer className="border-t border-bla-dark/20">
+        <div className={`${wrap} flex flex-wrap gap-x-8 gap-y-2 py-6 font-host text-[15px]`}>
           <span>blablabuild</span>
-          <a href="mailto:team@blablabuild.com" className="hover:text-white">team@blablabuild.com</a>
-          <a href="/privacy" target="_blank" className="hover:text-white">Privacy</a>
+          <a href="mailto:team@blablabuild.com" className="underline-offset-4 hover:underline">team@blablabuild.com</a>
+          <a href="/privacy" target="_blank" className="underline-offset-4 hover:underline">Privacy</a>
         </div>
       </footer>
     </div>

@@ -7,8 +7,8 @@ import PrescanLander, { HEADLINES, type AdVariant } from '@/components/v2/Presca
  * `?v=` picks the headline that matches the ad group: ai | pentest (default: general).
  */
 export const metadata: Metadata = {
-  title: 'Gratis pre-scan van je app | blablabuild',
-  description: 'Vul je domein in. Wij kijken van buitenaf of je app data lekt en bespreken de uitkomst met je. Gratis.',
+  title: 'Gratis pre-scan van je app of website | blablabuild',
+  description: 'Vul je domein in. Wij kijken van buitenaf of je app of website data lekt en bespreken de uitkomst met je. Gratis.',
   robots: { index: false, follow: false },
 };
 

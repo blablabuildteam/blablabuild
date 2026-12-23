@@ -1,7 +1,7 @@
 /** Shared between the Vibe Check request form and /api/vibe-check. */
 
 /** Bump when the pre-scan consent wording changes; stored with every pre-scan request. */
-export const PRESCAN_CONSENT_VERSION = '2026-12-15';
+export const PRESCAN_CONSENT_VERSION = '2026-12-23';
 
 /** "https://App.Example.com/login?x=1" -> "app.example.com"; '' when it isn't a plausible hostname. */
 export function normalizeDomain(input: string): string {

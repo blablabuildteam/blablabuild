@@ -38,7 +38,7 @@ const FLOW: Record<VibeCheckPath, Step[]> = {
 
 const COPY = {
   nl: {
-    trigger: { prescan: 'Gratis pre-scan', call: 'Plan een verkenningsgesprek', any: 'Check je app' },
+    trigger: { prescan: 'Gratis pre-scan', call: 'Plan een verkenningsgesprek', any: 'Check je app of website' },
     kicker: 'Vibe Check',
     step: (n: number, total: number) => `Stap ${n} van ${total}`,
     chooseTitle: 'Hoe wil je beginnen?',
@@ -51,35 +51,35 @@ const COPY = {
       },
       call: {
         label: 'Verkenningsgesprek',
-        body: 'Eerst even sparren over je app of je plannen? Drie korte vragen en we plannen een gesprek.',
+        body: 'Eerst even sparren over je app, website of plannen? Drie korte vragen en we plannen een gesprek.',
         meta: '30 min · online',
       },
     },
     scopeTitle: 'Welk domein mogen we scannen?',
     scopeConfirm: (d: string) => `Mogen we ${d} bekijken?`,
-    domain: 'Domein of URL van je app',
-    domainPh: 'app.jouwbedrijf.nl',
-    domainInvalid: 'Vul een geldig domein in, bijv. app.jouwbedrijf.nl.',
+    domain: 'Domein van je app of website',
+    domainPh: 'jouwbedrijf.nl',
+    domainInvalid: 'Vul een geldig domein in, bijv. jouwbedrijf.nl.',
     weDo: 'Wat we doen',
     weDoItems: [
-      'Kijken wat je app publiek laat zien, zoals iedere bezoeker',
+      'Kijken wat je app of website publiek laat zien, zoals iedere bezoeker',
       'Zoeken naar open databases en sleutels in de browsercode',
       'Softwareversies, certificaat en beveiligingsinstellingen checken',
     ],
     weDont: 'Wat we niet doen',
     weDontItems: [
       'Inloggen, wachtwoorden proberen of gegevens wijzigen',
-      'Je app belasten, platleggen of aanvallen',
+      'Je app of website belasten, platleggen of aanvallen',
       'Gevonden gegevens bewaren of met anderen delen',
     ],
     consentAuth: 'Ik ben bevoegd om namens de eigenaar van dit domein toestemming te geven.',
     consentScan:
       'Ik geef blablabuild toestemming om dit domein eenmalig van buitenaf te scannen, binnen de grenzen hierboven.',
     consentMissing: 'Vink beide vakjes aan om de pre-scan aan te vragen.',
-    q1: 'Waarmee is jullie app gebouwd?',
+    q1: 'Waarmee is jullie app of website gebouwd?',
     q1Sub: 'Kies wat van toepassing is. Weet je het niet zeker? Dat is ook een antwoord.',
     q2: 'Wat staat er op het spel?',
-    stage: 'Waar staat de app nu?',
+    stage: 'Waar staat het project nu?',
     data: 'Welke gegevens gaan erdoorheen?',
     multi: 'meerdere mogelijk',
     next: 'Volgende',
@@ -138,7 +138,7 @@ const COPY = {
     invalid: 'Vul je naam en een geldig e-mailadres in.',
   },
   en: {
-    trigger: { prescan: 'Free pre-scan', call: 'Book an exploratory call', any: 'Check your app' },
+    trigger: { prescan: 'Free pre-scan', call: 'Book an exploratory call', any: 'Check your app or website' },
     kicker: 'Vibe Check',
     step: (n: number, total: number) => `Step ${n} of ${total}`,
     chooseTitle: 'How would you like to start?',
@@ -151,25 +151,25 @@ const COPY = {
       },
       call: {
         label: 'Exploratory call',
-        body: 'Want to talk through your app or plans first? Three quick questions and we schedule a call.',
+        body: 'Want to talk through your app, website or plans first? Three quick questions and we schedule a call.',
         meta: '30 min · online',
       },
     },
     scopeTitle: 'Which domain may we scan?',
     scopeConfirm: (d: string) => `May we take a look at ${d}?`,
-    domain: 'Your app’s domain or URL',
-    domainPh: 'app.yourcompany.com',
-    domainInvalid: 'Please enter a valid domain, e.g. app.yourcompany.com.',
+    domain: 'Domain of your app or website',
+    domainPh: 'yourcompany.com',
+    domainInvalid: 'Please enter a valid domain, e.g. yourcompany.com.',
     weDo: 'What we do',
     weDoItems: [
-      'Look at what your app shows publicly, like any visitor',
+      'Look at what your app or website shows publicly, like any visitor',
       'Search for open databases and keys in the browser code',
       'Check software versions, certificate and security settings',
     ],
     weDont: 'What we don’t do',
     weDontItems: [
       'Log in, try passwords or change any data',
-      'Load, take down or attack your app',
+      'Load, take down or attack your app or website',
       'Keep any data we find or share it with others',
     ],
     consentAuth: 'I am authorised to give consent on behalf of the owner of this domain.',
@@ -178,7 +178,7 @@ const COPY = {
     q1: 'What did you build it with?',
     q1Sub: 'Pick whatever applies. Not sure? That’s an answer too.',
     q2: 'What’s at stake?',
-    stage: 'Where is the app right now?',
+    stage: 'Where is the project right now?',
     data: 'What data goes through it?',
     multi: 'pick any',
     next: 'Next',
@@ -351,6 +351,7 @@ export default function VibeCheckRequest({
   variant = 'primary',
   trigger = 'button',
   compact = false,
+  onLime = false,
 }: {
   lang: Lang;
   source: string;
@@ -367,6 +368,8 @@ export default function VibeCheckRequest({
   trigger?: 'button' | 'domain';
   /** Ask only name and email in the last step. */
   compact?: boolean;
+  /** The trigger sits on the lime ground: ink button, white field. */
+  onLime?: boolean;
 }) {
   const c = COPY[lang];
   const reduce = useReducedMotion();
@@ -949,7 +952,9 @@ export default function VibeCheckRequest({
   const triggerCls =
     variant === 'primary'
       ? 'bg-bla-lime text-bla-dark hover:bg-bla-lime/90 hover:shadow-[0_15px_40px_-15px_rgba(206,255,0,0.6)]'
-      : 'border border-white/15 text-white hover:border-white/40 hover:bg-white/5';
+      : onLime
+        ? 'border border-bla-dark text-bla-dark hover:bg-bla-dark hover:text-white'
+        : 'border border-white/15 text-white hover:border-white/40 hover:bg-white/5';
 
   if (trigger === 'domain') {
     return (
@@ -963,7 +968,7 @@ export default function VibeCheckRequest({
           }}
           className="w-full max-w-xl"
         >
-          <label htmlFor={`${uid}-start`} className="font-host text-[13px] text-white/70">
+          <label htmlFor={`${uid}-start`} className={`font-host text-[15px] font-medium ${onLime ? 'text-bla-dark' : 'text-white/70'}`}>
             {c.domain}
           </label>
           <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
@@ -981,19 +986,27 @@ export default function VibeCheckRequest({
               placeholder={c.domainPh}
               aria-invalid={!open && error === 'domain'}
               aria-describedby={`${uid}-start-error`}
-              className="h-14 w-full min-w-0 shrink-0 rounded-[3px] border border-white/25 bg-white/[0.07] px-4 font-host text-[16px] text-white outline-none transition-colors placeholder:text-white/40 focus:border-bla-lime sm:w-auto sm:flex-1 sm:shrink"
+              className={`h-14 w-full min-w-0 shrink-0 rounded-[3px] border px-4 font-host text-[17px] outline-none transition-colors sm:w-auto sm:flex-1 sm:shrink ${
+                onLime
+                  ? 'border-transparent bg-white text-bla-dark placeholder:text-bla-dark/50 focus:border-bla-dark focus:ring-1 focus:ring-bla-dark'
+                  : 'border-white/25 bg-white/[0.07] text-white placeholder:text-white/40 focus:border-bla-lime'
+              }`}
             />
             <button
               ref={triggerRef}
               type="submit"
               aria-haspopup="dialog"
-              className="group inline-flex h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] bg-bla-lime px-6 font-host text-[16px] font-medium text-bla-dark transition-colors hover:bg-bla-lime/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bla-lime"
+              className={`group inline-flex h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] px-6 font-host text-[16px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                onLime
+                  ? 'bg-bla-dark text-white hover:bg-black focus-visible:outline-bla-dark'
+                  : 'bg-bla-lime text-bla-dark hover:bg-bla-lime/90 focus-visible:outline-bla-lime'
+              }`}
             >
               {label || c.trigger.prescan}
               <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </button>
           </div>
-          <p id={`${uid}-start-error`} role="alert" className="mt-2 min-h-[1.25rem] font-host text-[13px] text-[#ff9d92]">
+          <p id={`${uid}-start-error`} role="alert" className={`mt-2 min-h-[1.25rem] font-host text-[14px] ${onLime ? 'font-medium text-[#a3160a]' : 'text-[#ff9d92]'}`}>
             {!open && error === 'domain' ? c.domainInvalid : ''}
           </p>
         </form>

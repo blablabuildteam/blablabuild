@@ -126,8 +126,8 @@ const INCIDENTS: {
     causes: [{ nl: 'Verouderde software', en: 'Outdated software' }],
     verdict: 'yes',
     verdictNote: {
-      nl: 'Welke softwareversies je app gebruikt en of daar bekende lekken in zitten.',
-      en: 'Which software versions your app runs and whether they have known flaws.',
+      nl: 'Welke softwareversies je app of website gebruikt en of daar bekende lekken in zitten.',
+      en: 'Which software versions your app or website runs and whether they have known flaws.',
     },
     source: {
       label: 'NOS',
@@ -150,8 +150,8 @@ const INCIDENTS: {
     causes: [{ nl: 'Oorzaak niet openbaar', en: 'Cause not disclosed' }],
     verdict: 'no',
     verdictNote: {
-      nl: 'Een aanval op de interne IT van een concern valt buiten een check van je app.',
-      en: 'An attack on a group’s internal IT is outside a check of your app.',
+      nl: 'Een aanval op de interne IT van een concern valt buiten een check van je app of website.',
+      en: 'An attack on a group’s internal IT is outside a check of your app or website.',
     },
     source: { label: 'Cybernews', href: 'https://cybernews.com/news/ahold-delhaize-cyberattack/' },
   },
@@ -333,8 +333,8 @@ const PHASES: {
     title: { nl: 'Vibe Check', en: 'Vibe Check' },
     price: VIBE_CHECK_PRICE,
     body: {
-      nl: 'Een ervaren security lead leest je code en test je app. Gevonden lekken proberen we ook echt te misbruiken, binnen afspraken die je vooraf tekent. Scans gebruiken we als hulpmiddel.',
-      en: 'An experienced security lead reads your code and tests your app. We also try to actually exploit what we find, within limits you sign off up front. Scans are just a tool.',
+      nl: 'Een ervaren security lead leest je code en test je app of website. Gevonden lekken proberen we ook echt te misbruiken, binnen afspraken die je vooraf tekent. Scans gebruiken we als hulpmiddel.',
+      en: 'An experienced security lead reads your code and tests your app or website. We also try to actually exploit what we find, within limits you sign off up front. Scans are just a tool.',
     },
     items: [
       { nl: 'Rapport per risico, in gewone taal', en: 'Report per risk, in plain language' },
@@ -354,7 +354,7 @@ const PHASES: {
       en: 'Sometimes patching is enough, sometimes rebuilding is cheaper. We say so honestly.',
     },
     items: [
-      { nl: 'Lekken dichten in je bestaande app', en: 'Close the holes in your current app' },
+      { nl: 'Lekken dichten in je bestaande app of website', en: 'Close the holes in your current app or website' },
       { nl: 'Of productieklaar herbouwen', en: 'Or rebuild production-ready' },
       { nl: 'Jij blijft eigenaar van code en data', en: 'You keep ownership of code and data' },
     ],
@@ -365,8 +365,8 @@ const PHASES: {
     title: { nl: 'Beschermlaag', en: 'Protection layer' },
     price: { nl: 'Op maat', en: 'Tailored' },
     body: {
-      nl: 'Er worden elke dag nieuwe lekken ontdekt, door AI nog sneller. Daarom houden we je app daarna in de gaten.',
-      en: 'New vulnerabilities are found every day, and AI makes that even faster. So we keep watching your app afterwards.',
+      nl: 'Er worden elke dag nieuwe lekken ontdekt, door AI nog sneller. Daarom houden we je app of website daarna in de gaten.',
+      en: 'New vulnerabilities are found every day, and AI makes that even faster. So we keep watching your app or website afterwards.',
     },
     items: [
       { nl: 'Application firewall, waar je hosting dat toelaat', en: 'Application firewall, where your hosting allows it' },
@@ -392,7 +392,7 @@ const PHASES: {
 ];
 
 const NEEDS: L[] = [
-  { nl: 'Een link naar de app', en: 'A link to the app' },
+  { nl: 'Een link naar de app of website', en: 'A link to the app or website' },
   { nl: 'Een testaccount, liefst twee', en: 'A test account, ideally two' },
   { nl: 'Getekende toestemming om te testen', en: 'Signed permission to test' },
   { nl: 'Liefst ook toegang tot de code', en: 'Ideally, access to the code too' },
@@ -402,8 +402,8 @@ const FAQ: { q: L; a: L }[] = [
   {
     q: { nl: 'Wat doet de gratis pre-scan precies?', en: 'What exactly does the free pre-scan do?' },
     a: {
-      nl: 'We kijken van buitenaf naar je app, zoals iedere bezoeker dat kan: open databases, sleutels in de browsercode, verouderde software en beveiligingsinstellingen. We loggen niet in, wijzigen niets en belasten je app niet. We scannen alleen met jouw toestemming en nadat we hebben gecheckt dat het domein bij jullie hoort. De resultaten bespreken we samen in een gesprek van 30 minuten. Een pre-scan vervangt geen volledige Vibe Check: die kijkt ook achter de inlog en in de code.',
-      en: 'We look at your app from the outside, the way any visitor could: open databases, keys in the browser code, outdated software and security settings. We don’t log in, change anything or put load on your app. We only scan with your permission and after checking the domain is yours. We go through the results together in a 30-minute call. A pre-scan doesn’t replace a full Vibe Check, which also looks behind the login and into the code.',
+      nl: 'We kijken van buitenaf naar je app of website, zoals iedere bezoeker dat kan: open databases, sleutels in de browsercode, verouderde software en beveiligingsinstellingen. We loggen niet in, wijzigen niets en belasten hem niet. We scannen alleen met jouw toestemming en nadat we hebben gecheckt dat het domein bij jullie hoort. De resultaten bespreken we samen in een gesprek van 30 minuten. Een pre-scan vervangt geen volledige Vibe Check: die kijkt ook achter de inlog en in de code.',
+      en: 'We look at your app or website from the outside, the way any visitor could: open databases, keys in the browser code, outdated software and security settings. We don’t log in, change anything or put load on it. We only scan with your permission and after checking the domain is yours. We go through the results together in a 30-minute call. A pre-scan doesn’t replace a full Vibe Check, which also looks behind the login and into the code.',
     },
   },
   {
@@ -423,8 +423,8 @@ const FAQ: { q: L; a: L }[] = [
   {
     q: { nl: 'Wat kost een Vibe Check?', en: 'What does a Vibe Check cost?' },
     a: {
-      nl: 'Vanaf €4.000 excl. btw, inclusief één hertest binnen 3 maanden. Na een korte intake weet je de vaste prijs; die hangt af van de omvang van je app. Repareren of herbouwen is een aparte opdracht, met een eigen vaste prijs op basis van de bevindingen.',
-      en: 'From €4,000 excl. VAT, including one retest within 3 months. After a short intake you get a fixed price, depending on the size of your app. Fixing or rebuilding is a separate job, with its own fixed price based on the findings.',
+      nl: 'Vanaf €4.000 excl. btw, inclusief één hertest binnen 3 maanden. Na een korte intake weet je de vaste prijs; die hangt af van de omvang van je app of website. Repareren of herbouwen is een aparte opdracht, met een eigen vaste prijs op basis van de bevindingen.',
+      en: 'From €4,000 excl. VAT, including one retest within 3 months. After a short intake you get a fixed price, depending on the size of your app or website. Fixing or rebuilding is a separate job, with its own fixed price based on the findings.',
     },
   },
   {
@@ -435,7 +435,7 @@ const FAQ: { q: L; a: L }[] = [
     },
   },
   {
-    q: { nl: 'Met welke tools gebouwde apps checken jullie?', en: 'Which tools do you check apps from?' },
+    q: { nl: 'Welke apps en websites checken jullie?', en: 'Which apps and websites do you check?' },
     a: {
       nl: 'Lovable, Bolt, Replit, v0, Base44, Cursor, Claude Code, Codex, Copilot of zelf geschreven. Het gaat om wat er live staat, niet om de tool.',
       en: 'Lovable, Bolt, Replit, v0, Base44, Cursor, Claude Code, Codex, Copilot or hand-written. What matters is what is live, not the tool.',
@@ -590,7 +590,7 @@ function Hero({ lang }: { lang: Lang }) {
             <span className="inline-flex items-center gap-2.5">
               <VoltDot />
               <Mono className="text-white/55">
-                {lang === 'en' ? 'Security for AI-built apps' : 'Security voor AI-gebouwde apps'}
+                {lang === 'en' ? 'Security for apps and websites' : 'Security voor apps en websites'}
               </Mono>
             </span>
             <h1 className="mt-6 font-host text-[2.6rem] font-light leading-[0.98] tracking-[-0.035em] md:text-[4.5rem]">
