@@ -46,7 +46,6 @@ const COPY = {
     paths: {
       prescan: {
         label: 'Gratis pre-scan',
-        badge: 'Meest gekozen',
         body: 'Vul je domein in. Wij kijken van buitenaf mee en bespreken de bevindingen samen met je.',
         meta: 'Resultaat in ±2 werkdagen · 30 min bespreken',
       },
@@ -147,7 +146,6 @@ const COPY = {
     paths: {
       prescan: {
         label: 'Free pre-scan',
-        badge: 'Most chosen',
         body: 'Enter your domain. We take a look from the outside and go through the findings with you.',
         meta: 'Result in ±2 working days · 30 min review',
       },
@@ -239,19 +237,22 @@ const COPY = {
   },
 } as const;
 
-type Opt = { id: string; label: { nl: string; en: string } };
+type Opt = { id: string; logo?: string; label: { nl: string; en: string } };
 
 const BUILT: Opt[] = [
-  { id: 'lovable', label: { nl: 'Lovable', en: 'Lovable' } },
-  { id: 'bolt', label: { nl: 'Bolt', en: 'Bolt' } },
-  { id: 'cursor', label: { nl: 'Cursor', en: 'Cursor' } },
-  { id: 'claude-code', label: { nl: 'Claude Code', en: 'Claude Code' } },
-  { id: 'codex', label: { nl: 'Codex / ChatGPT', en: 'Codex / ChatGPT' } },
-  { id: 'replit', label: { nl: 'Replit', en: 'Replit' } },
-  { id: 'v0', label: { nl: 'v0', en: 'v0' } },
+  { id: 'lovable', logo: 'lovable', label: { nl: 'Lovable', en: 'Lovable' } },
+  { id: 'bolt', logo: 'bolt', label: { nl: 'Bolt', en: 'Bolt' } },
+  { id: 'cursor', logo: 'cursor', label: { nl: 'Cursor', en: 'Cursor' } },
+  { id: 'claude-code', logo: 'claude-code', label: { nl: 'Claude Code', en: 'Claude Code' } },
+  { id: 'codex', logo: 'codex', label: { nl: 'Codex / ChatGPT', en: 'Codex / ChatGPT' } },
+  { id: 'replit', logo: 'replit', label: { nl: 'Replit', en: 'Replit' } },
+  { id: 'v0', logo: 'v0', label: { nl: 'v0', en: 'v0' } },
   { id: 'other', label: { nl: 'Iets anders', en: 'Something else' } },
   { id: 'unknown', label: { nl: 'Weet ik niet', en: 'Not sure' } },
 ];
+
+/** These logos already spell the name, so the label is for screen readers only. */
+const WORDMARKS = new Set(['bolt', 'v0']);
 
 const STAGE: Opt[] = [
   { id: 'live-customers', label: { nl: 'Live, met klanten', en: 'Live, with customers' } },
@@ -703,11 +704,6 @@ export default function VibeCheckRequest({
                             <span className="min-w-0 flex-1">
                               <span className="flex flex-wrap items-center gap-2">
                                 <span className="font-host text-[17px] font-medium text-white">{o.label}</span>
-                                {'badge' in o && (
-                                  <span className="rounded-[2px] bg-bla-lime px-1.5 py-[2px] font-mono text-[9.5px] uppercase tracking-[0.1em] text-bla-dark">
-                                    {o.badge}
-                                  </span>
-                                )}
                               </span>
                               <span className="mt-1 block font-host text-[14px] leading-snug text-white/65">{o.body}</span>
                               <Mono className="mt-2 block text-white/35">{o.meta}</Mono>
@@ -816,7 +812,11 @@ export default function VibeCheckRequest({
                     <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={c.q1}>
                       {BUILT.map((o) => (
                         <Chip key={o.id} selected={built.includes(o.id)} onClick={() => toggle(built, setBuilt, o.id, 'unknown')}>
-                          {o.label[lang]}
+                          {o.logo && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={`/img/tools/${o.logo}.svg`} alt="" className={`h-4 shrink-0 ${WORDMARKS.has(o.logo) ? 'w-auto' : 'w-4'}`} />
+                          )}
+                          <span className={o.logo && WORDMARKS.has(o.logo) ? 'sr-only' : ''}>{o.label[lang]}</span>
                         </Chip>
                       ))}
                     </div>
