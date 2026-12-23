@@ -17,6 +17,8 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Loader2, MessagesSquare, Radar, X } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
+import { getAttribution } from '@/lib/attribution';
+import { trackLeadConversion } from '@/lib/consent';
 import { getSiteVisitorId } from '@/components/SiteInsightsTracker';
 import { CornerMarks, Mono } from './Instrument';
 import { PRESCAN_CONSENT_VERSION, emailMatchesDomain, normalizeDomain } from '@/lib/vibe-check';
@@ -55,6 +57,7 @@ const COPY = {
       },
     },
     scopeTitle: 'Welk domein mogen we scannen?',
+    scopeConfirm: (d: string) => `Mogen we ${d} bekijken?`,
     domain: 'Domein of URL van je app',
     domainPh: 'app.jouwbedrijf.nl',
     domainInvalid: 'Vul een geldig domein in, bijv. app.jouwbedrijf.nl.',
@@ -155,6 +158,7 @@ const COPY = {
       },
     },
     scopeTitle: 'Which domain may we scan?',
+    scopeConfirm: (d: string) => `May we take a look at ${d}?`,
     domain: 'Your app’s domain or URL',
     domainPh: 'app.yourcompany.com',
     domainInvalid: 'Please enter a valid domain, e.g. app.yourcompany.com.',
@@ -344,6 +348,8 @@ export default function VibeCheckRequest({
   path: initialPath,
   label,
   variant = 'primary',
+  trigger = 'button',
+  compact = false,
 }: {
   lang: Lang;
   source: string;
@@ -356,6 +362,10 @@ export default function VibeCheckRequest({
   /** Override the trigger text. */
   label?: string;
   variant?: 'primary' | 'secondary';
+  /** 'domain': a domain field plus button instead of only a button. Use with path="prescan". */
+  trigger?: 'button' | 'domain';
+  /** Ask only name and email in the last step. */
+  compact?: boolean;
 }) {
   const c = COPY[lang];
   const reduce = useReducedMotion();
@@ -417,7 +427,8 @@ export default function VibeCheckRequest({
   const reset = () => {
     setPath(initialPath || 'prescan');
     setStep(initialPath ? FLOW[initialPath][1] : 'choose');
-    setDomainInput('');
+    // With a domain trigger the visitor just typed the next domain; keep it.
+    if (trigger !== 'domain') setDomainInput('');
     setConsentAuth(false);
     setConsentScan(false);
     setBuilt([]);
@@ -446,6 +457,8 @@ export default function VibeCheckRequest({
   const shown = initialPath ? flow.slice(1) : flow;
   const stepNo = shown.indexOf(step) + 1;
   const domain = normalizeDomain(domainInput);
+  // The domain was already entered on the page itself, so don't ask for it twice.
+  const domainGiven = trigger === 'domain' && !!domain;
   const level = riskLevel(stage, data);
   const mismatch = path === 'prescan' && !!domain && EMAIL_RE.test(email) && !emailMatchesDomain(email, domain);
 
@@ -493,11 +506,14 @@ export default function VibeCheckRequest({
             : { built, stage, data, risk: level }),
           lang,
           source,
+          attribution: getAttribution(),
           visitorId: getSiteVisitorId(),
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      const { leadId } = await res.json().catch(() => ({ leadId: undefined }));
       setStatus('done');
+      trackLeadConversion(path, leadId);
       track('vibe_check_form_submitted', { source, path, has_message: !!form.message?.trim(), domain_match: !mismatch });
     } catch {
       setStatus('error');
@@ -715,10 +731,10 @@ export default function VibeCheckRequest({
 
                 {step === 'scope' && (
                   <motion.div key="scope" {...stepAnim} transition={{ duration: 0.2 }} className={pad}>
-                    <h2 id={`${uid}-title`} ref={focusOnMount} tabIndex={-1} className={headingCls}>
-                      {c.scopeTitle}
+                    <h2 id={`${uid}-title`} ref={focusOnMount} tabIndex={-1} className={`${headingCls} [overflow-wrap:anywhere]`}>
+                      {domainGiven ? c.scopeConfirm(domain) : c.scopeTitle}
                     </h2>
-                    <div className="mt-6">
+                    <div className="mt-6" hidden={domainGiven}>
                       <Label htmlFor={`${uid}-domain`} text={c.domain} />
                       <input
                         id={`${uid}-domain`}
@@ -856,15 +872,17 @@ export default function VibeCheckRequest({
                       <p className="mt-2 font-host text-[15px] leading-relaxed text-white/55">{c.contactIntro[path]}</p>
 
                       <div className="mt-6 grid gap-4">
-                        <div className="grid gap-4 sm:grid-cols-2">
+                        <div className={compact ? '' : 'grid gap-4 sm:grid-cols-2'}>
                           <div>
                             <Label htmlFor={`${uid}-name`} text={c.name} />
                             <input id={`${uid}-name`} name="name" autoComplete="name" required className={inputCls} />
                           </div>
-                          <div>
-                            <Label htmlFor={`${uid}-role`} text={c.role} optional={c.optional} />
-                            <input id={`${uid}-role`} name="role" autoComplete="organization-title" className={inputCls} />
-                          </div>
+                          {!compact && (
+                            <div>
+                              <Label htmlFor={`${uid}-role`} text={c.role} optional={c.optional} />
+                              <input id={`${uid}-role`} name="role" autoComplete="organization-title" className={inputCls} />
+                            </div>
+                          )}
                         </div>
                         <div>
                           <Label htmlFor={`${uid}-email`} text={c.email} />
@@ -885,7 +903,7 @@ export default function VibeCheckRequest({
                             </p>
                           )}
                         </div>
-                        <div>
+                        <div hidden={compact}>
                           <Label htmlFor={`${uid}-msg`} text={c.notes[path]} optional={c.optional} />
                           <textarea
                             id={`${uid}-msg`}
@@ -932,6 +950,57 @@ export default function VibeCheckRequest({
     variant === 'primary'
       ? 'bg-bla-lime text-bla-dark hover:bg-bla-lime/90 hover:shadow-[0_15px_40px_-15px_rgba(206,255,0,0.6)]'
       : 'border border-white/15 text-white hover:border-white/40 hover:bg-white/5';
+
+  if (trigger === 'domain') {
+    return (
+      <>
+        <form
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!domain) return setError('domain');
+            onOpen();
+          }}
+          className="w-full max-w-xl"
+        >
+          <label htmlFor={`${uid}-start`} className="font-host text-[13px] text-white/70">
+            {c.domain}
+          </label>
+          <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
+            <input
+              id={`${uid}-start`}
+              value={domainInput}
+              onChange={(e) => {
+                setDomainInput(e.target.value);
+                if (error) setError('');
+              }}
+              inputMode="url"
+              autoComplete="url"
+              autoCapitalize="none"
+              spellCheck={false}
+              placeholder={c.domainPh}
+              aria-invalid={!open && error === 'domain'}
+              aria-describedby={`${uid}-start-error`}
+              className="h-14 w-full min-w-0 shrink-0 rounded-[3px] border border-white/25 bg-white/[0.07] px-4 font-host text-[16px] text-white outline-none transition-colors placeholder:text-white/40 focus:border-bla-lime sm:w-auto sm:flex-1 sm:shrink"
+            />
+            <button
+              ref={triggerRef}
+              type="submit"
+              aria-haspopup="dialog"
+              className="group inline-flex h-14 items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] bg-bla-lime px-6 font-host text-[16px] font-medium text-bla-dark transition-colors hover:bg-bla-lime/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bla-lime"
+            >
+              {label || c.trigger.prescan}
+              <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </button>
+          </div>
+          <p id={`${uid}-start-error`} role="alert" className="mt-2 min-h-[1.25rem] font-host text-[13px] text-[#ff9d92]">
+            {!open && error === 'domain' ? c.domainInvalid : ''}
+          </p>
+        </form>
+        {mounted && createPortal(dialog, document.body)}
+      </>
+    );
+  }
 
   return (
     <>

@@ -165,3 +165,20 @@ export function trackGAEvent(
   }
 }
 
+
+const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID; // AW-123456789
+const GOOGLE_ADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL;
+
+/**
+ * A lead came in. GA4 gets its standard `generate_lead` event; Google Ads gets a conversion
+ * once its ids are configured. Each only with the matching consent. The lead id removes duplicates.
+ */
+export function trackLeadConversion(kind: string, leadId?: string): void {
+  if (typeof window === 'undefined') return;
+  const gtag = (window as any).gtag;
+  if (typeof gtag !== 'function') return;
+  if (hasConsent('analytics')) gtag('event', 'generate_lead', { lead_type: kind, send_to: 'G-3VG2N3Y7MV' });
+  if (hasConsent('marketing') && GOOGLE_ADS_ID && GOOGLE_ADS_LEAD_LABEL) {
+    gtag('event', 'conversion', { send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_LEAD_LABEL}`, transaction_id: leadId });
+  }
+}

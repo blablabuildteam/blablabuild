@@ -6,6 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { initializeGoogleAnalytics, trackPageView, getConsentState, updateGoogleConsent } from '@/lib/consent';
 
 const GA_MEASUREMENT_ID = 'G-3VG2N3Y7MV';
+const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
 
 export default function GoogleAnalytics() {
   const pathname = usePathname();
@@ -65,6 +66,7 @@ export default function GoogleAnalytics() {
               page_path: window.location.pathname,
               anonymize_ip: true
             });
+            ${GOOGLE_ADS_ID ? `gtag('config', '${GOOGLE_ADS_ID}');` : ''}
             
             // Check for existing consent
             try {

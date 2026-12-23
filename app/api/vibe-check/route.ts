@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { nanoid } from 'nanoid';
 import { linkVisitorIdentity, recordSiteEvents } from '@/lib/site-insights';
+import { sanitizeAttribution } from '@/lib/attribution-shared';
+import { sendToCrm } from '@/lib/crm';
 import { PRESCAN_CONSENT_VERSION, emailMatchesDomain, normalizeDomain } from '@/lib/vibe-check';
 
 export const runtime = 'nodejs';
@@ -98,6 +100,28 @@ export async function POST(req: NextRequest) {
   const now = new Date().toISOString();
   let stored = false;
   let mailed = false;
+  const attribution = sanitizeAttribution(body.attribution);
+
+  // Runs next to the mail, so a slow CRM doesn't add up for the visitor.
+  const crm = sendToCrm({
+    leadId,
+    kind,
+    at: now,
+    name,
+    email,
+    role: role || null,
+    message: message || null,
+    domain: domain || null,
+    domainMatch,
+    consentAt: consent ? now : null,
+    consentIp: consentIp || null,
+    consentVersion: consent ? consentVersion : null,
+    built: built.join(', ') || null,
+    data: data.join(', ') || null,
+    stage: stage || null,
+    risk: risk || null,
+    attribution,
+  });
 
   try {
     const res = await recordSiteEvents([
@@ -127,6 +151,12 @@ export async function POST(req: NextRequest) {
           risk: risk || null,
           source,
           lang,
+          gclid: attribution?.gclid || null,
+          gbraid: attribution?.gbraid || null,
+          wbraid: attribution?.wbraid || null,
+          campaign: attribution?.utmCampaign || null,
+          term: attribution?.utmTerm || null,
+          adConsent: attribution?.adConsent ?? null,
         },
       },
     ]);
@@ -169,6 +199,11 @@ export async function POST(req: NextRequest) {
           consentAt: consent ? now : '',
           consentIp,
           consentVersion: consent ? consentVersion : '',
+          campaign: attribution
+            ? [attribution.gclid || attribution.gbraid || attribution.wbraid ? 'Google Ads' : attribution.utmSource, attribution.utmCampaign, attribution.utmTerm]
+                .filter(Boolean)
+                .join(' · ')
+            : '',
         }),
       });
       if (error) throw error;
@@ -180,11 +215,13 @@ export async function POST(req: NextRequest) {
     console.warn('[vibe-check] RESEND_API_KEY missing, mail skipped');
   }
 
-  if (!stored && !mailed) {
+  const inCrm = await crm;
+
+  if (!stored && !mailed && !inCrm) {
     return NextResponse.json({ error: 'not_delivered' }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, leadId });
 }
 
 function internalHtml(lead: {
@@ -206,6 +243,7 @@ function internalHtml(lead: {
   consentAt: string;
   consentIp: string;
   consentVersion: string;
+  campaign: string;
 }): string {
   const row = (label: string, value: string, href?: string) =>
     value
@@ -226,6 +264,7 @@ function internalHtml(lead: {
         <table style="border-collapse:collapse;width:100%;">
           ${row('E-mail', lead.email, `mailto:${lead.email}`)}
           ${row('Route', lead.kind === 'prescan' ? 'Gratis pre-scan' : 'Verkenningsgesprek')}
+          ${row('Campagne', lead.campaign)}
           ${row('Functie', lead.role)}
           ${row('Bedrijf', lead.company, lead.company ? `https://${lead.company}` : undefined)}
           ${row('Domein', lead.domain, lead.domain ? `https://${lead.domain}` : undefined)}

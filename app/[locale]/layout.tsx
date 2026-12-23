@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { locales } from '@/i18n/request';
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import SiteInsightsTracker from "@/components/SiteInsightsTracker";
+import AttributionCapture from "@/components/AttributionCapture";
 import CookieBanner from "@/components/CookieBanner";
 import LocaleScrollRestore from "@/components/LocaleScrollRestore";
 
@@ -89,6 +90,7 @@ export default async function LocaleLayout({
       <Suspense fallback={null}>
         <SiteInsightsTracker />
       </Suspense>
+      <AttributionCapture />
       {children}
       <LocaleScrollRestore />
       <CookieBanner />
