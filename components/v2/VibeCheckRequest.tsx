@@ -3,7 +3,7 @@
 /**
  * Lead entry for the Vibe Check. A button opens a stepped dialog with two routes:
  *
- *  - Free pre-scan: domain + explicit, scoped consent to scan it from the outside,
+ *  - Free pre-scan: built with (optional), domain + explicit, scoped consent to scan it from the outside,
  *    then contact details, then plan the moment to go through the results together.
  *  - Exploratory call: one-tap questions (built with, stage, data), then contact details.
  *
@@ -15,7 +15,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Loader2, MessagesSquare, Radar, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, HelpCircle, Loader2, MessagesSquare, Plus, Radar, X } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { getAttribution } from '@/lib/attribution';
 import { trackLeadConversion } from '@/lib/consent';
@@ -32,7 +32,7 @@ const CALENDLY_URL = 'https://calendly.com/team-blablabuild/30min';
 const MAIL = 'team@blablabuild.com';
 
 const FLOW: Record<VibeCheckPath, Step[]> = {
-  prescan: ['choose', 'scope', 'contact'],
+  prescan: ['choose', 'built', 'scope', 'contact'],
   call: ['choose', 'built', 'stakes', 'contact'],
 };
 
@@ -77,7 +77,11 @@ const COPY = {
       'Ik geef blablabuild toestemming om dit domein eenmalig van buitenaf te scannen, binnen de grenzen hierboven.',
     consentMissing: 'Vink beide vakjes aan om de pre-scan aan te vragen.',
     q1: 'Waarmee is jullie app of website gebouwd?',
-    q1Sub: 'Kies wat van toepassing is. Weet je het niet zeker? Dat is ook een antwoord.',
+    q1For: (d: string) => `Waarmee is ${d} gebouwd?`,
+    q1Sub: 'Tik aan wat je hebt gebruikt. Meer dan één mag.',
+    otherLabel: 'Welke tool of welk platform?',
+    otherPh: 'Bijv. WordPress, Webflow of maatwerk',
+    skip: 'Overslaan',
     q2: 'Wat staat er op het spel?',
     stage: 'Waar staat het project nu?',
     data: 'Welke gegevens gaan erdoorheen?',
@@ -176,7 +180,11 @@ const COPY = {
     consentScan: 'I give blablabuild permission to scan this domain once from the outside, within the limits above.',
     consentMissing: 'Please tick both boxes to request the pre-scan.',
     q1: 'What did you build it with?',
-    q1Sub: 'Pick whatever applies. Not sure? That’s an answer too.',
+    q1For: (d: string) => `What did you build ${d} with?`,
+    q1Sub: 'Tap what you used. More than one is fine.',
+    otherLabel: 'Which tool or platform?',
+    otherPh: 'E.g. WordPress, Webflow or custom code',
+    skip: 'Skip',
     q2: 'What’s at stake?',
     stage: 'Where is the project right now?',
     data: 'What data goes through it?',
@@ -244,10 +252,10 @@ const BUILT: Opt[] = [
   { id: 'bolt', logo: 'bolt', label: { nl: 'Bolt', en: 'Bolt' } },
   { id: 'cursor', logo: 'cursor', label: { nl: 'Cursor', en: 'Cursor' } },
   { id: 'claude-code', logo: 'claude-code', label: { nl: 'Claude Code', en: 'Claude Code' } },
-  { id: 'codex', logo: 'codex', label: { nl: 'Codex / ChatGPT', en: 'Codex / ChatGPT' } },
+  { id: 'codex', logo: 'codex', label: { nl: 'Codex', en: 'Codex' } },
   { id: 'replit', logo: 'replit', label: { nl: 'Replit', en: 'Replit' } },
   { id: 'v0', logo: 'v0', label: { nl: 'v0', en: 'v0' } },
-  { id: 'other', label: { nl: 'Iets anders', en: 'Something else' } },
+  { id: 'other', label: { nl: 'Anders', en: 'Other' } },
   { id: 'unknown', label: { nl: 'Weet ik niet', en: 'Not sure' } },
 ];
 
@@ -328,6 +336,39 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
   );
 }
 
+/** Logo tile. The mark sits in a fixed-height row, so every tile lines up whatever the logo's shape. */
+function ToolTile({ opt, lang, selected, typed, onClick }: { opt: Opt; lang: Lang; selected: boolean; typed?: string; onClick: () => void }) {
+  const wordmark = !!opt.logo && WORDMARKS.has(opt.logo);
+  const Icon = opt.id === 'other' ? Plus : HelpCircle;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`relative flex h-[92px] min-w-0 flex-col items-center justify-center gap-2.5 rounded-[3px] border px-2 font-host text-[13px] leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bla-lime sm:text-[14px] ${
+        selected
+          ? 'border-bla-lime bg-bla-lime/10 text-white'
+          : 'border-white/12 bg-white/[0.03] text-white/75 hover:border-white/35 hover:text-white'
+      }`}
+    >
+      {selected && (
+        <span aria-hidden className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-[2px] bg-bla-lime text-bla-dark">
+          <Check className="h-3 w-3" strokeWidth={3} />
+        </span>
+      )}
+      <span className="flex h-7 items-center justify-center">
+        {opt.logo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`/img/tools/${opt.logo}.svg`} alt="" className={wordmark ? 'h-6 w-auto' : 'h-7 w-7'} />
+        ) : (
+          <Icon aria-hidden className="h-6 w-6 text-white/60" strokeWidth={1.5} />
+        )}
+      </span>
+      <span className={wordmark ? 'sr-only' : 'block w-full truncate py-0.5 text-center'}>{typed || opt.label[lang]}</span>
+    </button>
+  );
+}
+
 function Consent({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
   return (
     <label className="flex cursor-pointer items-start gap-3 font-host text-[14px] leading-snug text-white/80">
@@ -384,6 +425,7 @@ export default function VibeCheckRequest({
   const [consentAuth, setConsentAuth] = useState(false);
   const [consentScan, setConsentScan] = useState(false);
   const [built, setBuilt] = useState<string[]>([]);
+  const [builtOther, setBuiltOther] = useState('');
   const [stage, setStage] = useState('');
   const [data, setData] = useState<string[]>([]);
   const [email, setEmail] = useState('');
@@ -436,6 +478,7 @@ export default function VibeCheckRequest({
     setConsentAuth(false);
     setConsentScan(false);
     setBuilt([]);
+    setBuiltOther('');
     setStage('');
     setData([]);
     setEmail('');
@@ -486,8 +529,22 @@ export default function VibeCheckRequest({
     track('vibe_check_form_path', { source, path: p });
   };
 
+  // What someone typed under "other" replaces the bare "other", so the team reads the real name.
+  const otherNames = built.includes('other') ? builtOther.split(',').map((t) => t.trim()).filter(Boolean) : [];
+  const builtAnswer = otherNames.length ? [...built.filter((b) => b !== 'other'), ...otherNames] : built;
+  const pickTool = (id: string) => {
+    toggle(built, setBuilt, id, 'unknown');
+    if (id === 'other' && !built.includes('other')) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`${uid}-other`);
+        el?.focus({ preventScroll: true });
+        el?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+  };
+
   const canNext =
-    step === 'built' ? built.length > 0 : step === 'stakes' ? !!stage && data.length > 0 : true;
+    step === 'built' ? path === 'prescan' || built.length > 0 : step === 'stakes' ? !!stage && data.length > 0 : true;
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -505,9 +562,10 @@ export default function VibeCheckRequest({
         body: JSON.stringify({
           ...form,
           kind: path,
+          built: builtAnswer,
           ...(path === 'prescan'
             ? { domain, consent: consentAuth && consentScan, consentVersion: PRESCAN_CONSENT_VERSION }
-            : { built, stage, data, risk: level }),
+            : { stage, data, risk: level }),
           lang,
           source,
           attribution: getAttribution(),
@@ -536,7 +594,7 @@ export default function VibeCheckRequest({
     : { initial: { opacity: 0, x: 16 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -16 } };
   const pad = 'px-5 pb-6 pt-6 md:px-7 md:pb-8';
 
-  const nav = (nextLabel?: string, disabled?: boolean, type: 'button' | 'submit' = 'button') => (
+  const nav = (nextLabel?: string, disabled?: boolean, type: 'button' | 'submit' = 'button', quiet = false) => (
     <div className="mt-8 flex gap-3">
       {(idx > 1 || (idx === 1 && !initialPath)) && (
         <button type="button" onClick={back} className={backBtn} aria-label={c.back}>
@@ -547,7 +605,7 @@ export default function VibeCheckRequest({
         type={type}
         disabled={disabled || status === 'sending'}
         onClick={type === 'button' ? next : undefined}
-        className={primaryBtn}
+        className={quiet ? `group flex-1 ${backBtn}` : primaryBtn}
       >
         {status === 'sending' ? (
           <>
@@ -596,7 +654,9 @@ export default function VibeCheckRequest({
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="relative max-h-[92vh] w-full overflow-y-auto overflow-x-hidden rounded-t-[6px] border border-white/12 bg-[#0d1015] text-white shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] md:max-w-[560px] md:rounded-[4px]"
           >
-            <CornerMarks size={10} />
+            <span aria-hidden className="hidden md:contents">
+              <CornerMarks size={10} />
+            </span>
             <div className="sticky top-0 z-10 border-b border-white/10 bg-[#0d1015]">
               <div className="flex items-center justify-between px-5 py-3.5 md:px-7">
                 <span className="flex items-center gap-2.5">
@@ -808,22 +868,42 @@ export default function VibeCheckRequest({
 
                 {step === 'built' && (
                   <motion.div key="built" {...stepAnim} transition={{ duration: 0.2 }} className={pad}>
-                    <h2 id={`${uid}-title`} ref={focusOnMount} tabIndex={-1} className={headingCls}>
-                      {c.q1}
+                    <h2 id={`${uid}-title`} ref={focusOnMount} tabIndex={-1} className={`${headingCls} [overflow-wrap:anywhere]`}>
+                      {path === 'prescan' && domainGiven ? c.q1For(domain) : c.q1}
                     </h2>
-                    <p className="mt-2 font-host text-[15px] leading-relaxed text-white/55">{c.q1Sub}</p>
-                    <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={c.q1}>
+                    <p className="mt-2 font-host text-[15px] leading-relaxed text-white/60">{c.q1Sub}</p>
+                    <div className="mt-6 grid grid-cols-3 gap-2" role="group" aria-label={c.q1}>
                       {BUILT.map((o) => (
-                        <Chip key={o.id} selected={built.includes(o.id)} onClick={() => toggle(built, setBuilt, o.id, 'unknown')}>
-                          {o.logo && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={`/img/tools/${o.logo}.svg`} alt="" className={`h-4 shrink-0 ${WORDMARKS.has(o.logo) ? 'w-auto' : 'w-4'}`} />
-                          )}
-                          <span className={o.logo && WORDMARKS.has(o.logo) ? 'sr-only' : ''}>{o.label[lang]}</span>
-                        </Chip>
+                        <ToolTile
+                          key={o.id}
+                          opt={o}
+                          lang={lang}
+                          selected={built.includes(o.id)}
+                          typed={o.id === 'other' && otherNames.length ? otherNames[0] + (otherNames.length > 1 ? ` +${otherNames.length - 1}` : '') : undefined}
+                          onClick={() => pickTool(o.id)}
+                        />
                       ))}
                     </div>
-                    {nav(undefined, !canNext)}
+                    {built.includes('other') && (
+                      <div className="mt-5">
+                        <Label htmlFor={`${uid}-other`} text={c.otherLabel} />
+                        <input
+                          id={`${uid}-other`}
+                          value={builtOther}
+                          onChange={(e) => setBuiltOther(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key !== 'Enter') return;
+                            e.preventDefault();
+                            next();
+                          }}
+                          maxLength={80}
+                          autoComplete="off"
+                          placeholder={c.otherPh}
+                          className={`${inputCls} !text-[16px]`}
+                        />
+                      </div>
+                    )}
+                    {nav(path === 'prescan' && !built.length ? c.skip : undefined, !canNext, 'button', path === 'prescan' && !built.length)}
                   </motion.div>
                 )}
 

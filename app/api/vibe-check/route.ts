@@ -38,7 +38,7 @@ function cleanList(value: unknown, maxItems: number): string[] {
   if (!Array.isArray(value)) return [];
   return value
     .filter((v): v is string => typeof v === 'string')
-    .map((v) => v.trim().slice(0, 40))
+    .map((v) => v.trim().slice(0, 80))
     .filter(Boolean)
     .slice(0, maxItems);
 }
