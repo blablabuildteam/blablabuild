@@ -3,6 +3,7 @@
 import Script from 'next/script';
 import { useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { REF_PARAM, withoutRef } from '@/lib/attribution-shared';
 import { initializeGoogleAnalytics, trackPageView, getConsentState, updateGoogleConsent } from '@/lib/consent';
 
 const GA_MEASUREMENT_ID = 'G-3VG2N3Y7MV';
@@ -16,7 +17,9 @@ export default function GoogleAnalytics() {
   useEffect(() => {
     if (pathname) {
       const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
-      trackPageView(url);
+      const gtag = (window as any).gtag;
+      if (typeof gtag === 'function') gtag('set', { page_location: withoutRef(window.location.href) });
+      trackPageView(withoutRef(url));
     }
   }, [pathname, searchParams]);
 
@@ -62,6 +65,10 @@ export default function GoogleAnalytics() {
               'wait_for_update': 500
             });
             
+            // The personal code from an outreach link never goes to Google.
+            var clean = function(u){ return u.replace(${REF_PARAM}, '$1').replace(/[?&](?=#|$)/, ''); };
+            gtag('set', { page_location: clean(window.location.href), page_referrer: clean(document.referrer) });
+
             gtag('config', '${GA_MEASUREMENT_ID}', {
               page_path: window.location.pathname,
               anonymize_ip: true

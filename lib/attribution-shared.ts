@@ -18,6 +18,25 @@ export type Attribution = {
 
 export const CLICK_ID_RE = /^[A-Za-z0-9_-]{10,300}$/;
 
+/**
+ * Personal code from an outreach link (?ref=), made by newRefCode() in the CRM: 8 characters,
+ * without i, l, o, 0 and 1. Strict on purpose: other sites add their own ?ref=producthunt,
+ * and those must not show up in the CRM as our outreach.
+ */
+const REF_RE = /^[a-hjkmnp-z2-9]{8}$/;
+
+export function sanitizeRef(value: unknown): string | null {
+  return typeof value === 'string' && REF_RE.test(value) ? value : null;
+}
+
+/** The same code inside a URL. Also inlined in the Google tag, so keep it free of flags beyond g. */
+export const REF_PARAM = /([?&])ref=[a-hjkmnp-z2-9]{8}(?:&|(?=#|$))/g;
+
+/** For every URL that goes to analytics: the personal code is for the CRM only. */
+export function withoutRef(url: string): string {
+  return url.replace(REF_PARAM, '$1').replace(/[?&](?=#|$)/, '');
+}
+
 /** Never trust the browser: keep known fields, in known shapes. */
 export function sanitizeAttribution(value: unknown): Attribution | null {
   if (!value || typeof value !== 'object') return null;

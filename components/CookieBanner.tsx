@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { OPEN_COOKIE_SETTINGS } from '@/components/OpenCookieSettings';
 import { X, Cookie, ChevronDown, ChevronUp } from 'lucide-react';
 import {
   getConsentState,
@@ -32,6 +33,17 @@ export default function CookieBanner() {
       const timer = setTimeout(() => setIsVisible(true), 1000);
       return () => clearTimeout(timer);
     }
+  }, []);
+
+  useEffect(() => {
+    const reopen = () => {
+      const state = getConsentState();
+      if (state) setPreferences(state.preferences);
+      setShowDetails(true);
+      setIsVisible(true);
+    };
+    window.addEventListener(OPEN_COOKIE_SETTINGS, reopen);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen);
   }, []);
 
   const handleAcceptAll = () => {

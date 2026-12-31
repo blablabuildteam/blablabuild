@@ -17,7 +17,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, HelpCircle, Loader2, MessagesSquare, Plus, Radar, X } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
-import { getAttribution } from '@/lib/attribution';
+import { getAttribution, getRef } from '@/lib/attribution';
 import { trackLeadConversion } from '@/lib/consent';
 import { getSiteVisitorId } from '@/components/SiteInsightsTracker';
 import { CornerMarks, Mono } from './Instrument';
@@ -569,6 +569,7 @@ export default function VibeCheckRequest({
           lang,
           source,
           attribution: getAttribution(),
+          ref: getRef(),
           visitorId: getSiteVisitorId(),
         }),
       });

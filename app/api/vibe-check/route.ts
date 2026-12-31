@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { nanoid } from 'nanoid';
 import { linkVisitorIdentity, recordSiteEvents } from '@/lib/site-insights';
-import { sanitizeAttribution } from '@/lib/attribution-shared';
+import { sanitizeAttribution, sanitizeRef } from '@/lib/attribution-shared';
 import { sendToCrm } from '@/lib/crm';
 import { PRESCAN_CONSENT_VERSION, emailMatchesDomain, normalizeDomain } from '@/lib/vibe-check';
 
@@ -101,6 +101,7 @@ export async function POST(req: NextRequest) {
   let stored = false;
   let mailed = false;
   const attribution = sanitizeAttribution(body.attribution);
+  const ref = sanitizeRef(body.ref);
 
   // Runs next to the mail, so a slow CRM doesn't add up for the visitor.
   const crm = sendToCrm({
@@ -120,6 +121,7 @@ export async function POST(req: NextRequest) {
     data: data.join(', ') || null,
     stage: stage || null,
     risk: risk || null,
+    ref,
     attribution,
   });
 
@@ -203,7 +205,9 @@ export async function POST(req: NextRequest) {
             ? [attribution.gclid || attribution.gbraid || attribution.wbraid ? 'Google Ads' : attribution.utmSource, attribution.utmCampaign, attribution.utmTerm]
                 .filter(Boolean)
                 .join(' · ')
-            : '',
+            : ref
+              ? 'Persoonlijke link uit de outreach'
+              : '',
         }),
       });
       if (error) throw error;
@@ -264,7 +268,7 @@ function internalHtml(lead: {
         <table style="border-collapse:collapse;width:100%;">
           ${row('E-mail', lead.email, `mailto:${lead.email}`)}
           ${row('Route', lead.kind === 'prescan' ? 'Gratis pre-scan' : 'Verkenningsgesprek')}
-          ${row('Campagne', lead.campaign)}
+          ${row('Herkomst', lead.campaign)}
           ${row('Functie', lead.role)}
           ${row('Bedrijf', lead.company, lead.company ? `https://${lead.company}` : undefined)}
           ${row('Domein', lead.domain, lead.domain ? `https://${lead.domain}` : undefined)}

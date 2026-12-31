@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { withoutRef } from '@/lib/attribution-shared';
 import { hasConsent } from '@/lib/consent';
 
 const VISITOR_KEY = 'bla_visitor_id';
@@ -142,11 +143,11 @@ export function trackSiteInsight(
   enqueue({
     type,
     name,
-    path: window.location.pathname + window.location.search,
+    path: withoutRef(window.location.pathname + window.location.search),
     title: document.title,
     visitorId: getVisitorId(),
     sessionId: getSessionId(),
-    referrer: document.referrer || undefined,
+    referrer: withoutRef(document.referrer) || undefined,
     utm,
     meta,
     ts: new Date().toISOString(),
