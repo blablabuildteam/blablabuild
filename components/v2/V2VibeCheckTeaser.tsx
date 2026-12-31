@@ -28,7 +28,7 @@ export default function V2VibeCheckTeaser({ href: path }: { href: string }) {
           <span className="inline-flex items-center gap-2.5">
             <VoltDot />
             <Mono className="text-[#f1ede4]/50">
-              {lang === 'en' ? 'Specialism · Vibe Check' : 'Specialisme · Vibe Check'}
+              {lang === 'en' ? 'Vibe Check · free pre-scan' : 'Vibe Check · gratis pre-scan'}
             </Mono>
           </span>
           <p className="mt-4 font-host text-2xl font-light leading-tight tracking-[-0.02em] md:text-[2rem]">
@@ -39,12 +39,12 @@ export default function V2VibeCheckTeaser({ href: path }: { href: string }) {
           </p>
           <p className="mt-3 font-host text-[15px] leading-relaxed text-[#f1ede4]/55">
             {lang === 'en'
-              ? 'We build with AI every day, so we know the usual weak spots. Security check for apps and websites made with Lovable, Cursor, Claude Code or Codex: report, fix plan and honest advice.'
-              : 'We bouwen zelf dagelijks met AI, dus we weten waar zulke apps meestal lekken. Security-check voor apps en websites uit Lovable, Cursor, Claude Code of Codex: rapport, herstelplan en eerlijk advies.'}
+              ? 'We build with AI every day, so we know the usual weak spots. Security check for apps and websites made with Lovable, Cursor, Claude Code or Codex: start with a free pre-scan.'
+              : 'We bouwen zelf dagelijks met AI, dus we weten waar zulke apps meestal lekken. Security-check voor apps en websites uit Lovable, Cursor, Claude Code of Codex: begin met een gratis pre-scan.'}
           </p>
         </div>
         <span className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-[3px] bg-bla-lime px-5 font-host text-sm font-medium text-[#14181d] md:self-auto">
-          {lang === 'en' ? 'View the Vibe Check' : 'Bekijk de Vibe Check'}
+          {lang === 'en' ? 'Start free pre-scan' : 'Start gratis pre-scan'}
           <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </Link>

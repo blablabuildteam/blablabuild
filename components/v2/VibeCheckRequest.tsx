@@ -38,7 +38,7 @@ const FLOW: Record<VibeCheckPath, Step[]> = {
 
 const COPY = {
   nl: {
-    trigger: { prescan: 'Gratis pre-scan', call: 'Plan een verkenningsgesprek', any: 'Check je app of website' },
+    trigger: { prescan: 'Start gratis pre-scan', call: 'Plan een verkenningsgesprek', any: 'Check je app of website' },
     kicker: 'Vibe Check',
     step: (n: number, total: number) => `Stap ${n} van ${total}`,
     chooseTitle: 'Hoe wil je beginnen?',
@@ -105,7 +105,7 @@ const COPY = {
     },
     domainMismatch: (d: string) =>
       `Je e-mailadres hoort niet bij ${d}. Prima, maar dan vragen we je eerst te bevestigen dat jullie eigenaar zijn.`,
-    submit: { prescan: 'Vraag pre-scan aan', call: 'Verstuur' },
+    submit: { prescan: 'Vraag gratis pre-scan aan', call: 'Verstuur' },
     sending: 'Versturen…',
     privacy: {
       prescan:
@@ -142,7 +142,7 @@ const COPY = {
     invalid: 'Vul je naam en een geldig e-mailadres in.',
   },
   en: {
-    trigger: { prescan: 'Free pre-scan', call: 'Book an exploratory call', any: 'Check your app or website' },
+    trigger: { prescan: 'Start free pre-scan', call: 'Book an exploratory call', any: 'Check your app or website' },
     kicker: 'Vibe Check',
     step: (n: number, total: number) => `Step ${n} of ${total}`,
     chooseTitle: 'How would you like to start?',
@@ -207,7 +207,7 @@ const COPY = {
     },
     domainMismatch: (d: string) =>
       `Your email isn’t on ${d}. That’s fine, but we’ll first ask you to confirm you own it.`,
-    submit: { prescan: 'Request pre-scan', call: 'Send' },
+    submit: { prescan: 'Request free pre-scan', call: 'Send' },
     sending: 'Sending…',
     privacy: {
       prescan:

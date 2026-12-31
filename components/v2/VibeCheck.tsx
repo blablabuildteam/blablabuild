@@ -608,17 +608,24 @@ function Hero({ lang }: { lang: Lang }) {
                 ? 'With Lovable, Cursor, Claude Code or Codex your team has a working app in an afternoon. What you don’t see: open databases, keys in the browser and doors without locks. An experienced security lead goes looking for them and explains what each one means for your business.'
                 : 'Met Lovable, Cursor, Claude Code of Codex heeft je team in een middag een werkende app. Wat je niet ziet: open databases, sleutels in de browser en deuren zonder slot. Een ervaren security lead gaat ernaar op zoek en legt uit wat het voor je bedrijf betekent.'}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <VibeCheckRequest lang={lang} source="vibe-check-hero" path="prescan" />
+            <div className="mt-8 max-w-xl">
+              <p className="mb-4 font-host text-[17px] font-medium text-white">
+                {lang === 'en' ? 'Start with a free pre-scan of your app or website.' : 'Begin met een gratis pre-scan van je app of website.'}
+              </p>
+              <VibeCheckRequest lang={lang} source="vibe-check-hero" path="prescan" trigger="domain" />
+            </div>
+            <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-3 font-host text-[15px] text-white/70">
+              {lang === 'en' ? 'Rather talk first?' : 'Liever eerst overleggen?'}
               <VibeCheckRequest
                 lang={lang}
                 source="vibe-check-hero"
                 path="call"
                 variant="secondary"
+                size="sm"
                 label={lang === 'en' ? 'Exploratory call' : 'Verkenningsgesprek'}
               />
             </div>
-            <p className="mt-4 font-host text-[13px] text-white/45">
+            <p className="mt-4 font-host text-[14px] text-white/60">
               {lang === 'en'
                 ? 'Free and without obligation. We scan from the outside only, with your permission, and go through the results together.'
                 : 'Gratis en vrijblijvend. We scannen alleen van buitenaf, met jouw toestemming, en bespreken de resultaten samen.'}
@@ -1047,7 +1054,7 @@ function PrescanBand({ lang }: { lang: Lang }) {
           </span>
           <h3 className="mt-4 font-host text-[1.9rem] font-light leading-[1.05] tracking-[-0.02em] md:text-[2.25rem]">
             {lang === 'en' ? 'Not sure yet? ' : 'Nog niet zeker? '}
-            <span className="font-medium text-bla-lime">{lang === 'en' ? 'Start with a pre-scan.' : 'Begin met een pre-scan.'}</span>
+            <span className="font-medium text-bla-lime">{lang === 'en' ? 'Start with a free pre-scan.' : 'Begin met een gratis pre-scan.'}</span>
           </h3>
           <div className="mt-6">
             <VibeCheckRequest lang={lang} source="vibe-check-prescan-band" path="prescan" size="sm" />
@@ -1257,21 +1264,21 @@ function Who({ lang }: { lang: Lang }) {
           </div>
 
           <div className="lg:col-span-5">
-            <article className="relative overflow-hidden border border-[#14181d]/12 bg-white">
-              <div className="relative aspect-[4/3] w-full bg-[#0f1114]">
-                <Image
-                  src="/img/jesse-profile.png"
-                  alt="Jesse Sander"
-                  fill
-                  quality={95}
-                  className="object-cover object-[50%_30%]"
-                  sizes="(min-width: 1024px) 520px, 100vw"
-                />
-              </div>
+            <article className="border border-[#14181d]/12 bg-white">
               <div className="p-6">
-                <Mono className="text-[#14181d]/45">Security lead</Mono>
-                <h3 className="mt-2 font-host text-xl font-medium">Jesse Sander</h3>
-                <p className="mt-1 font-host text-[13px] text-[#14181d]/50">Security expert · cloud & AI</p>
+                <div className="flex items-center gap-4">
+                  <Image
+                    src="/img/jesse-profile.png"
+                    alt="Jesse Sander"
+                    width={160}
+                    height={160}
+                    className="h-20 w-20 shrink-0 object-cover object-[50%_25%]"
+                  />
+                  <div>
+                    <h3 className="font-host text-xl font-medium">Jesse Sander</h3>
+                    <p className="mt-1 font-host text-[14px] text-[#14181d]/65">Security lead · cloud & AI</p>
+                  </div>
+                </div>
                 <p className="mt-4 font-host text-[15px] leading-relaxed text-[#14181d]/70">
                   {lang === 'en'
                     ? 'Experienced security expert with deep knowledge of cloud, software and AI. Leads every Vibe Check personally.'

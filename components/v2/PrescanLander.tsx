@@ -132,12 +132,13 @@ export default function PrescanLander({ variant }: { variant: AdVariant }) {
       <main>
         <section className={`${wrap} grid items-center gap-x-14 gap-y-12 pb-14 pt-6 lg:min-h-[calc(min(100svh,860px)-176px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:pb-20 lg:pt-4`}>
           <div className="min-w-0">
+            <p className="mb-5 inline-block rounded-[3px] bg-bla-dark px-3 py-1.5 font-host text-[16px] font-medium text-bla-lime">Gratis pre-scan</p>
             <h1 className="text-balance font-host text-[clamp(2.75rem,4.9vw,4.4rem)] font-semibold leading-[0.98] tracking-[-0.045em]">{copy.title}</h1>
             <p className="mt-5 max-w-[34rem] font-host text-[18px] [text-wrap:pretty] leading-relaxed text-bla-dark/85 lg:text-[19px]">{copy.sub}</p>
             <div className="mt-8">
-              <VibeCheckRequest lang="nl" source={`${source}-hero`} path="prescan" trigger="domain" label="Vraag pre-scan aan" compact onLime />
+              <VibeCheckRequest lang="nl" source={`${source}-hero`} path="prescan" trigger="domain" label="Start gratis pre-scan" compact onLime />
             </div>
-            <p className="font-host text-[15px] text-bla-dark/80">Je zit nergens aan vast. We scannen pas na jouw akkoord.</p>
+            <p className="font-host text-[15px] text-bla-dark/80">Kost niets en je zit nergens aan vast. We scannen pas na jouw akkoord.</p>
           </div>
           <TwoSides back={copy.back} />
         </section>
@@ -152,7 +153,7 @@ export default function PrescanLander({ variant }: { variant: AdVariant }) {
 
           <div className={`${wrap} py-16 lg:py-28`}>
             <h2 className={`${h2} max-w-[17ch]`}>Een lek is vaak gewoon een deur die openstaat</h2>
-            <p className="mt-5 max-w-[36rem] font-host text-[17px] leading-relaxed text-white/75">Dit is waar we in een pre-scan naar kijken. De voorbeelden zijn verzonnen, de fouten niet.</p>
+            <p className="mt-5 max-w-[36rem] font-host text-[17px] leading-relaxed text-white/75">Hier kijken we naar in de gratis pre-scan. De voorbeelden zijn verzonnen, de fouten niet.</p>
             <ul className="mt-12 lg:mt-16">
               {FINDINGS.map((f) => (
                 <li key={f.title} className="grid gap-x-14 gap-y-6 border-t border-white/15 py-8 lg:grid-cols-2 lg:py-10">
@@ -169,7 +170,7 @@ export default function PrescanLander({ variant }: { variant: AdVariant }) {
 
         <section className="bg-white">
           <div className={`${wrap} py-16 lg:py-28`}>
-            <h2 className={h2}>Van domein naar duidelijkheid</h2>
+            <h2 className={h2}>Zo werkt de gratis pre-scan</h2>
             <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-16">
               {STEPS.map((s) => (
                 <li key={s.t} className="min-w-0">
@@ -182,18 +183,21 @@ export default function PrescanLander({ variant }: { variant: AdVariant }) {
           </div>
         </section>
 
-        <section className="grid bg-[#11151a] text-white lg:grid-cols-2">
-          <div className="relative aspect-[5/4] w-full lg:aspect-auto lg:min-h-[620px]">
-            <Image src="/img/jesse-profile.png" alt="Jesse Sander" fill className="object-cover object-[50%_25%]" sizes="(min-width: 1024px) 50vw, 100vw" />
-          </div>
-          <div className="flex flex-col justify-center px-5 py-14 sm:px-8 lg:px-16 lg:py-20">
+        <section className="bg-bla-dark text-white">
+          <div className={`${wrap} grid gap-x-14 gap-y-8 py-16 lg:grid-cols-2 lg:py-24`}>
             <h2 className={`${h2} max-w-[13ch]`}>Je praat met iemand die het zelf doet</h2>
-            <p className="mt-6 max-w-[32rem] font-host text-[18px] leading-relaxed text-white/80">
-              Jesse Sander is onze security lead, met brede kennis van cloud, software en AI. Hij doet elke Vibe Check persoonlijk.
-            </p>
-            <p className="mt-4 max-w-[32rem] font-host text-[18px] leading-relaxed text-white/80">
-              Is er iets gevonden, dan hoor je wat het betekent voor je bedrijf. Je kunt het zelf oplossen, of door ons laten doen.
-            </p>
+            <div className="min-w-0">
+              <div className="flex items-center gap-4">
+                <Image src="/img/jesse-profile.png" alt="Jesse Sander" width={160} height={160} className="h-20 w-20 shrink-0 rounded-[6px] object-cover object-[50%_25%]" />
+                <div>
+                  <p className="font-host text-[19px] font-medium">Jesse Sander</p>
+                  <p className="font-host text-[16px] text-white/70">Security lead</p>
+                </div>
+              </div>
+              <p className="mt-6 max-w-[34rem] font-host text-[18px] leading-relaxed text-white/80">
+                Jesse heeft brede kennis van cloud, software en AI en doet elke Vibe Check persoonlijk. Is er iets gevonden, dan hoor je wat het betekent voor je bedrijf. Je kunt het zelf oplossen, of door ons laten doen.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -215,9 +219,9 @@ export default function PrescanLander({ variant }: { variant: AdVariant }) {
         </section>
 
         <section className={`${wrap} grid gap-x-14 gap-y-8 py-16 lg:grid-cols-2 lg:items-end lg:py-28`}>
-          <h2 className="max-w-[12ch] text-balance font-host text-[2.6rem] font-semibold leading-[1] tracking-[-0.04em] sm:text-[3.5rem] lg:text-[4.5rem]">Kijk of er iets openstaat</h2>
+          <h2 className="max-w-[12ch] text-balance font-host text-[2.6rem] font-semibold leading-[1] tracking-[-0.04em] sm:text-[3.5rem] lg:text-[4.5rem]">Kijk gratis of er iets openstaat</h2>
           <div className="min-w-0">
-            <VibeCheckRequest lang="nl" source={`${source}-slot`} path="prescan" trigger="domain" label="Vraag pre-scan aan" compact onLime />
+            <VibeCheckRequest lang="nl" source={`${source}-slot`} path="prescan" trigger="domain" label="Start gratis pre-scan" compact onLime />
             <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-3 font-host text-[16px]">
               Liever eerst overleggen?
               <VibeCheckRequest lang="nl" source={`${source}-call`} path="call" size="sm" variant="secondary" onLime />
