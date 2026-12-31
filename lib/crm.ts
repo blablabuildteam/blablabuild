@@ -1,7 +1,7 @@
 /**
  * Sends a Vibe Check request to the CRM (blablabuildteam/crm, /api/webhooks/website).
  * Off until CRM_WEBHOOK_SECRET is set, so previews never create real leads by accident.
- * The value must equal WEBHOOK_SECRET in the CRM project.
+ * The value must equal WEBSITE_WEBHOOK_SECRET in the CRM project.
  */
 const CRM_WEBHOOK_URL = process.env.CRM_WEBHOOK_URL || 'https://crm.blablabuild.com/api/webhooks/website';
 
