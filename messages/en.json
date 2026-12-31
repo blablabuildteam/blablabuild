@@ -16,6 +16,7 @@
     "locatie": "Location"
   },
   "nav": {
+    "freeScan": "Free scan",
     "solutions": "Solutions",
     "cases": "Cases",
     "approach": "Approach",

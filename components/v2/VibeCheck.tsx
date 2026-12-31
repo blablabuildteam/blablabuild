@@ -19,7 +19,6 @@ const VIBE_CHECK_PRICE: L = { nl: 'Vanaf €4.000', en: 'From €4,000' };
 const SOURCES = {
   ibm: 'https://www.ibm.com/reports/data-breach',
   veracode: 'https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/',
-  gdpr: 'https://gdpr-info.eu/art-83-gdpr/',
   wired:
     'https://www.wired.com/story/thousands-of-vibe-coded-apps-expose-corporate-and-personal-data-on-the-open-web/',
 };
@@ -30,8 +29,8 @@ type Verdict = 'yes' | 'partly' | 'no';
 
 const VERDICT: Record<Verdict, { label: L; cls: string }> = {
   yes: { label: { nl: 'Vibe Check vindt dit', en: 'A Vibe Check finds this' }, cls: 'bg-bla-lime text-bla-dark' },
-  partly: { label: { nl: 'Deels', en: 'Partly' }, cls: 'bg-[#14181d]/10 text-[#14181d]' },
-  no: { label: { nl: 'Buiten een Vibe Check', en: 'Outside a Vibe Check' }, cls: 'border border-[#14181d]/20 text-[#14181d]/60' },
+  partly: { label: { nl: 'Deels', en: 'Partly' }, cls: 'bg-white/20 text-white' },
+  no: { label: { nl: 'Buiten een Vibe Check', en: 'Outside a Vibe Check' }, cls: 'border border-white/30 text-white/75' },
 };
 
 /**
@@ -43,21 +42,17 @@ const VERDICT: Record<Verdict, { label: L; cls: string }> = {
  */
 const INCIDENTS: {
   company: string;
-  monogram: string;
-  logo?: string;
+  logo: string;
   /** Logo already spells the name, so the name text is only for screen readers. */
   wordmark?: boolean;
   date: L;
   what: L;
-  impact: L;
-  causes: L[];
   verdict: Verdict;
   verdictNote: L;
   source: { label: string; href: string };
 }[] = [
   {
     company: 'Zenchef',
-    monogram: 'Z',
     logo: '/img/incidents/zenchef.svg',
     wordmark: true,
     date: { nl: 'dec 2026', en: 'Dec 2026' },
@@ -65,14 +60,6 @@ const INCIDENTS: {
       nl: 'Reserveringsgegevens van restaurantgasten uit een oud reserveringsplatform kwamen bij criminelen terecht. Gasten kregen via WhatsApp een verzoek om €200 aanbetaling, mét hun echte reservering erin.',
       en: 'Reservation data of restaurant guests from a legacy booking platform ended up with criminals. Guests got a WhatsApp request for a €200 deposit, including their real booking details.',
     },
-    impact: {
-      nl: 'Gasten betaalden aan oplichters · omvang nog in onderzoek',
-      en: 'Guests paid scammers · scope still under investigation',
-    },
-    causes: [
-      { nl: 'Oud systeem', en: 'Legacy system' },
-      { nl: 'Leverancier', en: 'Supplier' },
-    ],
     verdict: 'yes',
     verdictNote: {
       nl: 'Vergeten systemen en testomgevingen met echte klantdata.',
@@ -85,21 +72,12 @@ const INCIDENTS: {
   },
   {
     company: 'Odido',
-    monogram: 'O',
     logo: '/img/incidents/odido.svg',
     date: { nl: 'feb 2026', en: 'Feb 2026' },
     what: {
       nl: 'Hackers haalden gegevens van zo’n 6,2 miljoen klantaccounts uit een klantcontactsysteem. Odido betaalde het geëiste losgeld niet; daarna werd de data online gezet.',
       en: 'Hackers took data on some 6.2 million customer accounts from a customer contact system. Odido refused to pay the ransom; the data was then published.',
     },
-    impact: {
-      nl: '±6,2 mln klantaccounts · een van de grootste datalekken in Nederland',
-      en: '±6.2M customer accounts · one of the largest breaches in the Netherlands',
-    },
-    causes: [
-      { nl: 'Mensen', en: 'People' },
-      { nl: 'Te lang bewaard', en: 'Kept too long' },
-    ],
     verdict: 'partly',
     verdictNote: {
       nl: 'Wie bij welke data kan en hoe lang je die bewaart: ja. Een aanvaller die zich voordoet als collega: nee.',
@@ -112,18 +90,12 @@ const INCIDENTS: {
   },
   {
     company: 'PHP',
-    monogram: 'php',
     logo: '/img/incidents/php.svg',
     date: { nl: 'okt 2026', en: 'Oct 2026' },
     what: {
       nl: 'Kritieke lekken in PHP, de programmeertaal onder miljoenen websites. DigiD, MijnOverheid en de site van de Tweede Kamer gingen uit voorzorg offline tot er updates waren.',
       en: 'Critical flaws in PHP, the language behind millions of websites. DigiD, MijnOverheid and the Dutch parliament’s site went offline as a precaution until patches landed.',
     },
-    impact: {
-      nl: 'Landelijke diensten tijdelijk offline · geen misbruik bevestigd in NL',
-      en: 'National services briefly offline · no confirmed abuse in NL',
-    },
-    causes: [{ nl: 'Verouderde software', en: 'Outdated software' }],
     verdict: 'yes',
     verdictNote: {
       nl: 'Welke softwareversies je app of website gebruikt en of daar bekende lekken in zitten.',
@@ -136,18 +108,12 @@ const INCIDENTS: {
   },
   {
     company: 'Albert Heijn',
-    monogram: 'AH',
     logo: '/img/incidents/albert-heijn.svg',
     date: { nl: 'okt 2026', en: 'Oct 2026' },
     what: {
       nl: 'Moederbedrijf Ahold Delhaize zette na verdachte activiteit een groot deel van de systemen uit. Webshop en bezorging van Albert Heijn lagen ruim een week stil; ook Etos en Gall & Gall werden geraakt.',
       en: 'Parent company Ahold Delhaize shut down much of its systems after suspicious activity. Albert Heijn’s web shop and deliveries were down for over a week; Etos and Gall & Gall were hit too.',
     },
-    impact: {
-      nl: 'Ruim een week geen online bestellingen · geen bewijs van datadiefstal',
-      en: 'Over a week without online orders · no evidence of data theft',
-    },
-    causes: [{ nl: 'Oorzaak niet openbaar', en: 'Cause not disclosed' }],
     verdict: 'no',
     verdictNote: {
       nl: 'Een aanval op de interne IT van een concern valt buiten een check van je app of website.',
@@ -195,28 +161,13 @@ const IMPACT_ROWS: { sev: Severity; impact: L; cost: L; cause: L }[] = [
   },
 ];
 
-const AI_KNOWS: L[] = [
-  { nl: 'Code schrijven die draait', en: 'Writing code that runs' },
-  { nl: 'Patronen die vaak op internet staan', en: 'Patterns that are common online' },
-  { nl: 'Wat jij in je prompt zet', en: 'Whatever you put in your prompt' },
-];
-
-const AI_DOESNT_KNOW: L[] = [
-  { nl: 'Jullie securitybeleid en protocollen', en: 'Your security policy and protocols' },
-  { nl: 'Welke data gevoelig is', en: 'Which data is sensitive' },
-  { nl: 'Wie waarbij mag: rollen en rechten', en: 'Who may access what: roles and rights' },
-  { nl: 'Jullie AVG- en klantafspraken', en: 'Your GDPR and customer agreements' },
-  { nl: 'Hoe jullie infrastructuur in elkaar zit', en: 'How your infrastructure fits together' },
-];
-
-const CHECKS: { title: L; body: L; risk: L }[] = [
+const CHECKS: { title: L; body: L }[] = [
   {
     title: { nl: 'Wie kan je data lezen?', en: 'Who can read your data?' },
     body: {
       nl: 'AI-tools zetten databases vaak direct achter de app. Staan de toegangsregels niet goed, dan haalt iedereen met een browser alle rijen op.',
       en: 'AI tools often put the database right behind the app. If access rules are off, anyone with a browser can pull every row.',
     },
-    risk: { nl: 'Datalek, AVG-melding', en: 'Data breach, GDPR notification' },
   },
   {
     title: { nl: 'Deuren zonder slot', en: 'Doors without locks' },
@@ -224,7 +175,6 @@ const CHECKS: { title: L; body: L; risk: L }[] = [
       nl: 'Een login-scherm voorin zegt niets over de routes erachter. We testen wat je kunt zonder account, en wat je met een gewoon account van een ander kunt zien of wijzigen.',
       en: 'A login screen up front says nothing about the routes behind it. We test what you can do without an account, and what a regular account can see or change of someone else’s.',
     },
-    risk: { nl: 'Ongeautoriseerde toegang', en: 'Unauthorised access' },
   },
   {
     title: { nl: 'Sleutels in de browser', en: 'Keys in the browser' },
@@ -232,7 +182,6 @@ const CHECKS: { title: L; body: L; risk: L }[] = [
       nl: 'API-sleutels voor OpenAI, Stripe of je CRM belanden makkelijk in de frontend. Dan betaal jij de rekening van een ander.',
       en: 'API keys for OpenAI, Stripe or your CRM easily end up in the frontend. Then you pay someone else’s bill.',
     },
-    risk: { nl: 'Misbruik, onverwachte kosten', en: 'Abuse, surprise costs' },
   },
   {
     title: { nl: 'Bestanden die openstaan', en: 'Files left open' },
@@ -240,7 +189,6 @@ const CHECKS: { title: L; body: L; risk: L }[] = [
       nl: 'Uploads, ID-scans en exports in een publieke bucket zijn met één script te downloaden.',
       en: 'Uploads, ID scans and exports in a public bucket can be downloaded with one script.',
     },
-    risk: { nl: 'Gevoelige documenten op straat', en: 'Sensitive documents exposed' },
   },
   {
     title: { nl: 'Testen op productie', en: 'Testing on production' },
@@ -248,7 +196,6 @@ const CHECKS: { title: L; body: L; risk: L }[] = [
       nl: 'Als een AI-agent bij je live database kan, kan hij die ook leegmaken. We checken scheiding, back-ups en rechten.',
       en: 'If an AI agent can reach your live database, it can also wipe it. We check separation, backups and permissions.',
     },
-    risk: { nl: 'Dataverlies, downtime', en: 'Data loss, downtime' },
   },
   {
     title: { nl: 'Afhankelijkheden en AI-features', en: 'Dependencies and AI features' },
@@ -256,79 +203,60 @@ const CHECKS: { title: L; body: L; risk: L }[] = [
       nl: 'Verouderde packages met bekende lekken, en chatbots die zich via prompt injection laten ompraten om data prijs te geven.',
       en: 'Outdated packages with known holes, and chatbots that can be talked into leaking data through prompt injection.',
     },
-    risk: { nl: 'Zero days, datalek via AI', en: 'Zero days, leaks via AI' },
   },
 ];
 
-const PRESS: {
-  outlet: string;
-  logo: string;
-  date: L;
-  headline: string;
-  summary: L;
-  cause: L;
-  href: string;
-}[] = [
+const PRESS: { outlet: string; logo: string; date: L; finding: L; href: string }[] = [
   {
     outlet: 'WIRED',
     logo: '/img/press/wired.png',
     date: { nl: '7 mei 2026', en: '7 May 2026' },
-    headline: 'Thousands of Vibe-Coded Apps Expose Corporate and Personal Data on the Open Web',
-    summary: {
-      nl: 'Onderzoekers vonden meer dan 5.000 apps uit Lovable, Replit, Base44 en Netlify vrijwel zonder beveiliging. Zo’n 40% toonde gevoelige bedrijfs- of persoonsgegevens.',
-      en: 'Researchers found more than 5,000 apps from Lovable, Replit, Base44 and Netlify with virtually no security. Around 40% exposed sensitive corporate or personal data.',
+    finding: {
+      nl: 'Meer dan 5.000 apps vrijwel zonder beveiliging. Zo’n 40% toonde gevoelige gegevens.',
+      en: 'More than 5,000 apps with virtually no security. Around 40% exposed sensitive data.',
     },
-    cause: { nl: 'Geen authenticatie / open URL', en: 'No authentication / open URL' },
     href: SOURCES.wired,
   },
   {
     outlet: 'CSO Online',
     logo: '/img/press/cso.png',
     date: { nl: '14 jan 2026', en: '14 Jan 2026' },
-    headline: 'Output from vibe coding tools prone to critical security flaws, study finds',
-    summary: {
-      nl: 'Cursor, Claude Code, Codex, Replit en Devin bouwden dezelfde apps: 69 lekken in 15 applicaties, waaronder kritieke fouten in autorisatie en business logic.',
-      en: 'Cursor, Claude Code, Codex, Replit and Devin built the same apps: 69 flaws across 15 applications, including critical authorization and business-logic failures.',
+    finding: {
+      nl: '69 lekken in 15 applicaties die vijf AI-tools bouwden.',
+      en: '69 flaws in 15 applications built by five AI tools.',
     },
-    cause: { nl: 'Autorisatie & business logic', en: 'Authorization & business logic' },
     href: 'https://www.csoonline.com/article/4116923/output-from-vibe-coding-tools-prone-to-critical-security-flaws-study-finds.html',
   },
   {
     outlet: 'The Register',
     logo: '/img/press/theregister.png',
     date: { nl: '8 juli 2026', en: '8 July 2026' },
-    headline: 'Bug in top AI coding agents shows that Unix-era security headaches never really die',
-    summary: {
-      nl: 'Wiz vond in minstens zes AI-codeerassistenten, waaronder Cursor en Claude Code, een patroon waarmee agents buiten hun sandbox bestanden konden schrijven.',
-      en: 'Wiz found a pattern in at least six AI coding assistants, including Cursor and Claude Code, that let agents write files outside their sandbox.',
+    finding: {
+      nl: 'Minstens zes AI-codeerassistenten konden bestanden schrijven buiten hun afgeschermde omgeving.',
+      en: 'At least six AI coding assistants could write files outside their sandbox.',
     },
-    cause: { nl: 'Sandbox / agent-rechten', en: 'Sandbox / agent permissions' },
     href: 'https://www.theregister.com/security/2026/07/08/bug-in-top-ai-coding-agents-shows-that-unix-era-security-headaches-never-really-die/5268025',
   },
   {
     outlet: 'SecurityWeek',
     logo: '/img/press/securityweek.png',
     date: { nl: '15 jan 2026', en: '15 Jan 2026' },
-    headline: 'Vibe Coding Tested: AI Agents Nail SQLi but Fail Miserably on Security Controls',
-    summary: {
-      nl: 'Alle vijf geteste agents introduceerden SSRF. CSRF, security headers en login rate limiting ontbraken vrijwel overal — ze probeerden het vaak niet eens.',
-      en: 'All five tested agents introduced SSRF. CSRF, security headers and login rate limiting were almost always missing — often they did not even try.',
+    finding: {
+      nl: 'Basisbeveiliging, zoals een limiet op inlogpogingen, ontbrak vrijwel overal.',
+      en: 'Basic protection, such as a limit on login attempts, was almost always missing.',
     },
-    cause: { nl: 'Ontbrekende security controls', en: 'Missing security controls' },
     href: 'https://www.securityweek.com/vibe-coding-tested-ai-agents-nail-sqli-but-fail-miserably-on-security-controls/',
   },
 ];
 
 const PHASES: {
-  index: string;
   when: L;
   title: L;
   price: L;
   body: L;
-  items: L[];
+  items?: L[];
 }[] = [
   {
-    index: '01',
     when: { nl: 'Week 1', en: 'Week 1' },
     title: { nl: 'Vibe Check', en: 'Vibe Check' },
     price: VIBE_CHECK_PRICE,
@@ -345,7 +273,6 @@ const PHASES: {
     ],
   },
   {
-    index: '02',
     when: { nl: 'Week 2+', en: 'Week 2+' },
     title: { nl: 'Repareren of herbouwen', en: 'Fix or rebuild' },
     price: { nl: 'Prijs volgt uit de check', en: 'Priced after the check' },
@@ -353,14 +280,8 @@ const PHASES: {
       nl: 'Soms is dichten genoeg, soms is herbouwen goedkoper. Dat zeggen we eerlijk.',
       en: 'Sometimes patching is enough, sometimes rebuilding is cheaper. We say so honestly.',
     },
-    items: [
-      { nl: 'Lekken dichten in je bestaande app of website', en: 'Close the holes in your current app or website' },
-      { nl: 'Of productieklaar herbouwen', en: 'Or rebuild production-ready' },
-      { nl: 'Jij blijft eigenaar van code en data', en: 'You keep ownership of code and data' },
-    ],
   },
   {
-    index: '03',
     when: { nl: 'Daarna', en: 'Then' },
     title: { nl: 'Beschermlaag', en: 'Protection layer' },
     price: { nl: 'Op maat', en: 'Tailored' },
@@ -368,14 +289,8 @@ const PHASES: {
       nl: 'Er worden elke dag nieuwe lekken ontdekt, door AI nog sneller. Daarom houden we je app of website daarna in de gaten.',
       en: 'New vulnerabilities are found every day, and AI makes that even faster. So we keep watching your app or website afterwards.',
     },
-    items: [
-      { nl: 'Application firewall, waar je hosting dat toelaat', en: 'Application firewall, where your hosting allows it' },
-      { nl: 'Meldingen ingericht, naar jullie IT', en: 'Alerts set up, routed to your IT' },
-      { nl: 'Periodieke herscan, pentest op afspraak', en: 'Periodic rescan, pentest by arrangement' },
-    ],
   },
   {
-    index: '04',
     when: { nl: 'Blijvend', en: 'Ongoing' },
     title: { nl: 'Veilig doorbouwen', en: 'Keep building safely' },
     price: { nl: 'Onderdeel van de beschermlaag', en: 'Part of the protection layer' },
@@ -383,19 +298,7 @@ const PHASES: {
       nl: 'Zit alles dicht en staat de beschermlaag? Dan bouwen je teams gewoon verder, binnen jullie regels en op een veilige basis.',
       en: 'Holes closed and the layer in place? Then your teams keep building, within your rules and on a safe foundation.',
     },
-    items: [
-      { nl: 'Spelregels die passen bij jullie beleid', en: 'Ground rules that fit your policy' },
-      { nl: 'Een veilige standaard-stack', en: 'A safe default stack' },
-      { nl: 'Korte check voordat iets live gaat', en: 'Quick check before anything goes live' },
-    ],
   },
-];
-
-const NEEDS: L[] = [
-  { nl: 'Een link naar de app of website', en: 'A link to the app or website' },
-  { nl: 'Een testaccount, liefst twee', en: 'A test account, ideally two' },
-  { nl: 'Getekende toestemming om te testen', en: 'Signed permission to test' },
-  { nl: 'Liefst ook toegang tot de code', en: 'Ideally, access to the code too' },
 ];
 
 const FAQ: { q: L; a: L }[] = [
@@ -425,6 +328,13 @@ const FAQ: { q: L; a: L }[] = [
     a: {
       nl: 'Vanaf €4.000 excl. btw, inclusief één hertest binnen 3 maanden. Na een korte intake weet je de vaste prijs; die hangt af van de omvang van je app of website. Repareren of herbouwen is een aparte opdracht, met een eigen vaste prijs op basis van de bevindingen.',
       en: 'From €4,000 excl. VAT, including one retest within 3 months. After a short intake you get a fixed price, depending on the size of your app or website. Fixing or rebuilding is a separate job, with its own fixed price based on the findings.',
+    },
+  },
+  {
+    q: { nl: 'Wat hebben jullie nodig voor een volledige Vibe Check?', en: 'What do you need for a full Vibe Check?' },
+    a: {
+      nl: 'Een link naar je app of website, liefst twee testaccounts, getekende toestemming om te testen en als het kan toegang tot de code. We starten zodra dat er is, meestal binnen een week. Geheimhouding zit standaard in de opdracht.',
+      en: 'A link to your app or website, ideally two test accounts, signed permission to test and access to the code if possible. We start as soon as that is in place, usually within a week. Confidentiality is standard in every engagement.',
     },
   },
   {
@@ -523,7 +433,7 @@ function ImpactReadout({ lang }: { lang: Lang }) {
               initial={reduce ? false : { opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.45, delay: 0.8 + i * 0.2, ease }}
-              className="flex items-start gap-3 px-4 py-3.5"
+              className={`items-start gap-3 px-4 py-3.5 ${i > 1 ? 'hidden sm:flex' : 'flex'}`}
             >
               <span
                 className={`mt-[2px] w-[60px] shrink-0 rounded-[2px] py-[3px] text-center font-mono text-[9.5px] uppercase tracking-[0.1em] ${SEVERITY[r.sev].cls}`}
@@ -556,23 +466,6 @@ function ImpactReadout({ lang }: { lang: Lang }) {
 /* ── Sections ──────────────────────────────────────────────────────────── */
 
 function Hero({ lang }: { lang: Lang }) {
-  const stats: { k: string; v: L; src?: { label: string; href: string } }[] = [
-    {
-      k: lang === 'en' ? '≈ €4.3M' : '≈ €4,3 mln',
-      v: { nl: 'gemiddelde schade per datalek', en: 'average cost of a data breach' },
-      src: { label: 'IBM, 2026', href: SOURCES.ibm },
-    },
-    {
-      k: '4%',
-      v: { nl: 'van je jaaromzet: maximale AVG-boete', en: 'of annual turnover: maximum GDPR fine' },
-      src: { label: lang === 'en' ? 'GDPR art. 83' : 'AVG art. 83', href: SOURCES.gdpr },
-    },
-    {
-      k: '±1 ' + (lang === 'en' ? 'week' : 'week'),
-      v: { nl: 'van scan tot herstelplan', en: 'from scan to fix plan' },
-    },
-  ];
-
   return (
     <section className="relative overflow-hidden pt-28 md:pt-32">
       <NoiseLayer opacity={0.14} />
@@ -594,10 +487,10 @@ function Hero({ lang }: { lang: Lang }) {
               </Mono>
             </span>
             <h1 className="mt-6 font-host text-[2.6rem] font-light leading-[0.98] tracking-[-0.035em] md:text-[4.5rem]">
-              {lang === 'en' ? 'Built with AI?' : 'Gebouwd met AI?'}
+              {lang === 'en' ? 'Is your app or website' : 'Lekt jouw app'}
               <br />
               <span className="font-medium text-bla-lime">
-                {lang === 'en' ? 'But is it safe?' : 'Maar is het ook veilig?'}
+                {lang === 'en' ? 'leaking data?' : 'of website data?'}
               </span>
             </h1>
             <p className="mt-6 font-host text-xl font-light leading-snug text-white md:text-2xl">
@@ -605,8 +498,8 @@ function Hero({ lang }: { lang: Lang }) {
             </p>
             <p className="mt-4 max-w-xl font-host text-base leading-relaxed text-white/60 md:text-lg">
               {lang === 'en'
-                ? 'With Lovable, Cursor, Claude Code or Codex your team has a working app in an afternoon. What you don’t see: open databases, keys in the browser and doors without locks. An experienced security lead goes looking for them and explains what each one means for your business.'
-                : 'Met Lovable, Cursor, Claude Code of Codex heeft je team in een middag een werkende app. Wat je niet ziet: open databases, sleutels in de browser en deuren zonder slot. Een ervaren security lead gaat ernaar op zoek en legt uit wat het voor je bedrijf betekent.'}
+                ? 'From the front you can’t tell. Behind it, a database may be open or a key may sit in the browser. It happens fast when you build with AI, but also on a website that has been running for years.'
+                : 'Aan de voorkant zie je het niet. Erachter kan een database openstaan of een sleutel in de browser liggen. Dat gebeurt snel als je met AI bouwt, maar ook bij een website die al jaren draait.'}
             </p>
             <div className="mt-8 max-w-xl">
               <p className="mb-4 font-host text-[17px] font-medium text-white">
@@ -642,21 +535,6 @@ function Hero({ lang }: { lang: Lang }) {
           </motion.div>
         </div>
 
-        <dl className="mt-16 grid grid-cols-1 border-t border-white/10 sm:grid-cols-3 md:mt-20">
-          {stats.map((s) => (
-            <div key={s.k} className="border-b border-white/10 py-6 sm:border-b-0 sm:border-r sm:pr-6 sm:last:border-r-0 md:py-8 sm:[&:not(:first-child)]:pl-6">
-              <dt className="font-host text-4xl font-light tracking-[-0.03em] text-white md:text-5xl">{s.k}</dt>
-              <dd className="mt-2 max-w-[30ch] font-host text-sm leading-relaxed text-white/55">
-                {s.v[lang]}
-                {s.src && (
-                  <span className="ml-1.5">
-                    <SourceLink href={s.src.href} label={s.src.label} />
-                  </span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );
@@ -666,7 +544,7 @@ function WhyNow({ lang }: { lang: Lang }) {
   return (
     <section id="waarom-nu" className="relative w-full scroll-mt-20 bg-[#f1ede4] text-[#14181d]">
       <ColumnGuides tone="light" />
-      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 md:px-10 md:py-24">
         <SectionHead
           index="01"
           label={lang === 'en' ? 'Why now' : 'Waarom nu'}
@@ -683,18 +561,8 @@ function WhyNow({ lang }: { lang: Lang }) {
             <div className="mt-8 max-w-xl space-y-5 font-host text-base leading-relaxed text-[#14181d]/75 md:text-lg">
               <p>
                 {lang === 'en'
-                  ? 'In the past year, building software stopped being the IT department’s job. Marketers, operations managers and founders now ship their own tools with AI. That’s great — until customer data goes in.'
-                  : 'In het afgelopen jaar is software bouwen geen werk meer van alleen de IT-afdeling. Marketeers, operations-managers en founders zetten nu zelf tools live met AI. Prachtig — tot er klantdata in gaat.'}
-              </p>
-              <p>
-                {lang === 'en'
-                  ? 'Most of these builders have no background in data infrastructure or security. They follow what the AI tells them. And the AI mainly tells them one thing: it works.'
-                  : 'De meeste van die bouwers hebben geen achtergrond in data-infrastructuur of security. Ze volgen wat de AI zegt. En de AI zegt vooral één ding: het werkt.'}
-              </p>
-              <p className="font-medium text-[#14181d]">
-                {lang === 'en'
-                  ? 'But an AI doesn’t know your company. It builds what you ask for — not what your organisation requires.'
-                  : 'Maar een AI kent jouw bedrijf niet. Hij bouwt wat je vraagt — niet wat je organisatie vereist.'}
+                  ? 'Marketers, operations managers and founders now ship their own tools with AI. Great, until customer data goes in. An AI builds what you ask for. It doesn’t know which data is sensitive or who may see it.'
+                  : 'Marketeers, operations-managers en founders zetten nu zelf tools live met AI. Prachtig, tot er klantdata in gaat. Een AI bouwt wat je vraagt. Hij weet niet welke data gevoelig is of wie erbij mag.'}
               </p>
             </div>
           </div>
@@ -716,88 +584,10 @@ function WhyNow({ lang }: { lang: Lang }) {
                 ? 'of AI code tasks still introduced a known security vulnerability.'
                 : 'van de AI-codetaken bevatte nog steeds een bekend beveiligingslek.'}
             </p>
-            <p className="mt-3 font-host text-[15px] leading-relaxed text-white/55">
-              {lang === 'en'
-                ? 'Security pass rates stayed flat at 56% — while AI now writes about half of committed code in adopting organisations.'
-                : 'De security-score bleef steken op 56% — terwijl AI in adopterende organisaties inmiddels zo’n helft van de commits schrijft.'}{' '}
+            <p className="mt-3">
               <SourceLink href={SOURCES.veracode} label="Veracode, 2026" />
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10">
-              <div className="bg-[#14181d] p-4">
-                <p className="font-host text-3xl font-light tracking-[-0.03em]">43%</p>
-                <p className="mt-1.5 font-host text-[13px] leading-snug text-white/55">
-                  {lang === 'en'
-                    ? 'of security incidents involved AI tools used outside IT'
-                    : 'van de security-incidenten ging via AI-tools buiten IT om'}
-                </p>
-              </div>
-              <div className="bg-[#14181d] p-4">
-                <p className="font-host text-3xl font-light tracking-[-0.03em]">{lang === 'en' ? '≈ €4.6M' : '≈ €4,6 mln'}</p>
-                <p className="mt-1.5 font-host text-[13px] leading-snug text-white/55">
-                  {lang === 'en'
-                    ? 'average breach cost when that AI use had no oversight'
-                    : 'gemiddelde schade als dat AI-gebruik niet werd gecontroleerd'}
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-right">
-              <SourceLink href={SOURCES.ibm} label="IBM, 2026" />
-            </p>
           </motion.aside>
-        </div>
-
-        <figure className="mt-16 border-y border-[#14181d]/12 py-10 md:mt-24 md:py-14">
-          <blockquote className="max-w-4xl font-serif text-[1.9rem] italic leading-[1.15] tracking-[-0.01em] text-[#14181d] md:text-[3rem]">
-            {lang === 'en'
-              ? '“Anyone from your company at any moment can generate an app… without any security check. And they do.”'
-              : '“Iedereen in je bedrijf kan op elk moment een app genereren… zonder securitycheck. En dat gebeurt.”'}
-          </blockquote>
-          <figcaption className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-host text-sm text-[#14181d]/60">
-            <span>
-              Dor Zvi,{' '}
-              {lang === 'en' ? 'CEO RedAccess, in' : 'CEO RedAccess, in'}
-            </span>
-            <a
-              href={SOURCES.wired}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-medium text-[#14181d] underline decoration-[#14181d]/25 underline-offset-2 hover:decoration-[#14181d]"
-            >
-              <Image src="/img/press/wired.png" alt="" width={16} height={16} className="rounded-[2px]" />
-              WIRED
-            </a>
-          </figcaption>
-        </figure>
-
-        <div className="mt-16 md:mt-24">
-          <h3 className="max-w-3xl font-host text-2xl font-light leading-tight tracking-[-0.02em] md:text-[2.25rem]">
-            {lang === 'en' ? 'What the AI knows, ' : 'Wat de AI weet, '}
-            <span className="font-medium">{lang === 'en' ? 'and what it can’t.' : 'en wat hij niet kan weten.'}</span>
-          </h3>
-          <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-[#14181d]/12 bg-[#14181d]/12 md:grid-cols-2">
-            <div className="bg-white p-6 md:p-8">
-              <Mono className="text-[#14181d]/45">{lang === 'en' ? 'The AI knows' : 'De AI weet'}</Mono>
-              <ul className="mt-5 space-y-3">
-                {AI_KNOWS.map((it) => (
-                  <li key={it.nl} className="flex items-start gap-3 font-host text-[15px] text-[#14181d]/80 md:text-base">
-                    <span aria-hidden className="mt-[1px] font-mono text-sm text-[#14181d]/45">✓</span>
-                    {it[lang]}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-[#14181d] p-6 text-white md:p-8">
-              <Mono className="text-[#ff8a7d]">{lang === 'en' ? 'The AI doesn’t know' : 'De AI weet niet'}</Mono>
-              <ul className="mt-5 space-y-3">
-                {AI_DOESNT_KNOW.map((it) => (
-                  <li key={it.nl} className="flex items-start gap-3 font-host text-[15px] text-white/85 md:text-base">
-                    <span aria-hidden className="mt-[1px] font-mono text-sm text-[#ff6a5a]">✕</span>
-                    {it[lang]}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
 
         <div className="mt-16 md:mt-24">
@@ -806,9 +596,6 @@ function WhyNow({ lang }: { lang: Lang }) {
               {lang === 'en' ? 'Where it goes wrong ' : 'Waar het misgaat, '}
               <span className="font-medium">{lang === 'en' ? 'and what we check.' : 'en wat we checken.'}</span>
             </h3>
-            <Mono className="text-[#14181d]/45">
-              {String(CHECKS.length).padStart(2, '0')} {lang === 'en' ? 'risk areas' : 'risicogebieden'}
-            </Mono>
           </div>
           <ol className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-[#14181d]/10 bg-[#14181d]/10 md:grid-cols-2 lg:grid-cols-3">
             {CHECKS.map((c, i) => (
@@ -818,17 +605,12 @@ function WhyNow({ lang }: { lang: Lang }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease }}
-                className="flex flex-col bg-white p-6 md:p-7"
+                className="bg-white p-5 md:p-7"
               >
-                <Mono className="text-[#14181d]/35">{String(i + 1).padStart(2, '0')}</Mono>
-                <h4 className="mt-5 font-host text-[1.35rem] font-medium leading-tight tracking-[-0.01em]">
+                <h4 className="font-host text-[1.35rem] font-medium leading-tight tracking-[-0.01em]">
                   {c.title[lang]}
                 </h4>
-                <p className="mt-3 flex-1 font-host text-[15px] leading-relaxed text-[#14181d]/65">{c.body[lang]}</p>
-                <div className="mt-6 flex items-center gap-2 border-t border-[#14181d]/10 pt-4">
-                  <span aria-hidden className="h-[6px] w-[6px] bg-[#ff4d3d]" />
-                  <Mono className="text-[#14181d]/55">{c.risk[lang]}</Mono>
-                </div>
+                <p className="mt-2 font-host text-[15px] leading-relaxed text-[#14181d]/70">{c.body[lang]}</p>
               </motion.li>
             ))}
           </ol>
@@ -838,177 +620,80 @@ function WhyNow({ lang }: { lang: Lang }) {
   );
 }
 
-function Press({ lang }: { lang: Lang }) {
+function News({ lang }: { lang: Lang }) {
   return (
     <section className="relative w-full overflow-hidden bg-[#0a0b0e] text-white">
       <ColumnGuides />
-      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 md:px-10 md:py-24">
         <SectionHead
           index="02"
           label={lang === 'en' ? 'In the news' : 'In het nieuws'}
-          meta={lang === 'en' ? 'external publications · 2026' : 'externe publicaties · 2026'}
+          meta={lang === 'en' ? 'publicly reported · 2026' : 'openbaar gemeld · 2026'}
         />
         <div className="grid grid-cols-12 gap-x-6 gap-y-6 md:gap-x-10">
           <h2 className="col-span-12 font-host text-[2.4rem] font-light leading-[0.95] tracking-[-0.035em] md:col-span-8 md:text-[4.25rem]">
             {lang === 'en' ? 'Not theory. ' : 'Geen theorie. '}
             <span className="font-medium text-bla-lime">{lang === 'en' ? 'It made the news.' : 'Het staat in de krant.'}</span>
           </h2>
-          <p className="col-span-12 max-w-md font-host text-base leading-relaxed text-white/60 md:col-span-4 md:pt-10 md:text-lg">
+          <p className="col-span-12 max-w-md font-host text-base leading-relaxed text-white/65 md:col-span-4 md:pt-10 md:text-lg">
             {lang === 'en'
-              ? 'What journalists and security researchers reported in 2026. Every case came down to something a check would have caught.'
-              : 'Wat journalisten en securityonderzoekers in 2026 publiceerden. Elk geval kwam neer op iets wat een check had gevonden.'}
+              ? 'Four incidents from this year. A check would not have caught all of them, and we say so.'
+              : 'Vier incidenten van dit jaar. Niet alles had een check gevonden, en dat zeggen we erbij.'}
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 md:mt-16 md:grid-cols-2 md:gap-6">
-          {PRESS.map((p, i) => (
-            <motion.a
-              key={p.outlet}
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.55, delay: (i % 2) * 0.08, ease }}
-              className="group relative flex flex-col bg-[#fbfaf6] p-6 text-[#14181d] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-1 md:p-8"
-            >
-              <div className="flex items-center justify-between gap-4 border-b border-[#14181d]/15 pb-4">
-                <span className="flex items-center gap-2.5">
-                  <Image src={p.logo} alt="" width={22} height={22} className="rounded-[3px]" />
-                  <span className="font-host text-[15px] font-semibold tracking-[-0.01em]">{p.outlet}</span>
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#14181d]/45">{p.date[lang]}</span>
-              </div>
-              <h3 lang="en" className="mt-5 font-serif text-[1.45rem] leading-[1.2] tracking-[-0.005em] md:text-[1.7rem]">
-                {p.headline}
-              </h3>
-              <p className="mt-4 flex-1 font-host text-[15px] leading-relaxed text-[#14181d]/65">{p.summary[lang]}</p>
-              <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#14181d]/10 pt-4">
-                <span className="flex items-center gap-2">
-                  <span aria-hidden className="h-[6px] w-[6px] bg-[#ff4d3d]" />
-                  <Mono className="text-[#14181d]/55">{p.cause[lang]}</Mono>
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-[#14181d]/45 transition-colors group-hover:text-[#14181d]">
-                  {lang === 'en' ? 'Read article' : 'Lees artikel'}
-                  <ArrowUpRight aria-hidden className="h-3 w-3" />
-                </span>
-              </div>
-            </motion.a>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Incidents({ lang }: { lang: Lang }) {
-  const reduce = useReducedMotion();
-  return (
-    <section className="relative w-full bg-[#f1ede4] text-[#14181d]">
-      <ColumnGuides tone="light" />
-      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
-        <SectionHead
-          index="03"
-          label={lang === 'en' ? 'Recent in the Netherlands' : 'Recent in Nederland'}
-          meta={lang === 'en' ? 'publicly reported · 2026' : 'openbaar gemeld · 2026'}
-          tone="light"
-        />
-        <div className="grid grid-cols-12 gap-x-6 gap-y-6 md:gap-x-10">
-          <h2 className="col-span-12 font-host text-[2.4rem] font-light leading-[0.95] tracking-[-0.035em] md:col-span-8 md:text-[4.25rem]">
-            {lang === 'en' ? 'Every leak ' : 'Elk lek '}
-            <span className="font-medium">{lang === 'en' ? 'turns into fraud.' : 'wordt fraude.'}</span>
-          </h2>
-          <p className="col-span-12 max-w-md font-host text-base leading-relaxed text-[#14181d]/65 md:col-span-4 md:pt-10 md:text-lg">
-            {lang === 'en'
-              ? 'Cybercrime is an economy with its own suppliers and ready-made kits. Stolen data is put to work within days. Four incidents from this year, each with a different cause. Not all of them a check would have caught, and we say so.'
-              : 'Cybercrime is een economie met eigen leveranciers en kant-en-klare pakketten. Gestolen data wordt binnen dagen ingezet. Vier incidenten van dit jaar, elk met een andere oorzaak. Niet alles had een check gevonden, en dat zeggen we erbij.'}
-          </p>
-        </div>
-
-        <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-[#14181d]/12 bg-[#14181d]/12 md:mt-16 md:grid-cols-2">
-          {INCIDENTS.map((it, i) => {
+        <ul className="mt-10 border-t border-white/15 md:mt-14">
+          {INCIDENTS.map((it) => {
             const v = VERDICT[it.verdict];
             return (
-              <motion.li
-                key={it.company}
-                initial={reduce ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.55, delay: (i % 2) * 0.08, ease }}
-                className="flex flex-col bg-[#fbfaf6] p-6 md:p-8"
-              >
-                <div className="flex items-center justify-between gap-4">
+              <li key={it.company} className="grid gap-x-10 gap-y-3 border-b border-white/15 py-6 lg:grid-cols-12 lg:py-7">
+                <div className="flex items-center justify-between gap-4 self-start lg:col-span-3 lg:block">
                   <span className="flex items-center gap-3">
-                    {it.logo ? (
-                      <Image
-                        src={it.logo}
-                        alt=""
-                        width={it.wordmark ? 96 : 32}
-                        height={it.wordmark ? 28 : 32}
-                        unoptimized
-                        className={`${it.wordmark ? 'h-7 w-auto' : 'h-8 w-8'} object-contain opacity-80`}
-                      />
-                    ) : (
-                      <span
-                        aria-hidden
-                        className="flex h-9 w-9 items-center justify-center rounded-[3px] bg-[#14181d] font-host text-[13px] font-semibold tracking-[-0.02em] text-white"
-                      >
-                        {it.monogram}
-                      </span>
-                    )}
-                    <span className={it.wordmark ? 'sr-only' : 'font-host text-[17px] font-semibold tracking-[-0.01em]'}>
-                      {it.company}
-                    </span>
+                    <Image
+                      src={it.logo}
+                      alt=""
+                      width={it.wordmark ? 96 : 32}
+                      height={it.wordmark ? 28 : 32}
+                      unoptimized
+                      className={`${it.wordmark ? 'h-6 w-auto' : 'h-7 w-7'} object-contain brightness-0 invert`}
+                    />
+                    <span className={it.wordmark ? 'sr-only' : 'font-host text-[17px] font-medium'}>{it.company}</span>
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#14181d]/45">{it.date[lang]}</span>
+                  <span className="font-host text-[14px] text-white/55 lg:mt-2 lg:block">{it.date[lang]}</span>
                 </div>
-
-                <p className="mt-5 flex-1 font-host text-[15px] leading-relaxed text-[#14181d]/75">{it.what[lang]}</p>
-
-                <div className="mt-5 border-l-2 border-[#ff4d3d] pl-3">
-                  <Mono className="text-[#14181d]/40">{lang === 'en' ? 'Impact' : 'Impact'}</Mono>
-                  <p className="mt-1 font-host text-[14px] font-medium leading-snug">{it.impact[lang]}</p>
+                <p className="font-host text-[16px] leading-relaxed text-white/85 lg:col-span-5">
+                  {it.what[lang]}{' '}
+                  <SourceLink href={it.source.href} label={it.source.label} />
+                </p>
+                <div className="lg:col-span-4">
+                  <span className={`inline-block rounded-[2px] px-2 py-[3px] font-host text-[13px] font-medium ${v.cls}`}>{v.label[lang]}</span>
+                  <p className="mt-2 font-host text-[15px] leading-snug text-white/65">{it.verdictNote[lang]}</p>
                 </div>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {it.causes.map((c) => (
-                    <span
-                      key={c.nl}
-                      className="rounded-[2px] border border-[#14181d]/15 px-2 py-[3px] font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#14181d]/60"
-                    >
-                      {c[lang]}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-6 flex flex-col gap-3 border-t border-[#14181d]/10 pt-4 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="min-w-0">
-                    <span className={`inline-block rounded-[2px] px-2 py-[3px] font-mono text-[10.5px] uppercase tracking-[0.08em] ${v.cls}`}>
-                      {v.label[lang]}
-                    </span>
-                    <p className="mt-2 font-host text-[13.5px] leading-snug text-[#14181d]/65">{it.verdictNote[lang]}</p>
-                  </div>
-                  <span className="shrink-0">
-                    <SourceLink href={it.source.href} label={it.source.label} tone="light" />
-                  </span>
-                </div>
-              </motion.li>
+              </li>
             );
           })}
         </ul>
 
-        <div className="mt-6 flex flex-col gap-4 border border-[#14181d]/12 bg-[#14181d] p-5 text-white md:mt-8 md:flex-row md:items-center md:justify-between md:p-6">
-          <p className="font-host text-[15px] leading-snug">
-            <span className="font-medium text-bla-lime">{lang === 'en' ? 'Heads-up: ' : 'Let op: '}</span>
-            {lang === 'en'
-              ? 'PHP 8.2 stops receiving security updates after 31 December 2026. Older versions already get none.'
-              : 'PHP 8.2 krijgt na 31 december 2026 geen beveiligingsupdates meer. Oudere versies krijgen die al niet meer.'}
-          </p>
-          <SourceLink href="https://www.php.net/supported-versions.php" label="php.net" />
-        </div>
-
-        <p className="mt-4 font-host text-xs leading-relaxed text-[#14181d]/45">
+        <h3 className="mt-12 font-host text-xl font-medium md:mt-16">
+          {lang === 'en' ? 'What researchers found in AI-built apps' : 'Wat onderzoekers vonden in apps gebouwd met AI'}
+        </h3>
+        <ul className="mt-5 grid gap-x-10 md:grid-cols-2">
+          {PRESS.map((p) => (
+            <li key={p.outlet} className="border-t border-white/15">
+              <a href={p.href} target="_blank" rel="noopener noreferrer" className="group flex h-full items-start gap-4 py-5">
+                <Image src={p.logo} alt="" width={24} height={24} className="mt-0.5 shrink-0 rounded-[3px]" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-host text-[16px] leading-snug text-white/90 group-hover:text-bla-lime">{p.finding[lang]}</span>
+                  <span className="mt-1 block font-host text-[14px] text-white/55">
+                    {p.outlet}, {p.date[lang]}
+                  </span>
+                </span>
+                <ArrowUpRight aria-hidden className="mt-1 h-4 w-4 shrink-0 text-white/45 group-hover:text-bla-lime" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-3xl font-host text-[13px] leading-relaxed text-white/50">
           {lang === 'en'
             ? 'Based on public reporting at the time of writing. Some investigations are ongoing; see the sources for the latest status.'
             : 'Gebaseerd op openbare berichtgeving op het moment van schrijven. Sommige onderzoeken lopen nog; zie de bronnen voor de actuele stand.'}
@@ -1054,7 +739,10 @@ function PrescanBand({ lang }: { lang: Lang }) {
           </span>
           <h3 className="mt-4 font-host text-[1.9rem] font-light leading-[1.05] tracking-[-0.02em] md:text-[2.25rem]">
             {lang === 'en' ? 'Not sure yet? ' : 'Nog niet zeker? '}
-            <span className="font-medium text-bla-lime">{lang === 'en' ? 'Start with a free pre-scan.' : 'Begin met een gratis pre-scan.'}</span>
+            <span className="font-medium text-bla-lime">
+              {lang === 'en' ? 'Start with a free ' : 'Begin met een gratis '}
+              <span className="whitespace-nowrap">pre-scan.</span>
+            </span>
           </h3>
           <div className="mt-6">
             <VibeCheckRequest lang={lang} source="vibe-check-prescan-band" path="prescan" size="sm" />
@@ -1075,12 +763,13 @@ function PrescanBand({ lang }: { lang: Lang }) {
 }
 
 function Process({ lang }: { lang: Lang }) {
+  const [full, ...after] = PHASES;
   return (
     <section className="relative w-full bg-[#f8f6f0] text-[#14181d]">
       <ColumnGuides tone="light" />
-      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 md:px-10 md:py-24">
         <SectionHead
-          index="04"
+          index="03"
           label={lang === 'en' ? 'How it works' : 'Zo werkt het'}
           meta={lang === 'en' ? 'check · fix · protect · build' : 'checken · fixen · beschermen · bouwen'}
           tone="light"
@@ -1092,126 +781,61 @@ function Process({ lang }: { lang: Lang }) {
           </h2>
           <p className="col-span-12 max-w-md font-host text-base leading-relaxed text-[#14181d]/70 md:col-span-5 md:pt-10 md:text-lg">
             {lang === 'en'
-              ? 'Within a week you know where you stand, for a fixed price. Then you choose: fix it yourself, have us do it, or leave it.'
-              : 'Binnen een week weet je waar je staat, voor een vaste prijs. Daarna kies je zelf: zelf repareren, door ons laten doen, of laten zo.'}
+              ? 'The pre-scan is free. With a full Vibe Check you know where you stand within a week, for a fixed price. Then you choose: fix it yourself, have us do it, or leave it.'
+              : 'De pre-scan is gratis. Met een volledige Vibe Check weet je binnen een week waar je staat, voor een vaste prijs. Daarna kies je zelf: zelf repareren, door ons laten doen, of laten zo.'}
           </p>
         </div>
 
         <PrescanBand lang={lang} />
 
-        <ol className="relative mt-14 grid grid-cols-1 gap-8 md:mt-16 lg:grid-cols-4 lg:gap-5">
-          <span
-            aria-hidden
-            className="absolute bottom-0 left-[7px] top-2 w-px bg-[#14181d]/15 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[7px] lg:h-px lg:w-auto"
-          />
-          {PHASES.map((p, i) => {
-            const first = i === 0;
-            return (
-              <motion.li
-                key={p.index}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.55, delay: i * 0.1, ease }}
-                className="relative pl-9 lg:pl-0 lg:pt-10"
-              >
-                <span
-                  aria-hidden
-                  className={`absolute left-0 top-[1px] h-[15px] w-[15px] border-2 lg:top-0 ${
-                    first ? 'border-[#14181d] bg-bla-lime' : 'border-[#14181d]/40 bg-[#f8f6f0]'
-                  }`}
-                />
-                <div className="flex items-center gap-3">
-                  <Mono className={first ? 'text-[#14181d]' : 'text-[#14181d]/45'}>{p.index}</Mono>
-                  <span
-                    className={`rounded-[2px] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.12em] ${
-                      first ? 'bg-[#14181d] text-bla-lime' : 'bg-[#14181d]/[0.06] text-[#14181d]/60'
-                    }`}
-                  >
-                    {p.when[lang]}
-                  </span>
-                </div>
-                <div
-                  className={`mt-4 flex h-[calc(100%-2.75rem)] flex-col border p-6 ${
-                    first ? 'border-[#14181d] bg-[#14181d] text-white' : 'border-[#14181d]/12 bg-white'
-                  }`}
-                >
-                  <h3 className="font-host text-[1.5rem] font-medium leading-tight tracking-[-0.015em]">{p.title[lang]}</h3>
-                  <p
-                    className={`mt-2 font-host ${
-                      first ? 'text-[1.25rem] font-light text-bla-lime' : 'text-[14px] text-[#14181d]/50'
-                    }`}
-                  >
-                    <span className={first ? 'whitespace-nowrap' : undefined}>{p.price[lang]}</span>
-                    {first && (
-                      <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-white/45">
-                        {lang === 'en' ? 'fixed price after intake · excl. VAT' : 'vaste prijs na intake · excl. btw'}
-                      </span>
-                    )}
-                  </p>
-                  {first && (
-                    <p className="mt-4 border-l-2 border-bla-lime pl-3 font-host text-[13px] leading-snug text-white/80">
-                      {lang === 'en'
-                        ? 'Including one retest within 3 months, so you know the fixes hold.'
-                        : 'Inclusief één hertest binnen 3 maanden, zodat je weet dat de fixes werken.'}
-                    </p>
-                  )}
-                  <p className={`mt-4 font-host text-[15px] leading-relaxed ${first ? 'text-white/65' : 'text-[#14181d]/65'}`}>
-                    {p.body[lang]}
-                  </p>
-                  <ul className={`mt-5 flex-1 space-y-2.5 border-t pt-5 ${first ? 'border-white/10' : 'border-[#14181d]/10'}`}>
-                    {p.items.map((it) => (
-                      <li key={it.nl} className="flex items-start gap-3 font-host text-[14px] leading-snug">
-                        <span
-                          aria-hidden
-                          className={`mt-[6px] h-[5px] w-[5px] shrink-0 ${first ? 'bg-bla-lime' : 'bg-[#14181d]/40'}`}
-                        />
-                        <span className={first ? 'text-white/85' : 'text-[#14181d]/80'}>{it[lang]}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {first && (
-                    <div className="mt-6">
-                      <VibeCheckRequest lang={lang} source="vibe-check-process" fullWidth size="sm" />
-                    </div>
-                  )}
-                </div>
-              </motion.li>
-            );
-          })}
-        </ol>
-
-        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden border border-[#14181d]/12 bg-[#14181d]/12 md:mt-14 md:grid-cols-2">
-          <div className="bg-white p-6 md:p-8">
-            <Mono className="text-[#14181d]/45">{lang === 'en' ? 'What we need to start' : 'Wat we nodig hebben om te starten'}</Mono>
-            <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {NEEDS.map((n, i) => (
-                <li key={n.nl} className="flex items-start gap-3 font-host text-[15px] leading-snug text-[#14181d]/80">
-                  <span className="mt-[1px] font-mono text-[11px] text-[#14181d]/40">{String(i + 1).padStart(2, '0')}</span>
-                  {n[lang]}
+        <div className="mt-5 grid gap-x-14 gap-y-6 border border-[#14181d]/12 bg-white p-6 md:p-8 lg:grid-cols-2">
+          <div>
+            <Mono className="text-[#14181d]/60">{full.when[lang]}</Mono>
+            <h3 className="mt-3 font-host text-[1.9rem] font-medium leading-tight tracking-[-0.02em]">
+              {lang === 'en' ? 'Full Vibe Check' : 'Volledige Vibe Check'}
+            </h3>
+            <p className="mt-1 font-host text-[18px]">
+              {full.price[lang]}{' '}
+              <span className="text-[15px] text-[#14181d]/65">
+                {lang === 'en' ? 'excl. VAT, fixed price after intake' : 'excl. btw, vaste prijs na intake'}
+              </span>
+            </p>
+            <p className="mt-4 max-w-xl font-host text-[16px] leading-relaxed text-[#14181d]/75">{full.body[lang]}</p>
+          </div>
+          <div className="flex flex-col justify-between gap-6">
+            <ul className="space-y-2.5">
+              {full.items?.map((it) => (
+                <li key={it.nl} className="flex items-start gap-3 font-host text-[16px] leading-snug">
+                  <span aria-hidden className="mt-[8px] h-[6px] w-[6px] shrink-0 bg-[#14181d]" />
+                  {it[lang]}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 font-host text-sm text-[#14181d]/55">
-              {lang === 'en'
-                ? 'We start as soon as permission is signed and the accounts work. Usually within a week.'
-                : 'We starten zodra de toestemming is getekend en de accounts werken. Meestal binnen een week.'}
-            </p>
-          </div>
-          <div className="bg-[#f1ede4] p-6 md:p-8">
-            <Mono className="text-[#14181d]/45">{lang === 'en' ? 'Discreet, with your IT team' : 'Discreet, samen met je IT-team'}</Mono>
-            <p className="mt-5 font-host text-lg leading-snug text-[#14181d] md:text-xl">
-              {lang === 'en'
-                ? 'We partner with your existing IT team, not around it.'
-                : 'We werken samen met je bestaande IT-team, niet eromheen.'}
-            </p>
-            <p className="mt-3 font-host text-[15px] leading-relaxed text-[#14181d]/65">
-              {lang === 'en'
-                ? 'Findings go only to the people you choose. No blame, just a plan everyone can work with. Confidentiality is standard in every engagement.'
-                : 'Bevindingen gaan alleen naar wie jij aanwijst. Geen schuldvraag, wel een plan waar iedereen mee verder kan. Geheimhouding zit standaard in de opdracht.'}
-            </p>
+            <div>
+              <VibeCheckRequest
+                lang={lang}
+                source="vibe-check-process"
+                path="call"
+                size="sm"
+                variant="secondary"
+                onLime
+                label={lang === 'en' ? 'Discuss a Vibe Check' : 'Bespreek een Vibe Check'}
+              />
+            </div>
           </div>
         </div>
+
+        <h3 className="mt-12 font-host text-xl font-medium md:mt-16">{lang === 'en' ? 'And after that, if you want' : 'En daarna, als je dat wilt'}</h3>
+        <ul className="mt-5 grid gap-x-10 md:grid-cols-3">
+          {after.map((p) => (
+            <li key={p.title.nl} className="border-t border-[#14181d]/20 py-5">
+              <h4 className="font-host text-[19px] font-medium">{p.title[lang]}</h4>
+              <p className="mt-1.5 font-host text-[16px] leading-relaxed text-[#14181d]/70">{p.body[lang]}</p>
+              <p className="mt-2 font-host text-[14px] text-[#14181d]/60">{p.price[lang]}</p>
+            </li>
+          ))}
+        </ul>
+
       </div>
     </section>
   );
@@ -1221,9 +845,9 @@ function Who({ lang }: { lang: Lang }) {
   return (
     <section className="relative w-full overflow-hidden bg-[#f1ede4] text-[#14181d]">
       <ColumnGuides tone="light" />
-      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 md:px-10 md:py-24">
         <SectionHead
-          index="05"
+          index="04"
           label={lang === 'en' ? 'Who checks' : 'Wie checkt'}
           meta={lang === 'en' ? 'building × security' : 'bouwen × security'}
           tone="light"
@@ -1286,11 +910,6 @@ function Who({ lang }: { lang: Lang }) {
                 </p>
               </div>
             </article>
-            <p className="mt-5 font-host text-[15px] leading-relaxed text-[#14181d]/65">
-              {lang === 'en'
-                ? 'Together with the founders, who translate findings into business decisions: fix, rebuild, or leave it.'
-                : 'Samen met de founders, die bevindingen vertalen naar zakelijke keuzes: repareren, herbouwen of laten zo.'}
-            </p>
           </div>
         </div>
       </div>
@@ -1303,9 +922,9 @@ function Faq({ lang }: { lang: Lang }) {
   return (
     <section className="relative w-full bg-[#f8f6f0] text-[#14181d]">
       <ColumnGuides tone="light" />
-      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-16 sm:px-8 md:px-10 md:py-28">
+      <div className="relative mx-auto w-full max-w-[1320px] px-5 py-12 sm:px-8 md:px-10 md:py-24">
         <SectionHead
-          index="06"
+          index="05"
           label={lang === 'en' ? 'Questions' : 'Vragen'}
           meta={`${String(FAQ.length).padStart(2, '0')} ${lang === 'en' ? 'answers' : 'antwoorden'}`}
           tone="light"
@@ -1379,8 +998,7 @@ export default function VibeCheck({ lang }: { lang: Lang }) {
     <>
       <Hero lang={lang} />
       <WhyNow lang={lang} />
-      <Press lang={lang} />
-      <Incidents lang={lang} />
+      <News lang={lang} />
       <Process lang={lang} />
       <Who lang={lang} />
       <Faq lang={lang} />

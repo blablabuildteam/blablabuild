@@ -15,7 +15,7 @@ export default function VibeCheckPage() {
       <main>
         <VibeCheck lang={lang} />
       </main>
-      <V2Footer />
+      <V2Footer prescan />
     </div>
   );
 }

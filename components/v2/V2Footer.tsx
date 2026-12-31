@@ -4,13 +4,15 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useTranslations, useLocale } from 'next-intl';
 import V2DirectHelp from './V2DirectHelp';
+import VibeCheckRequest from './VibeCheckRequest';
 import SpinningText from './SpinningText';
 import { Mono, Ruler } from './Instrument';
 
 // Vercel exposes the commit on deploys; locally there is none and the stamp hides.
 const BUILD = (process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA || '').slice(0, 7);
 
-export default function V2Footer() {
+/** `prescan`: end the page with the free pre-scan instead of the general contact question. */
+export default function V2Footer({ prescan = false }: { prescan?: boolean }) {
   const t = useTranslations('nav');
   const tCommon = useTranslations('common');
   const locale = useLocale();
@@ -31,12 +33,34 @@ export default function V2Footer() {
               <div className="flex items-center gap-3">
                 <span aria-hidden className="inline-block h-[7px] w-[7px] bg-[#14181d]" />
                 <Mono className="text-[#14181d]/55">06</Mono>
-                <Mono className="text-[#14181d]">Contact</Mono>
+                <Mono className="text-[#14181d]">{prescan ? (lang === 'en' ? 'Free pre-scan' : 'Gratis pre-scan') : 'Contact'}</Mono>
               </div>
-              <Mono className="hidden text-[#14181d]/55 sm:inline">30 min · {lang === 'en' ? 'no slides' : 'geen slides'}</Mono>
+              <Mono className={`hidden text-[#14181d]/55 ${prescan ? '' : 'sm:inline'}`}>30 min · {lang === 'en' ? 'no slides' : 'geen slides'}</Mono>
             </div>
             <Ruler tone="light" />
           </div>
+          {prescan ? (
+            <div className="grid gap-x-14 gap-y-8 lg:grid-cols-2 lg:items-end">
+              <h2 className="max-w-[12ch] text-balance font-host text-[2.6rem] font-medium leading-[0.98] tracking-[-0.04em] md:text-[4.75rem]">
+                {lang === 'en' ? 'See for free if anything is open' : 'Kijk gratis of er iets openstaat'}
+              </h2>
+              <div className="min-w-0">
+                <VibeCheckRequest lang={lang} source="vibe-check-slot" path="prescan" trigger="domain" onLime />
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3 font-host text-[16px]">
+                  {lang === 'en' ? 'Rather talk first?' : 'Liever eerst overleggen?'}
+                  <VibeCheckRequest
+                    lang={lang}
+                    source="vibe-check-slot"
+                    path="call"
+                    size="sm"
+                    variant="secondary"
+                    onLime
+                    label={lang === 'en' ? 'Exploratory call' : 'Verkenningsgesprek'}
+                  />
+                </div>
+              </div>
+            </div>
+          ) : (
           <div className="grid grid-cols-12 gap-x-6 gap-y-8 md:gap-x-10">
             <div className="col-span-12 md:col-span-8">
               <h2 className="font-host text-[2.4rem] font-light leading-[0.95] tracking-[-0.035em] text-[#14181d] md:text-[4.75rem]">
@@ -71,6 +95,7 @@ export default function V2Footer() {
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
 

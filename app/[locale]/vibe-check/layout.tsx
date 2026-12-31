@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 
 const COPY = {
   nl: {
-    title: 'Vibe Check: AI security voor apps en websites | blablabuild',
+    title: 'Lekt jouw app of website data? Gratis pre-scan | blablabuild',
     description:
-      'Gebouwd met Lovable, Cursor, Claude Code of Codex? Een ervaren security lead zoekt de lekken in je app of website en legt uit wat ze voor je bedrijf betekenen. Vanaf €4.000, inclusief hertest.',
+      'Begin met een gratis pre-scan van buitenaf. Verder kijken? Een ervaren security lead zoekt de lekken in je app of website en legt uit wat ze voor je bedrijf betekenen.',
   },
   en: {
-    title: 'Vibe Check: AI security for apps and websites | blablabuild',
+    title: 'Is your app or website leaking data? Free pre-scan | blablabuild',
     description:
-      'Built with Lovable, Cursor, Claude Code or Codex? An experienced security lead finds the leaks in your app or website and explains what they mean for your business. From €4,000, retest included.',
+      'Start with a free pre-scan from the outside. Want to go deeper? An experienced security lead finds the leaks in your app or website and explains what they mean for your business.',
   },
 } as const;
 

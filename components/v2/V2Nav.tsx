@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { useTranslations, useLocale } from 'next-intl';
@@ -64,6 +65,9 @@ export default function V2Nav({ activeSection = '' }: V2NavProps) {
   }, [isMobile]);
 
   const homeBase = locale === 'en' ? '/en' : '/';
+  // Client-side navigation keeps an outreach code alive for visitors who refused cookies.
+  const prescanHref = locale === 'en' ? '/en/vibe-check' : '/vibe-check';
+  const onPrescan = pathname.includes('/vibe-check');
   const onSubpage = pathname.includes('/cases') || pathname.includes('/vibe-check');
 
   const scrollToSection = (id: string) => (e: React.MouseEvent) => {
@@ -129,13 +133,13 @@ export default function V2Nav({ activeSection = '' }: V2NavProps) {
                     href={sectionHref(s.id)}
                     onClick={scrollToSection(s.id)}
                     aria-current={active ? 'true' : undefined}
-                    className={`group relative flex items-center gap-2 whitespace-nowrap px-2.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors xl:px-4 ${
+                    className={`group relative flex items-center gap-2 whitespace-nowrap px-2 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors xl:px-3.5 xl:tracking-[0.12em] ${
                       active ? 'text-white' : 'text-white/55 hover:text-white'
                     }`}
                   >
                     <span
                       aria-hidden
-                      className={`h-[6px] w-[6px] transition-colors ${
+                      className={`hidden h-[6px] w-[6px] transition-colors xl:block ${
                         active ? 'bg-bla-lime' : 'bg-white/15 group-hover:bg-white/40'
                       }`}
                     />
@@ -151,6 +155,13 @@ export default function V2Nav({ activeSection = '' }: V2NavProps) {
                   </a>
                 );
               })}
+              <Link
+                href={prescanHref}
+                aria-current={onPrescan ? 'page' : undefined}
+                className="flex items-center whitespace-nowrap px-2 font-mono text-[11px] uppercase tracking-[0.06em] text-bla-lime transition-colors hover:text-white xl:px-3.5 xl:tracking-[0.12em]"
+              >
+                {t('freeScan')}
+              </Link>
             </div>
 
             <div className="flex items-center gap-2">
@@ -217,6 +228,17 @@ export default function V2Nav({ activeSection = '' }: V2NavProps) {
                   {t(s.key)}
                 </a>
               ))}
+              <Link
+                href={prescanHref}
+                onClick={() => setIsMenuOpen(false)}
+                aria-current={onPrescan ? 'page' : undefined}
+                className="flex items-baseline gap-4 border-b border-white/[0.06] px-2 py-3 font-host text-2xl font-light text-bla-lime"
+              >
+                <span className="w-6 font-mono text-[11px] tracking-[0.12em] text-bla-lime/60">
+                  {String(NAV_SECTIONS.length + 1).padStart(2, '0')}
+                </span>
+                {t('freeScan')}
+              </Link>
               <div className="mt-3 flex items-center gap-3 pt-2">
                 <a
                   href={otherLocaleHref}
